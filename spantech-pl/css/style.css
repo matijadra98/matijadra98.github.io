@@ -926,6 +926,8 @@ footer .logo img{height:40px}
 .cstats.three{grid-template-columns:repeat(3,1fr);margin-top:30px}
 .cstats.three .cstat:nth-child(3n){border-right:0}
 @media(max-width:520px){.cstats.three{grid-template-columns:1fr}}
+.cstats.two{grid-template-columns:repeat(2,1fr);margin-top:30px;max-width:420px}
+.cstats.two .cstat:nth-child(2n){border-right:0}
 .cstats.four{grid-template-columns:repeat(4,1fr)}
 .stats.three .wrap{grid-template-columns:repeat(3,1fr)}
 @media(max-width:860px){.stats.three .wrap{grid-template-columns:repeat(2,1fr)}}

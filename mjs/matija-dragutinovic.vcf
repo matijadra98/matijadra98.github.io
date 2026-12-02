@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Dragutinovic;Matija;;;
+FN:Matija Dragutinovic
+ORG:MJS Purge Systems Ltd / Spantech Products Ltd
+TITLE:Operational Manager
+TEL;TYPE=CELL,VOICE:+381621216591
+EMAIL;TYPE=INTERNET,WORK:matija.dragutinovic@acceleroninvest.com
+item1.URL:https://www.gazcal.co.uk
+item1.X-ABLabel:GazCal
+item2.URL:https://www.mjspurgesystems.com
+item2.X-ABLabel:MJS Purge Systems
+item3.URL:https://www.spantech.co.uk
+item3.X-ABLabel:Spantech
+END:VCARD

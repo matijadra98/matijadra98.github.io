@@ -352,3 +352,7 @@ table.sds tbody tr:hover td{background:var(--bg-alt)}
 .prose.legal .checks li{display:block;position:relative;padding-left:27px}
 .prose.legal .checks li:before{position:absolute;left:0;top:2px}
 .prose.legal .checks li b{color:var(--ink)}
+
+/* Artur 10.12.2026: podnaslov modela ispod h2 (SPRm 220, BI-4500, MP-2000…) */
+.msub{margin-top:8px;font-size:16px;font-weight:600;color:var(--red);line-height:1.45}
+.checks.one{grid-template-columns:1fr;gap:10px;margin-top:18px}   /* duge stavke (moduli, pribor) u jednoj koloni */

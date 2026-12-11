@@ -37,18 +37,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spantech.pl/en_GB/calibration-gases"/>
   </url>
   <url>
-    <loc>https://www.spantech.pl/gas-detector-tubes</loc>
-    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://www.spantech.pl/gas-detector-tubes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.spantech.pl/en_GB/gas-detector-tubes"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spantech.pl/en_GB/gas-detector-tubes"/>
-  </url>
-  <url>
-    <loc>https://www.spantech.pl/en_GB/gas-detector-tubes</loc>
-    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://www.spantech.pl/gas-detector-tubes"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.spantech.pl/en_GB/gas-detector-tubes"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.spantech.pl/en_GB/gas-detector-tubes"/>
-  </url>
-  <url>
     <loc>https://www.spantech.pl/gas-sensors</loc>
     <xhtml:link rel="alternate" hreflang="pl-PL" href="https://www.spantech.pl/gas-sensors"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.spantech.pl/en_GB/gas-sensors"/>

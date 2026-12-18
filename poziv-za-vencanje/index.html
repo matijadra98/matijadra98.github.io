@@ -53,7 +53,8 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .reci .okvir{color:#d9ab8c}
 
 /* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze; isecen je tacno po liniji rama */
-.prvi::before,.broji::before,.kraj::before{content:"";position:absolute;inset:var(--unutra);background:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(255,255,255,.58) 45%,rgba(255,255,255,0) 100%),url(assets/reljef-bled.webp) var(--mesto,50% 0)/clamp(430px,62vw,860px);pointer-events:none}
+.prvi::before,.broji::before,.kraj::before{content:"";position:absolute;inset:var(--unutra);background:radial-gradient(ellipse var(--siri,62%) 46% at 50% 44%,rgba(255,255,255,.58) 45%,rgba(255,255,255,0) 100%),url(assets/reljef-bled.webp) var(--mesto,50% 0)/clamp(430px,62vw,860px);pointer-events:none}
+@media (min-width:840px){.prvi,.broji,.kraj{--siri:520px}}
 .broji::before{--mesto:30% 40%}.kraj::before{--mesto:70% 65%}
 .prvi>*,.broji>*,.kraj>*{position:relative}
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}

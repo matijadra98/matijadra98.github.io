@@ -200,15 +200,15 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   k.onclick=function(){
     if(k.classList.contains('otvara'))return;k.classList.add('otvara');
     var brzo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    setTimeout(function(){r.classList.add('otvoreno');document.querySelector('.prvi .okvir').classList.add('tu');latice('.prvi',13,1.2)},brzo?0:950);
+    setTimeout(function(){r.classList.add('otvoreno');document.querySelector('.prvi .okvir').classList.add('tu');latice('.prvi',20,1.2)},brzo?0:950);
     setTimeout(function(){r.classList.remove('zatvoreno');k.remove();document.querySelector('meta[name=theme-color]').content='#ffffff'},brzo?60:2500);
   };
   function latice(gde,n,kad){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var s=document.querySelector(gde),d=document.createElement('div'),u=function(a,b){return a+Math.random()*(b-a)},kraj=0,sir=Math.min(1.5,Math.max(1,innerWidth/700));
     n=Math.round(n*sir);d.className='latice';d.setAttribute('aria-hidden','true');d.style.setProperty('--visina',s.offsetHeight+'px');
-    for(var i=0;i<n;i++){var l=document.createElement('i'),t=u(6.5,10.5),c=kad+i*.42+u(0,.5);kraj=Math.max(kraj,t+c);
-      l.style.cssText='--x:'+(i%3==1?(i*61.8)%92:i%2?u(0,13):u(80,93)).toFixed(1)+'%;--v:'+u(18,29).toFixed(0)+'px;--t:'+t.toFixed(1)+'s;--c:'+c.toFixed(1)+'s;--o:'+u(1.9,3.4).toFixed(1)+'s;--s:url(assets/latica-'+(i%3+1)+'.webp)';
+    for(var i=0;i<n;i++){var l=document.createElement('i'),t=u(11,16),c=kad+i*.4+u(0,.6);kraj=Math.max(kraj,t+c);
+      l.style.cssText='--x:'+(i%3==1?(i*61.8)%92:i%2?u(0,13):u(80,93)).toFixed(1)+'%;--v:'+u(18,29).toFixed(0)+'px;--t:'+t.toFixed(1)+'s;--c:'+c.toFixed(1)+'s;--o:'+u(3.2,5.2).toFixed(1)+'s;--s:url(assets/latica-'+(i%3+1)+'.webp)';
       l.appendChild(document.createElement('b'));d.appendChild(l)}
     s.insertBefore(d,s.firstChild);setTimeout(function(){d.remove()},kraj*1000+300);
   }
@@ -227,7 +227,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   kucaj();setInterval(kucaj,5000);
   var p=document.querySelectorAll('.p,section:not(.prvi) .okvir');
   if(!('IntersectionObserver' in window)){p.forEach(function(e){e.classList.add('tu')});return}
-  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tu');o.unobserve(e.target);if(e.target.matches('.kraj h2'))latice('.kraj',9,.3)}})},{rootMargin:'0px 0px -8% 0px'});
+  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tu');o.unobserve(e.target);if(e.target.matches('.kraj h2'))latice('.kraj',14,.3)}})},{rootMargin:'0px 0px -8% 0px'});
   p.forEach(function(e){o.observe(e)});
 })();
 </script>

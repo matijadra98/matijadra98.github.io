@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aleks i Matija//Pozivnica//SR
+BEGIN:VEVENT
+UID:vencanje-2027-01-30@aleks-i-matija
+DTSTAMP:20261218T120000Z
+DTSTART:20270130T150000Z
+SUMMARY:Venčanje: Aleksandra i Matija
+LOCATION:Crkva Lazarica\, Zvezdara\, Beograd
+DESCRIPTION:Venčanje u 16:00\, Crkva Lazarica.\nSvečana večera u 18:00\, Restoran Smokvica\, Airport City.
+END:VEVENT
+END:VCALENDAR

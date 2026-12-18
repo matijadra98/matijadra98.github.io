@@ -112,18 +112,18 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .kraj>img{display:block;width:min(66vw,400px);height:auto;margin:0 auto;scale:-1 1}
 
 /* koverta preko celog ekrana */
-/* --c: sredina pecata, --v: pola sirine telefona; preklop je pod 45 stepeni i vrh mu je skriven ispod pecata */
+/* --c: sredina pecata, --v: pola sirine telefona; oblik preklopa upisuje preklop.py */
 .koverta{--c:52%;--v:min(50vw,38*var(--vh));--p:clamp(128px,min(38vw,20*var(--vh)),190px);position:fixed;inset:0;z-index:20;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;overflow:hidden;perspective:4000px;perspective-origin:50% 30%;display:block;color:inherit;font:inherit;touch-action:manipulation;transition:opacity .6s ease-in-out 1s}
 /* telo koverte, donji preklop sa dve svetle linije, senka gornjeg preklopa (mirna i kad se odigne) */
 .dzep{position:absolute;inset:0}
 .dzep i{position:absolute;inset:0;background:linear-gradient(rgba(40,46,18,.1),rgba(40,46,18,.1)),url(assets/papir-zeleni.webp) center/400px #797d55}
-.dzep b{position:absolute;inset:0;background:rgba(236,236,200,.38);transform:translateY(-1.2px);clip-path:polygon(0 calc(var(--c) + .4*var(--v)),50% calc(var(--c) - .6*var(--v)),100% calc(var(--c) + .4*var(--v)),100% 101%,0 101%)}
-.dzep .dno{background-image:linear-gradient(rgba(40,46,18,.06),rgba(40,46,18,.06)),url(assets/papir-zeleni.webp);clip-path:polygon(0 calc(var(--c) + .4*var(--v)),50% calc(var(--c) - .6*var(--v)),100% calc(var(--c) + .4*var(--v)),100% 101%,0 101%)}
+.dzep b{position:absolute;inset:0;background:rgba(236,236,200,.38);transform:translateY(-1.2px);clip-path:polygon(0 calc(var(--c) + .42*var(--v)),50% calc(var(--c) - .42*var(--v)),100% calc(var(--c) + .42*var(--v)),100% 101%,0 101%)}
+.dzep .dno{background-image:linear-gradient(rgba(40,46,18,.06),rgba(40,46,18,.06)),url(assets/papir-zeleni.webp);clip-path:polygon(0 calc(var(--c) + .42*var(--v)),50% calc(var(--c) - .42*var(--v)),100% calc(var(--c) + .42*var(--v)),100% 101%,0 101%)}
 .dzep u{position:absolute;left:0;right:0;top:calc(var(--c) - 1.05*var(--v));height:calc(1.8*var(--v));background:url(assets/senka-mirna.webp) 0 0/100% 100%;transition:opacity 1.1s ease-in-out}
 .dzep u+u{background-image:url(assets/senka-odignuta.webp);opacity:0}
 .poklopac{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;transition:transform 1.5s cubic-bezier(.45,.05,.4,1)}
 .list{position:absolute;inset:0}
-.list i,.list::after{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% calc(var(--c) - .75*var(--v)),50% calc(var(--c) + min(.26*var(--v),.36*var(--p))),0 calc(var(--c) - .75*var(--v)))}
+.list i,.list::after{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% calc(var(--c) - 0.464*var(--v)),90% calc(var(--c) - 0.300*var(--v)),81% calc(var(--c) - 0.156*var(--v)),75% calc(var(--c) - 0.063*var(--v)),70% calc(var(--c) + 0.012*var(--v)),66% calc(var(--c) + 0.067*var(--v)),62.5% calc(var(--c) + 0.112*var(--v)),59% calc(var(--c) + 0.151*var(--v)),56% calc(var(--c) + 0.177*var(--v)),53% calc(var(--c) + 0.194*var(--v)),50% calc(var(--c) + 0.200*var(--v)),47% calc(var(--c) + 0.194*var(--v)),44% calc(var(--c) + 0.177*var(--v)),41% calc(var(--c) + 0.151*var(--v)),37.5% calc(var(--c) + 0.112*var(--v)),34% calc(var(--c) + 0.067*var(--v)),30% calc(var(--c) + 0.012*var(--v)),25% calc(var(--c) - 0.063*var(--v)),19% calc(var(--c) - 0.156*var(--v)),10% calc(var(--c) - 0.300*var(--v)),0% calc(var(--c) - 0.464*var(--v)))}
 .list i{background:url(assets/reljef-zeleni.webp) 50% 0/max(100vw,calc(66*var(--vh))) auto #797d55}
 .list::after{content:"";background:linear-gradient(rgba(255,255,236,0) 20%,rgba(255,255,236,.3) 62%);opacity:0;transition:opacity 1.2s ease-in-out}
 .poklopac img{position:absolute;left:50%;top:var(--c);width:var(--p);height:auto;translate:-50% -50%;transition:scale .2s}

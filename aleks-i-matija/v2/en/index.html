@@ -50,7 +50,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .reci .okvir{color:#d9ab8c}
 
 /* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze; isecen je tacno po liniji rama */
-.prvi::before,.broji::before,.kraj::before{content:"";position:absolute;inset:calc(var(--ivica) + var(--ugao)*.07);border-radius:calc(var(--ugao)*.84);background:url(../assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
+.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:calc(var(--ivica) + var(--ugao)*.07);border-radius:calc(var(--ugao)*.84);background:url(../assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
 .broji::before{background-position:30% 40%}.kraj::before{background-position:70% 65%}
 .prvi>*,.broji>*,.kraj>*{position:relative}
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}

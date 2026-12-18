@@ -67,10 +67,12 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .niz{position:absolute;left:0;top:0;width:100%;height:var(--H);padding:calc(var(--kw)*.045);background:var(--bordo);transform:translateY(calc((var(--t) - 1)*(var(--H) - var(--R) + 1.5px)))}
 .niz>img{display:block;width:100%;height:var(--fh);object-fit:cover;margin-bottom:calc(var(--kw)*.022)}
 .natpis{position:absolute;left:50%;bottom:0;width:calc(var(--R)*2);translate:-50% 0;display:block;opacity:calc(1 - var(--t)*2.5);overflow:visible}
-.traka{position:absolute;left:50%;bottom:calc(var(--visi)*-1 + 4px);width:calc(var(--kw)*.5);height:calc(var(--visi) + var(--R)*.36);translate:-50% 0;border:0;padding:0;background:none;cursor:grab;touch-action:none;color:inherit}
+.traka{position:absolute;left:50%;bottom:calc(var(--visi)*-1 + 4px);width:calc(var(--kw)*.5);height:calc(var(--visi) + var(--R)*.36);translate:-50% 0;border:0;padding:0;background:none;cursor:grab;touch-action:manipulation;color:inherit}
 .traka svg{display:block;height:100%;margin:0 auto;overflow:visible;transform-origin:50% 4%;animation:njihanje 3.6s ease-in-out infinite;filter:drop-shadow(0 1px 1px rgba(50,12,10,.4))}
 .vuce .traka{cursor:grabbing}.vuce .traka svg,.izvuceno .traka svg{animation:none}
-.izvuceno .traka{touch-action:auto;cursor:default}
+.izvuceno .traka{cursor:default}
+.karta,.izvlaka{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.prvi:not(.izvuceno) .karta,.prvi:not(.izvuceno) .izvlaka{cursor:grab}
 @keyframes njihanje{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
 
 /* uvodne reci */
@@ -141,10 +143,10 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   <div class="karta"><div class="papir"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div><i class="polukrug" aria-hidden="true"></i>
     <p class="uvod">Sa radošću vas pozivamo<br>na naše venčanje</p>
     <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
-    <div class="prozor"><div><span>subota</span><b>30.</b><span>januar 2027.</span><img src="assets/prozor.webp" alt="Aleksandra i Matija" draggable="false"></div></div>
+    <div class="prozor"><div><span>subota</span><b>30.</b><span>januar 2027.</span><img src="assets/foto-prozor.webp" alt="Aleksandra i Matija" draggable="false"></div></div>
   </div></div>
   <div class="izvlaka"><div class="niz">
-    <img src="assets/slika-1.webp" width="900" height="732" alt="Aleksandra i Matija na moru u zalazak sunca" draggable="false"><img src="assets/slika-2.webp" width="900" height="732" alt="Aleksandra i Matija ispred zida od crvenih pločica" draggable="false"><img src="assets/slika-3.webp" width="900" height="732" alt="Aleksandra i Matija na ivici vulkana" draggable="false"><img src="assets/slika-4.webp" width="900" height="732" alt="Aleksandra i Matija u parku" draggable="false">
+    <img src="assets/foto-1.webp" width="900" height="732" alt="Aleksandra i Matija na moru u zalazak sunca" draggable="false"><img src="assets/foto-2.webp" width="900" height="732" alt="Aleksandra i Matija ispred zida od crvenih pločica" draggable="false"><img src="assets/foto-3.webp" width="900" height="732" alt="Aleksandra i Matija na ivici vulkana" draggable="false"><img src="assets/foto-4.webp" width="900" height="732" alt="Aleksandra i Matija u parku" draggable="false">
     <svg class="natpis" viewBox="0 0 200 100" aria-hidden="true"><path id="luk" d="M36 100a64 64 0 0 1 128 0" fill="none"/><text font-family="CG,serif" font-weight="600" font-size="29" letter-spacing="1.5" fill="#fff" text-anchor="middle"><textPath href="#luk" startOffset="50%">Povucite</textPath></text></svg>
     <button class="traka" id="traka" aria-label="Povucite traku da vidite fotografije i datum"><svg viewBox="0 0 100 160" aria-hidden="true">
       <defs><linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="20" y1="80" x2="52" y2="88"><stop offset="0" stop-color="#4a1418"/><stop offset=".22" stop-color="#7d272e"/><stop offset=".42" stop-color="#b65c63"/><stop offset=".58" stop-color="#8a2f36"/><stop offset=".8" stop-color="#5f1b20"/><stop offset="1" stop-color="#7a262c"/></linearGradient>
@@ -211,10 +213,19 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   function idi(cilj,ms,kraj){cancelAnimationFrame(anim);if(sam){stavi(cilj);kraj&&kraj();return}
     var od=t,p0=performance.now();(function f(n){var x=Math.min(1,Math.max(0,(n-p0)/ms)),e=1-Math.pow(1-x,3);stavi(od+(cilj-od)*e);x<1?anim=requestAnimationFrame(f):kraj&&kraj()})(p0)}
   function izvuci(){if(gotovo)return;gotovo=true;s.classList.add('izvuceno');idi(1,900+900*(1-t))}
-  tr.onpointerdown=function(e){if(gotovo||e.button)return;cancelAnimationFrame(anim);y0=e.clientY;t0=t;pomeren=false;tr.setPointerCapture(e.pointerId);s.classList.add('vuce')};
-  tr.onpointermove=function(e){if(y0===null)return;var d=e.clientY-y0;if(Math.abs(d)>5)pomeren=true;stavi(Math.min(1,Math.max(0,t0+d/put())))};
-  tr.onpointerup=tr.onpointercancel=function(e){if(y0===null)return;y0=null;s.classList.remove('vuce');if(!pomeren&&e.type=='pointerup'||t>.12)izvuci();else idi(0,350)};
-  tr.onclick=function(){if(pomeren){pomeren=false;return}if(y0===null)izvuci()};
+  // hvata se bilo gde na kartici ili traci: nadole izvlaci niz, nagore stranica normalno skroluje
+  function pocni(y){cancelAnimationFrame(anim);y0=y;t0=t;pomeren=false}
+  function vuci(y){var d=y-y0;if(Math.abs(d)>5){pomeren=true;s.classList.add('vuce')}stavi(Math.min(1,Math.max(0,t0+d/put())))}
+  function pusti(){if(y0===null)return;y0=null;s.classList.remove('vuce');if(pomeren&&t>.1)izvuci();else if(t>0)idi(0,350)}
+  var na=function(e){return e.target.closest&&e.target.closest('.karta,.izvlaka')},smer=0;
+  s.addEventListener('touchstart',function(e){smer=0;if(gotovo||e.touches.length>1||!na(e)||(scrollY>4&&!e.target.closest('.izvlaka')))return;pocni(e.touches[0].clientY)},{passive:true});
+  s.addEventListener('touchmove',function(e){if(y0===null)return;var y=e.touches[0].clientY,d=y-y0;
+    if(!smer){if(!d)return;smer=d>0?1:-1;if(smer<0){y0=null;if(t>0)idi(0,350);return}}
+    if(e.cancelable)e.preventDefault();vuci(y)},{passive:false});
+  s.addEventListener('touchend',pusti);s.addEventListener('touchcancel',pusti);
+  s.addEventListener('mousedown',function(e){if(gotovo||e.button||!na(e))return;e.preventDefault();pocni(e.clientY)});
+  addEventListener('mousemove',function(e){if(y0!==null)vuci(e.clientY)});addEventListener('mouseup',pusti);
+  s.addEventListener('click',function(e){if(pomeren){pomeren=false;return}if(na(e))izvuci()});
   // dok niko nije povukao, traka se povremeno malo pomeri
   setInterval(function(){if(gotovo||y0!==null||sam||r.classList.contains('zatvoreno')||scrollY>200)return;idi(.035,420,function(){if(!gotovo&&y0===null)idi(0,520)})},4200);
 

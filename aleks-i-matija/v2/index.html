@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d9b47e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aleksandra i Matija, 30. januar 2027.">
+<meta property="og:description" content="Pozivnica za venčanje. Dodirnite pečat da je otvorite.">
+<meta property="og:url" content="https://matijadra98.github.io/aleks-i-matija/v2/">
+<meta property="og:image" content="https://matijadra98.github.io/aleks-i-matija/v2/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matijadra98.github.io/aleks-i-matija/v2/og-image.jpg">
+<title>Aleksandra i Matija, 30. januar 2027.</title>
+<link rel="preload" as="image" href="assets/reljef.webp">
+<link rel="preload" as="image" href="assets/pecat.webp">
+<style>
+@font-face{font-family:CG;font-weight:400;src:url(assets/cg-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:CG;font-weight:400;src:url(assets/cg-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+@font-face{font-family:CG;font-weight:600;src:url(assets/cg-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:CG;font-weight:600;src:url(assets/cg-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+:root{--vh:1vh;--bordo:#70282c;--crvena:#921023;--tekst:#2b1c1c}
+@supports (height:1svh){:root{--vh:1svh}}
+*{box-sizing:border-box;margin:0}
+html{background:#fff;scroll-behavior:smooth}
+html.zatvoreno,html.zatvoreno body{overflow:hidden;height:100%}
+body{font:400 clamp(21px,1.1rem + .5vw,25px)/1.45 CG,"Times New Roman",serif;color:var(--tekst);text-align:center;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,h2{font-weight:400;color:var(--crvena);line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(42px,8vw,64px)}
+p{text-wrap:pretty}
+section{position:relative;padding:clamp(72px,13vw,128px) 24px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:4px 26px 7px;background:var(--bordo);color:#fff;font:600 20px/1 CG,serif;text-decoration:none;border-radius:3px;transition:background .2s}
+@media (hover:hover){.dugme:hover{background:#55191d}}
+:focus-visible{outline:2px solid var(--crvena);outline-offset:4px}
+
+/* prvi ekran */
+.prvi{min-height:calc(100*var(--vh));padding:calc(7*var(--vh)) 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.prvi h1{font-size:min(10.3vw,9*var(--vh),84px);margin:calc(2.6*var(--vh)) 0 calc(2*var(--vh))}
+.prvi h1 span{display:block;white-space:nowrap}
+.prvi h1 .i{font-size:.8em;line-height:1.15}
+.prvi .datum{font-size:1.2em}
+.prvi img{display:block;width:min(86vw,460px,calc(44*var(--vh)));height:auto;margin-top:calc(1*var(--vh))}
+
+/* uvodne reci */
+.reci{background:var(--bordo);color:#fff;overflow:hidden}
+.reci::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;background:url(assets/cvet.webp) center/contain no-repeat;opacity:.2}
+.reci div{position:relative;max-width:21em;margin:0 auto}
+.reci .prva{font-size:1.5em;line-height:1.25;font-weight:600;margin-bottom:1.1em}
+.reci p+p+p{margin-top:1.1em}
+
+/* odbrojavanje */
+.sat{display:flex;justify-content:center;gap:clamp(22px,7vw,64px);margin:34px 0 40px}
+.sat b{display:block;font-weight:400;font-size:clamp(58px,15vw,96px);line-height:1;color:var(--tekst);font-variant-numeric:lining-nums tabular-nums}
+.sat[hidden]{display:none}
+
+/* gde i kada */
+.gde{background:url(assets/papir.webp) center/400px;padding-left:18px;padding-right:18px}
+.luk{max-width:620px;margin:0 auto;background:#fff;border-radius:400px 400px 4px 4px;padding:clamp(110px,27vw,170px) 22px clamp(56px,10vw,80px);box-shadow:0 18px 50px rgba(80,45,10,.28)}
+.luk h2{margin-bottom:.9em}
+.vreme{font-size:clamp(44px,11vw,60px);line-height:1;font-variant-numeric:lining-nums}
+.luk h3{font-size:1.35em;font-weight:600;color:var(--crvena);margin:.35em 0 .1em;line-height:1.2}
+.luk .dugme{margin-top:22px}
+.luk article+article{margin-top:66px}
+
+.kraj{padding-bottom:0;overflow:hidden}
+.kraj h2{margin:.3em 0 34px}
+.kraj img{display:block;width:min(86vw,470px);height:auto;margin:0 auto -14%;scale:-1 1}
+
+/* koverta preko celog ekrana */
+.koverta{position:fixed;inset:0;z-index:20;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;display:block;color:inherit;font:inherit;touch-action:manipulation}
+.dzep{position:absolute;inset:0;filter:drop-shadow(0 -3px 14px rgba(60,30,5,.45));transition:transform 1.5s cubic-bezier(.6,.02,.3,1) .95s}
+.dzep i{position:absolute;inset:0;background:linear-gradient(rgba(90,50,10,.16),rgba(255,240,205,.14)),url(assets/papir.webp) center/400px;clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
+.poklopac{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(0deg);transition:transform 1.25s cubic-bezier(.55,.03,.6,.9) .2s,visibility 0s 1.45s}
+.list{position:absolute;inset:0;filter:drop-shadow(0 8px 12px rgba(60,30,5,.5))}
+.list i{position:absolute;inset:0;background:url(assets/reljef.webp) 50% 100%/cover;background-size:max(100vw,calc(66*var(--vh))) auto;background-position:50% 0;background-color:#d9b47e;clip-path:polygon(0 0,100% 0,100% 26%,50% 63%,0 26%)}
+.poklopac img{position:absolute;left:50%;top:62%;width:clamp(128px,min(38vw,20*var(--vh)),190px);height:auto;translate:-50% -50%;filter:drop-shadow(0 7px 8px rgba(50,10,5,.5));transition:scale .2s}
+.koverta:active .poklopac img{scale:.95}
+.poruka{position:absolute;left:0;right:0;bottom:max(calc(9*var(--vh)),34px);font-size:24px;color:#4a2412;transition:opacity .3s}
+.otvara .poklopac{transform:rotateX(96deg);visibility:hidden}
+.otvara .dzep{transform:translateY(105%)}
+.otvara .poruka{opacity:0}
+
+/* pojavljivanje pri skrolu */
+.js .p{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.3,1)}
+.js .p.tu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<noscript><style>.koverta{display:none}</style></noscript>
+<script>document.documentElement.className='js zatvoreno'</script>
+</head>
+<body>
+<button class="koverta" id="koverta" aria-label="Otvorite pozivnicu">
+  <span class="dzep"><i></i></span>
+  <span class="poklopac"><span class="list"><i></i></span><img src="assets/pecat.webp" alt="" width="593" height="582"></span>
+  <span class="poruka">Dodirnite pečat</span>
+</button>
+
+<main>
+<section class="prvi">
+  <p>Sa radošću vas pozivamo na naše venčanje</p>
+  <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
+  <p class="datum">subota, 30. januar 2027.</p>
+  <img src="assets/buket.webp" width="1000" height="1501" alt="Buket irisa vezan bordo trakom">
+</section>
+
+<section class="reci"><div>
+  <p class="prva p">Kažu da nije važno samo gde putujemo, već i sa kim.</p>
+  <p class="p">Do sada smo sakupili mnogo kilometara, fotografija i priča, a sada nas čeka jedno sasvim novo putovanje.</p>
+  <p class="p">Voleli bismo da baš vi budete deo ove stanice na našem putu.</p>
+</div></section>
+
+<section class="broji">
+  <h2 class="p" id="naslov">Vidimo se za</h2>
+  <div class="sat p" id="sat" role="timer"><div><b id="d">–</b><span id="dt">dana</span></div><div><b id="h">–</b><span id="ht">sati</span></div><div><b id="m">–</b><span id="mt">minuta</span></div></div>
+  <a class="dugme p" href="vencanje.ics">Dodajte u kalendar</a>
+</section>
+
+<section class="gde"><div class="luk">
+  <h2 class="p">Gde i kada</h2>
+  <article class="p">
+    <p class="vreme">16:00</p>
+    <h3>Venčanje</h3>
+    <p>Crkva Lazarica<br>Zvezdara, Beograd</p>
+    <a class="dugme" href="https://www.google.com/maps/search/?api=1&amp;query=Crkva+Lazarica+Zvezdara+Beograd" target="_blank" rel="noopener">Put do crkve</a>
+  </article>
+  <article class="p">
+    <p class="vreme">18:00</p>
+    <h3>Svečana večera</h3>
+    <p>Restoran Smokvica<br>Airport City, Beograd</p>
+    <a class="dugme" href="https://www.google.com/maps/search/?api=1&amp;query=Smokvica+Airport+City+Omladinskih+brigada+90a+Beograd" target="_blank" rel="noopener">Put do restorana</a>
+  </article>
+</div></section>
+
+<section class="kraj">
+  <p class="p">S ljubavlju,</p>
+  <h2 class="p">Aleks &amp; Matija</h2>
+  <img class="p" src="assets/buket.webp" width="1000" height="1501" alt="" loading="lazy">
+</section>
+</main>
+
+<script>
+(function(){
+  var r=document.documentElement,k=document.getElementById('koverta'),$=function(i){return document.getElementById(i)};
+  scrollTo(0,0);if('scrollRestoration' in history)history.scrollRestoration='manual';
+  k.onclick=function(){
+    if(k.classList.contains('otvara'))return;k.classList.add('otvara');
+    var brzo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    setTimeout(function(){r.classList.remove('zatvoreno');k.remove()},brzo?60:2500);
+  };
+  // oblici: 1 dan, 2 dana; 1 sat, 2 sata, 5 sati; 1 minut, 2 minuta
+  function oblik(n,a,b,c){var x=n%10,y=n%100;return x==1&&y!=11?a:x>1&&x<5&&(y<12||y>14)?b:c}
+  var cilj=Date.parse('2027-01-30T16:00:00+01:00');
+  function kucaj(){
+    var t=cilj-Date.now();
+    if(t<=0){$('sat').hidden=true;$('naslov').textContent='Srećni smo što ste sa nama';return}
+    var m=Math.ceil(t/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);m%=60;
+    $('d').textContent=d;$('dt').textContent=oblik(d,'dan','dana','dana');
+    $('h').textContent=h;$('ht').textContent=oblik(h,'sat','sata','sati');
+    $('m').textContent=m;$('mt').textContent=oblik(m,'minut','minuta','minuta');
+  }
+  kucaj();setInterval(kucaj,5000);
+  var p=document.querySelectorAll('.p');
+  if(!('IntersectionObserver' in window)){p.forEach(function(e){e.classList.add('tu')});return}
+  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tu');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  p.forEach(function(e){o.observe(e)});
+})();
+</script>
+</body>
+</html>

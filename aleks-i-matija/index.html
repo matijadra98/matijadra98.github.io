@@ -23,14 +23,14 @@
 html,body{height:100%}
 body{background:#2b0e11 radial-gradient(90% 70% at 50% 42%,#541b21 0,#2b0e11 100%) fixed;color:#f3e3d3;font:400 17px/1.4 "SS4",Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent;--u:min(calc(90vw/3500),calc((100*var(--vh) - var(--dno) - 44px)/5000));--dno:96px}
 @media (max-width:480px){body{--dno:118px}}
-.scena{position:fixed;left:50%;top:calc((100*var(--vh) - var(--dno) + 14px)/2);width:calc(3500*var(--u));height:calc(5000*var(--u));margin:calc(-2500*var(--u)) 0 0 calc(-1750*var(--u))}
+.scena{position:fixed;perspective:calc(9000*var(--u));perspective-origin:50% 20%;left:50%;top:calc((100*var(--vh) - var(--dno) + 14px)/2);width:calc(3500*var(--u));height:calc(5000*var(--u));margin:calc(-2500*var(--u)) 0 0 calc(-1750*var(--u))}
 
 /* koverta */
 .deo{position:absolute;left:0;top:0;width:100%;transition:translate 1.7s cubic-bezier(.6,.02,.35,1) 1.35s,visibility 0s 3.2s}
 .deo svg{display:block;width:100%;height:auto;overflow:visible}
 .ledja{z-index:1;filter:drop-shadow(0 calc(60*var(--u)) calc(120*var(--u)) rgba(0,0,0,.45))}
 .dzep{z-index:4;pointer-events:none}
-.poklopac{z-index:5;height:calc(2560*var(--u));transform-origin:50% 0;transform:perspective(calc(9000*var(--u))) rotateX(0deg);transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.5,.05,.3,1) .3s,translate 1.7s cubic-bezier(.6,.02,.35,1) 1.35s,z-index 0s .85s,visibility 0s 3.2s}
+.poklopac{z-index:5;height:calc(2560*var(--u));transform-origin:50% 0;transform:rotateX(0deg);transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.5,.05,.3,1) .3s,translate 1.7s cubic-bezier(.6,.02,.35,1) 1.35s,z-index 0s .85s,visibility 0s 3.2s}
 /* lice i nalicje se menjaju kad je poklopac na pola (Safari ne poštuje backface-visibility uz filter) */
 .lice,.nalicje{position:absolute;inset:0}
 .nalicje{visibility:hidden}.otvoreno .nalicje{visibility:visible;transition:visibility 0s .77s}
@@ -43,7 +43,7 @@ body{background:#2b0e11 radial-gradient(90% 70% at 50% 42%,#541b21 0,#2b0e11 100
 .pecat img{position:absolute;left:14%;top:14.5%;width:72%;filter:drop-shadow(0 calc(14*var(--u)) calc(14*var(--u)) rgba(30,5,5,.5))}
 .pecat:hover{scale:1.03}.pecat:active{scale:.96}
 .pecat:focus-visible,.traka :focus-visible{outline:2px solid #fff;outline-offset:4px}
-.otvoreno .poklopac{transform:perspective(calc(9000*var(--u))) rotateX(180deg);z-index:2}
+.otvoreno .poklopac{transform:rotateX(180deg);z-index:2}
 .otvoreno .deo{translate:0 calc(150*var(--vh));visibility:hidden}
 .otvoreno .pecat{pointer-events:none}
 

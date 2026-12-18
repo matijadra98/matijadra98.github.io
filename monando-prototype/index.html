@@ -58,6 +58,9 @@ tr[data-open]{cursor:pointer}tr[data-open]:hover td{background:#FAF8F3}
 .co{margin-bottom:16px}.cohead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px}.cohead h3{margin:0;font-size:19px}
 .coents{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px}.coents a{flex:1 1 260px;max-width:420px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:3px}.coents a:hover{border-color:var(--ink)}.coents .bar{margin-top:4px}
 .cosum{padding:10px 16px;border-top:1px solid var(--line);background:#FBFAF7;font-size:14px}.comore{margin:10px 16px 14px}
+.corow{cursor:pointer}.corow:hover td{background:#FAF8F3}.corow.op td{background:#F3F0E8;border-bottom:0}.tw{display:inline-block;width:18px;color:var(--mut)}.corow td{padding-top:8px;padding-bottom:8px}
+.codet>td{padding:12px 14px 16px;background:#F3F0E8}.codet .coents{padding:0 0 12px}.codet .coents a{background:#fff}.codet .cosum{border:1px solid var(--line);border-radius:10px;background:#fff}
+.tog{display:flex;gap:7px;align-items:center;font-size:14px;margin-left:auto}.tog input{width:16px;height:16px;accent-color:var(--gd)}.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.pager .sub{margin-right:auto}
 .empty{padding:26px;text-align:center;color:var(--mut)}
 .phase{margin-bottom:14px}.phase h3{font-size:15px;margin:0;padding:11px 14px;background:#FBFAF7;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .phase h3 span{font-weight:400;color:var(--mut);font-size:13.5px}
@@ -86,7 +89,7 @@ textarea,.modal input[type=text]{width:100%;border:1px solid var(--line);border-
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:9px;padding:10px 16px;z-index:40;max-width:calc(100% - 28px)}
 .lines td,.lines th{padding:6px 8px;font-size:13.5px}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebox{border:1px solid var(--line);border-radius:9px;padding:10px 12px}.sidebox b{display:block;font-size:19px}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:10px;gap:6px;align-items:center}
+@media(max-width:900px){.codet td{padding:8px 10px}.tog{margin-left:0}.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:10px;gap:6px;align-items:center}
 .side svg{width:112px;margin:0 8px 0 2px;flex:none}.nav{width:auto;white-space:nowrap;flex:none}.side .foot{margin:0;flex:none;display:flex;gap:8px;align-items:center}.side .foot span{display:none}.side .foot button{margin:0}
 .ctx{padding:10px 14px;position:static}.ctx label{flex:1 1 44%}.ctx select{min-width:0;width:100%}.where{margin:0;width:100%}.page{padding:16px 14px 60px}h1{font-size:22px}
 table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border-bottom:1px solid var(--line);padding:8px 0}td{border:0;padding:3px 12px;text-align:left!important}
@@ -202,7 +205,7 @@ function overview(){const per=U.per,rows=ents().filter(e=>fok('ovst',entStatus(e
  const k=[[ents().filter(e=>entStatus(e,per)==='Signed off').length+' of '+ents().filter(e=>e.live).length,'Entities signed off'],[ts.filter(late).length,'Tasks past their due day'],[ts.filter(t=>t.st==='Blocked').length,'Blocked tasks'],
   [je.filter(j=>['Ready for review','Reviewed','Approved'].includes(j.st)).length,'Entries waiting for a person'],[ic.filter(i=>i.st!=='Matched').length,'Intercompany items not agreed']];
  const att=ts.filter(t=>t.st==='Blocked'||late(t)).sort((a,b)=>a.due<b.due?-1:1).slice(0,8);
- return`<h1>Group overview</h1><p class="lead">State of the close for ${$p(per).n}, company by company, with what is still left to do in each.</p>
+ return`<h1>Companies</h1><p class="lead">One row per company for ${$p(per).n}. The ones that need us are at the top. Open a row to see its legal entities and what is still left to do.</p>
  <div class="kpis">${k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  ${ovBody(per,rows)}
  <h2>Needs attention</h2>${att.length?table('att',[{k:'title',l:'Task',v:t=>t.title,h:t=>`${esc(t.title)}<div class="sub">${esc($e(t.ent).n)}</div>`},{k:'st',l:'Status',v:t=>t.st,h:t=>chip(t.st)+(late(t)?' '+chip('Overdue').replace('c-grey','c-red'):'')},
@@ -213,25 +216,37 @@ function todo(es,per){const ids=es.map(e=>e.id),L=[];
  S.je.filter(j=>j.per===per&&ids.includes(j.ent)&&!['Posted','Rejected'].includes(j.st)).forEach(j=>L.push({o:'je:'+j.id,what:j.id+' '+j.desc,ent:j.ent,kind:j.kind,st:j.st,who:j.prep,due:''}));
  S.ic.filter(i=>i.per===per&&(ids.includes(i.a)||ids.includes(i.b))&&i.st!=='Matched').forEach(i=>L.push({o:'ic:'+i.id,what:i.id+' '+i.kind+' with '+$e(ids.includes(i.a)?i.b:i.a).n,ent:ids.includes(i.a)?i.a:i.b,kind:'Intercompany',st:i.st,who:ids.includes(i.a)?i.oa:i.ob,due:''}));
  return L}
-function ovBody(per,rows){const v=U.f.ovview||'firm';
- const head=`<div class="tools"><div class="seg"><button data-view="firm" class="${v==='firm'?'on':''}">By company</button><button data-view="table" class="${v==='table'?'on':''}">All entities</button></div>${sel('ovst',[['all','All statuses'],...RANK.map(s=>[s,s])],'Status')}</div>`;
- if(v==='table')return head+`${table('ov',[{k:'n',l:'Entity',v:e=>e.n,h:e=>`${esc(e.n)}<div class="sub">${FIRMS[e.firm]} · ${e.c} · ${e.ccy} · ${e.sys}</div>`},
+function sample(){const A=['Ashby','Bexley','Corran','Dunmore','Elswick','Farrow','Glenholm','Hadley','Ingram','Kestrel','Linton','Marlow','Norcott','Orwell','Penrose','Quarry','Redmire','Selby','Tarn','Ulver','Varley','Westcott','Yarrow','Zennor'],B=['Tools','Foods','Logistics','Dental','Packaging','Joinery','Electrical','Print','Marine','Textiles','Brewing','Plastics','Motors'],o=[];
+ for(let i=0;i<294;i++){const h=(Math.imul(i+7,2654435761)>>>0)%100,st=h<7?'Blocked':h<24?'At risk':h<58?'On track':h<66?'Not started':'Signed off',done=st==='Signed off'?11:st==='Not started'?0:3+h%8;
+  o.push({id:'x'+i,name:A[i%24]+' '+B[Math.floor(i/24)]+' Ltd',sub:'Sample company',st,done,total:11,left:st==='Signed off'?0:11-done+h%4,late:st==='At risk'?1+h%4:st==='Blocked'?h%5:0,bl:st==='Blocked'?1+h%2:0,ap:st==='Signed off'||st==='Not started'?0:h%3})}return o}
+function ovBody(per,rows){const v=U.f.ovview||'firm',big=U.f.demo300==='on';
+ const seg=`<div class="seg"><button data-view="firm" class="${v==='firm'?'on':''}">By company</button><button data-view="table" class="${v==='table'?'on':''}">By legal entity</button></div>`;
+ if(v==='table')return`<div class="tools">${seg}${sel('ovst',[['all','All statuses'],...RANK.map(s=>[s,s])],'Status')}</div>${table('ov',[{k:'n',l:'Entity',v:e=>e.n,h:e=>`${esc(e.n)}<div class="sub">${FIRMS[e.firm]} · ${e.c} · ${e.ccy} · ${e.sys}</div>`},
   {k:'st',l:'Close status',v:e=>entStatus(e,per),h:e=>chip(entStatus(e,per))+(e.live?'':`<div class="sub">${esc(e.why)}</div>`)},
   {k:'pr',l:'Tasks complete',v:e=>prog(e,per)[0]/(prog(e,per)[1]||1),h:e=>{const[a,b]=prog(e,per);return b?`<div class="bar"><i style="width:${a/b*100}%"></i></div><div class="sub">${a} of ${b}</div>`:'<span class="sub">None</span>'}},
   {k:'late',l:'Past due',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&late(t)).length},
   {k:'bl',l:'Blocked',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Blocked').length},
   {k:'ap',l:'Waiting for approval',num:1,v:e=>S.je.filter(j=>j.ent===e.id&&j.per===per&&j.st==='Reviewed').length+S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Waiting for review').length}],rows,e=>'ent:'+e.id)}`;
- const cards=Object.entries(FIRMS).map(([f,name])=>{const es=ents().filter(e=>e.firm===f);if(!es.length)return'';
-  const sts=es.map(e=>entStatus(e,per)),st=RANK.find(r=>sts.includes(r));if(!fok('ovst',st))return'';
-  const L=todo(es,per),ts=S.tasks.filter(t=>t.per===per&&es.some(e=>e.id===t.ent)),done=ts.filter(t=>t.st==='Complete').length,more=U.f['more_'+f],n=k=>L.filter(x=>x.kind===k).length,tk=n('Close task'),ic=n('Intercompany'),je=L.length-tk-ic;
-  const cols=[{k:'what',l:'Still to do',v:x=>x.what,h:x=>`${esc(x.what)}<div class="sub">${es.length>1?esc($e(x.ent).n)+' · ':''}${esc(x.kind)}</div>`},{k:'st',l:'Status',v:x=>x.st,h:x=>chip(x.st)+(x.late?' <span class="chip c-red">Past due</span>':'')},
-   {k:'who',l:'Owner',v:x=>P[x.who].n},{k:'due',l:'Due',v:x=>x.due||'9999',h:x=>x.due?dfmt(x.due):''}];
-  const order=x=>(x.st==='Blocked'?0:x.late?1:2)+(x.due||'9999'),shown=L.slice().sort((a,b)=>order(a)<order(b)?-1:1).slice(0,more?999:5);
-  return`<section class="card co"><div class="cohead"><div><h3>${name}</h3><span class="sub">${es.length} ${es.length>1?'entities':'entity'}${ts.length?` · ${done} of ${ts.length} tasks complete`:''}</span></div>${chip(st)}</div>
-  <div class="coents">${es.map(e=>{const[a,b]=prog(e,per);return`<a href="#" data-open="ent:${e.id}"><b>${esc(e.n)}</b><span class="sub">${e.c} · ${e.ccy} · ${e.sys}</span>${e.live?`<div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>`:`<span class="sub">${esc(e.why)}</span>`}</a>`}).join('')}</div>
-  ${L.length?`<div class="cosum"><b>${L.length} left to do:</b> ${[[tk,'close task'],[je,'entry','entries'],[ic,'intercompany item']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]>1?(x[2]||x[1]+'s'):x[1])).join(', ')}</div>${table('co_'+f,cols,shown,x=>x.o,{k:'_',d:1}).replace(/^<div class="card">|<\/div>$/g,'')}${L.length>5?`<button class="btn sm comore" data-more="${f}">${more?'Show fewer':'Show all '+L.length}</button>`:''}`
-   :`<div class="cosum">${ts.length?'<b>Nothing left to do.</b> Every task is complete and every entry is posted.':'No close tasks for this period.'}</div>`}</section>`}).join('');
- return head+(cards||'<div class="card"><div class="empty">No company matches these filters.</div></div>')}
+ let C=Object.entries(FIRMS).map(([f,name])=>{const es=ents().filter(e=>e.firm===f);if(!es.length)return null;const sts=es.map(e=>entStatus(e,per)),L=todo(es,per),ts=S.tasks.filter(t=>t.per===per&&es.some(e=>e.id===t.ent));
+  return{id:f,name,es,L,sub:es.length+(es.length>1?' legal entities':' legal entity'),st:RANK.find(r=>sts.includes(r)),done:ts.filter(t=>t.st==='Complete').length,total:ts.length,left:L.length,late:L.filter(x=>x.late).length,bl:L.filter(x=>x.st==='Blocked').length,ap:L.filter(x=>['Waiting for review','Ready for review','Reviewed','Approved'].includes(x.st)).length}}).filter(Boolean);
+ if(big)C=C.concat(sample());
+ const cur=U.f.ovst||'all',K={name:c=>c.name.toLowerCase(),st:c=>RANK.indexOf(c.st)*1000-c.late,pr:c=>c.total?c.done/c.total:-1,left:c=>c.left,late:c=>c.late,bl:c=>c.bl,ap:c=>c.ap},so=U.sort.cos||{k:'st',d:1};
+ const R=C.filter(c=>fok('ovst',c.st)&&hit('co',c.name)).sort((a,b)=>{const x=K[so.k](a),y=K[so.k](b);return(x>y?1:x<y?-1:0)*so.d||(a.name<b.name?-1:1)});
+ const PG=25,pages=Math.max(1,Math.ceil(R.length/PG)),pg=Math.min(U.f.copage||0,pages-1),show=R.slice(pg*PG,pg*PG+PG);
+ const th=(k,l,n)=>`<th data-sort="cos|${k}" class="${n?'num':''}">${l}<span class="ar">${so.k===k?(so.d>0?'▲':'▼'):''}</span></th>`,z=n=>n?`<b>${n}</b>`:'<span class="sub">0</span>';
+ const detail=c=>{if(!c.es)return'<div class="cosum">Sample company, added to show the list at full size. It has no detail in the prototype.</div>';
+  const cols=[{k:'what',l:'Still to do',v:x=>x.what,h:x=>`${esc(x.what)}<div class="sub">${c.es.length>1?esc($e(x.ent).n)+' · ':''}${esc(x.kind)}</div>`},{k:'st',l:'Status',v:x=>x.st,h:x=>chip(x.st)+(x.late?' <span class="chip c-red">Past due</span>':'')},{k:'who',l:'Owner',v:x=>P[x.who].n},{k:'due',l:'Due',v:x=>x.due||'9999',h:x=>x.due?dfmt(x.due):''}];
+  const order=x=>(x.st==='Blocked'?0:x.late?1:2)+(x.due||'9999');
+  return`<div class="coents">${c.es.map(e=>{const[a,b]=prog(e,per);return`<a href="#" data-open="ent:${e.id}"><b>${esc(e.n)}</b><span class="sub">${e.c} · ${e.ccy} · ${e.sys}</span>${e.live?`<div class="bar"><i style="width:${b?a/b*100:0}%"></i></div><span class="sub">Open close workspace</span>`:`<span class="sub">${esc(e.why)}</span>`}</a>`}).join('')}</div>
+  ${c.L.length?table('co_'+c.id,cols,c.L.slice().sort((a,b)=>order(a)<order(b)?-1:1),x=>x.o,{k:'_',d:1}):`<div class="cosum">${c.total?'<b>Nothing left to do.</b> Every task is complete and every entry is posted.':'No close tasks for this period.'}</div>`}`};
+ return`<div class="tools">${seg}${search('co','Find a company')}<label class="tog"><input type="checkbox" data-demo ${big?'checked':''}> Show how it looks with 300 companies</label></div>
+ <div class="tools"><div class="seg">${[['all','All']].concat(RANK.map(r=>[r,r])).map(([k,l])=>`<button data-st="${k}" class="${cur===k?'on':''}">${l} ${k==='all'?C.length:C.filter(c=>c.st===k).length}</button>`).join('')}</div></div>
+ ${show.length?`<div class="card"><table class="cos"><thead><tr>${th('name','Company')}${th('st','Close status')}${th('pr','Tasks complete')}${th('left','Left to do',1)}${th('late','Past due',1)}${th('bl','Blocked',1)}${th('ap','Waiting for approval',1)}</tr></thead><tbody>${show.map(c=>{const op=U.f.coopen===c.id;
+  return`<tr data-co="${c.id}" class="corow${op?' op':''}"><td class="main" data-l="Company"><span class="tw">${op?'▾':'▸'}</span>${esc(c.name)}<div class="sub">${c.sub}</div></td><td data-l="Close status">${chip(c.st)}</td>
+  <td data-l="Tasks complete">${c.total?`<div class="bar"><i style="width:${c.done/c.total*100}%"></i></div><div class="sub">${c.done} of ${c.total}</div>`:'<span class="sub">None</span>'}</td>
+  <td class="num" data-l="Left to do">${z(c.left)}</td><td class="num" data-l="Past due">${c.late?`<b style="color:var(--red)">${c.late}</b>`:z(0)}</td><td class="num" data-l="Blocked">${c.bl?`<b style="color:var(--red)">${c.bl}</b>`:z(0)}</td><td class="num" data-l="Waiting for approval">${z(c.ap)}</td></tr>${op?`<tr class="codet"><td colspan="7">${detail(c)}</td></tr>`:''}`}).join('')}</tbody></table></div>
+ <div class="pager"><span class="sub">Showing ${pg*PG+1} to ${pg*PG+show.length} of ${R.length} ${R.length===1?'company':'companies'}${R.length<C.length?' (filtered from '+C.length+')':''}. Worst first unless you sort.</span>${pages>1?`<button class="btn sm" data-pg="-1" ${pg?'':'disabled'}>Previous</button><span class="sub">Page ${pg+1} of ${pages}</span><button class="btn sm" data-pg="1" ${pg<pages-1?'':'disabled'}>Next</button>`:''}</div>`
+ :'<div class="card"><div class="empty">No company matches these filters.</div></div>'}`}
 const prog=(e,per)=>{const ts=S.tasks.filter(t=>t.ent===e.id&&t.per===per);return[ts.filter(t=>t.st==='Complete').length,ts.length]};
 function close(){const per=U.per,ts=S.tasks.filter(t=>t.per===per&&inE(t.ent)&&fok('clst',t.st)&&fok('clown',t.own)&&hit('cl',t.title,$e(t.ent).n,P[t.own].n,t.why));
  const all=S.tasks.filter(t=>t.per===per&&inE(t.ent)),one=U.ent!=='all';
@@ -315,7 +330,7 @@ function dIc(i){const mineIc=i.oa===S.me||i.ob===S.me,d=Math.abs(i.aa-i.ba);
  ${i.st==='Difference'?'<div class="note">Correcting entries are prepared in Accruals and journal entries and go through review and approval there.</div>':''}${coms(i)}${hist(i)}<!--F-->${f}`}
 const cur=()=>{if(!U.open)return null;const[t,id]=U.open.split(/:(.+)/);return{t,o:(t==='task'?S.tasks:t==='je'?S.je:S.ic).find(x=>x.id===id)}};
 /* ---------- shell ---------- */
-const NAV=[['overview','Group overview'],['close','Close workspace'],['entries','Accruals and journals'],['interco','Intercompany'],['queue','Approvals and exceptions']];
+const NAV=[['overview','Companies'],['close','Close workspace'],['entries','Accruals and journals'],['interco','Intercompany'],['queue','Approvals and exceptions']];
 function render(){const per=U.per,cnt={close:S.tasks.filter(t=>t.per===per&&inE(t.ent)&&t.st!=='Complete'&&t.st!=='Not started').length,entries:S.je.filter(j=>j.per===per&&inE(j.ent)&&!['Posted','Rejected'].includes(j.st)).length,interco:S.ic.filter(i=>i.per===per&&(inE(i.a)||inE(i.b))&&i.st!=='Matched').length};
  const c=cur(),e=U.ent==='all'?null:$e(U.ent);let d='';
  if(c&&c.o){const html=(c.t==='task'?dTask:c.t==='je'?dJe:dIc)(c.o).split('<!--F-->'),en=$e(c.o.ent||c.o.a);
@@ -358,6 +373,11 @@ function act(a){const c=cur(),o=c&&c.o,set=(st,msg,x)=>{o.st=st;log(o,x||msg);to
 document.addEventListener('click',ev=>{const t=ev.target,q=s=>t.closest(s);let x;
  if((x=q('[data-act]'))){if(x.disabled)return;act(x.dataset.act);return render()}
  if((x=q('[data-nav]'))){U.r=x.dataset.nav;U.open=null;window.scrollTo(0,0);return render()}
+ if((x=q('[data-st]'))){U.f.ovst=x.dataset.st;U.f.copage=0;return render()}
+ if((x=q('[data-pg]'))){U.f.copage=(U.f.copage||0)+ +x.dataset.pg;window.scrollTo(0,0);return render()}
+ if((x=q('[data-open]'))&&x.closest('.codet')){ev.preventDefault();const v=x.dataset.open;if(v.startsWith('ent:')){U.ent=v.slice(4);U.r='close';window.scrollTo(0,0)}else U.open=v;return render()}
+ if(q('.codet'))return;
+ if((x=q('[data-co]'))){U.f.coopen=U.f.coopen===x.dataset.co?'':x.dataset.co;return render()}
  if((x=q('[data-view]'))){U.f.ovview=x.dataset.view;return render()}
  if((x=q('[data-more]'))){U.f['more_'+x.dataset.more]=!U.f['more_'+x.dataset.more];return render()}
  if((x=q('[data-tab]'))){U.f.qtab=x.dataset.tab;return render()}
@@ -365,11 +385,12 @@ document.addEventListener('click',ev=>{const t=ev.target,q=s=>t.closest(s);let x
  if((x=q('[data-open]'))){ev.preventDefault();const v=x.dataset.open;if(v.startsWith('ent:')){U.ent=v.slice(4);U.r='close';window.scrollTo(0,0)}else U.open=v;return render()}});
 document.addEventListener('change',ev=>{const t=ev.target;
  if(t.dataset.ctx){const k=t.dataset.ctx;if(k==='me'){S.me=t.value;save()}else U[k]=t.value;if(k==='firm')U.ent='all';return render()}
+ if('demo' in t.dataset){U.f.demo300=t.checked?'on':'';U.f.copage=0;return render()}
  if(t.dataset.f){U.f[t.dataset.f]=t.value;return render()}
  if(t.dataset.chk){const o=cur().o;o.chk[+t.dataset.chk].d=t.checked;save();return render()}});
-document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.q){U.q[t.dataset.q]=t.value;const p=t.selectionStart;render();const n=document.querySelector(`[data-q="${t.dataset.q}"]`);n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.q){U.q[t.dataset.q]=t.value;U.f.copage=0;const p=t.selectionStart;render();const n=document.querySelector(`[data-q="${t.dataset.q}"]`);n.focus();n.setSelectionRange(p,p)}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(U.modal)U.modal=null;else U.open=null;render()}});
-new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{if(k in U)U[k]=v});
+new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>{if(k.startsWith('f.'))U.f[k.slice(2)]=v;else if(k in U)U[k]=v});
 render();
 
 </script>

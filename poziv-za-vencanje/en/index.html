@@ -38,24 +38,22 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 @media (hover:hover){.dugme:hover{background:#55191d}}
 :focus-visible{outline:2px solid var(--crvena);outline-offset:4px}
 
-/* ram: tanka linija, a na njoj gore i dole njihov pecat. --ivica = razmak linije od ruba levo i desno,
-   --gore = razmak gore i dole (da pecat stane ceo), --ugao = vazduh izmedju rama i teksta */
-:root{--ivica:clamp(12px,3.4vmin,26px);--pecat:clamp(42px,11.5vmin,76px);--gore:calc(var(--pecat)*.5 + 6px);--ugao:clamp(54px,18vmin,124px);--linija:1px}
-@media (min-width:760px){:root{--linija:1.5px}}
-.okvir{position:absolute;inset:var(--gore) var(--ivica);color:#a5693f;pointer-events:none;
+/* ram: dupla linija, spoljna jaca, unutrasnja tanja. --ivica = razmak od ruba ekrana, --unutra = do unutrasnje linije,
+   --ugao = vazduh izmedju rama i teksta */
+:root{--ivica:clamp(9px,2.8vmin,24px);--razmak:clamp(6px,1.8vmin,12px);--unutra:calc(var(--ivica) + var(--razmak));--ugao:clamp(54px,18vmin,124px)}
+.okvir,.okvir::after{position:absolute;inset:var(--ivica);color:#a5693f;pointer-events:none;--linija:1.5px;
  background:linear-gradient(currentColor,currentColor) 50% 0/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 0 50%/var(--linija) 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 50%/var(--linija) 100% no-repeat}
-.okvir img{position:absolute;left:50%;top:0;width:var(--pecat);height:auto;translate:-50% -50%;filter:drop-shadow(0 1px 1px rgba(45,12,5,.45))}
-.okvir img+img{top:100%}
+.okvir::after{content:"";inset:var(--razmak);color:inherit;--linija:1px;opacity:.65}
 .reci .okvir{color:#d9ab8c}
 
 /* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze; isecen je tacno po liniji rama */
-.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:var(--gore) var(--ivica);background:url(../assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
+.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:var(--unutra);background:url(../assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
 .broji::before{background-position:30% 40%}.kraj::before{background-position:70% 65%}
 .prvi>*,.broji>*,.kraj>*{position:relative}
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}
 
 /* prvi ekran */
-.prvi{min-height:calc(100*var(--vh));padding:calc(var(--gore) + var(--pecat)*.5 + 1.8*var(--vh)) calc(var(--ivica) + 12px) calc(var(--gore) + var(--pecat)*.5 + 16px);display:flex;flex-direction:column;align-items:center}
+.prvi{min-height:calc(100*var(--vh));padding:calc(var(--unutra) + 5.5*var(--vh)) calc(var(--unutra) + 8px) calc(var(--unutra) + 3*var(--vh));display:flex;flex-direction:column;align-items:center}
 /* raspored po njihovom primeru: poziv i datum kurzivom gore, razmak, imena razmaknutim slovima, kosi & */
 .prvi{--slovo:min(9vw,9*var(--vh),88px)}
 .prvi h1{font-size:var(--slovo);letter-spacing:.045em;margin:min(2.7em,10.5*var(--vh)) 0 auto}
@@ -91,7 +89,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .mesta article+article{margin-top:66px}
 @media (min-width:760px){.mesta{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.mesta h2{grid-column:1/-1}.mesta article+article{margin-top:0}}
 
-.kraj{padding-bottom:calc(var(--gore) + var(--pecat)*.5 + 22px)}
+.kraj{padding-bottom:calc(var(--unutra) + 26px)}
 .kraj h2{margin:.3em 0 34px}
 .kraj>img{display:block;width:min(66vw,400px);height:auto;margin:0 auto;scale:-1 1}
 
@@ -120,14 +118,13 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .kraj>img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
 @keyframes dah{from{rotate:-.9deg}to{rotate:.9deg}}
 
-/* ram se iscrta od sredine ka uglovima, pa se pojave pecati */
-.js .okvir{background-size:0 var(--linija),0 var(--linija),var(--linija) 0,var(--linija) 0;transition:background-size 1.5s cubic-bezier(.4,.1,.2,1) .15s}
-.js .okvir img{opacity:0;transition:opacity .9s 1.25s}
-.js .okvir.tu{background-size:100% var(--linija),100% var(--linija),var(--linija) 100%,var(--linija) 100%}
-.js .okvir.tu img{opacity:1}
+/* ram se iscrta od sredine ka uglovima, prvo spoljna, pa unutrasnja linija */
+.js .okvir,.js .okvir::after{background-size:0 var(--linija),0 var(--linija),var(--linija) 0,var(--linija) 0;transition:background-size 1.5s cubic-bezier(.4,.1,.2,1) .15s}
+.js .okvir::after{transition-delay:.45s}
+.js .okvir.tu,.js .okvir.tu::after{background-size:100% var(--linija),100% var(--linija),var(--linija) 100%,var(--linija) 100%}
 
 /* latice: padnu jednom, iza teksta */
-.latice{position:absolute!important;inset:var(--gore) var(--ivica);overflow:hidden;pointer-events:none}
+.latice{position:absolute!important;inset:var(--unutra);overflow:hidden;pointer-events:none}
 .latice i{position:absolute;top:-44px;left:var(--x);width:var(--v);height:var(--v);animation:pad var(--t) linear var(--c) both}
 .latice b{display:block;width:100%;height:100%;background:var(--s) center/contain no-repeat;animation:okret var(--o) ease-in-out var(--c) infinite alternate}
 @keyframes pad{from{transform:translateY(0)}to{transform:translateY(calc(var(--visina) + 90px))}}
@@ -149,25 +146,25 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 </button>
 
 <main>
-<section class="prvi"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div>
+<section class="prvi"><div class="okvir" aria-hidden="true"></div>
   <p>We joyfully invite you to our wedding</p>
   <p class="datum">On Saturday, 30 January 2027</p>
   <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
 </section>
 
-<section class="reci"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div><div class="tekst">
+<section class="reci"><div class="okvir" aria-hidden="true"></div><div class="tekst">
   <p class="prva p">They say it’s not only where you travel that matters, but who you travel with.</p>
   <p class="p">So far we have gathered many miles, photographs and stories, and now a brand new journey awaits us.</p>
   <p class="p">We would love you to be part of this stop along our way.</p>
 </div></section>
 
-<section class="broji"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div>
+<section class="broji"><div class="okvir" aria-hidden="true"></div>
   <h2 class="p" id="naslov">See you in</h2>
   <div class="sat p" id="sat" role="timer"><div><b id="d">–</b><span id="dt">days</span></div><div><b id="h">–</b><span id="ht">hours</span></div><div><b id="m">–</b><span id="mt">minutes</span></div></div>
   <a class="dugme p" href="wedding.ics">Add to calendar</a>
 </section>
 
-<section class="gde"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div><div class="mesta">
+<section class="gde"><div class="okvir" aria-hidden="true"></div><div class="mesta">
   <h2 class="p">Where and when</h2>
   <article class="p">
     <p class="vreme">16:00</p>
@@ -183,13 +180,13 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   </article>
 </div></section>
 
-<section class="kraj"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div>
+<section class="kraj"><div class="okvir" aria-hidden="true"></div>
   <p class="p">With love,</p>
   <h2 class="p">Aleks &amp; Matija</h2>
   <img class="p" src="../assets/buket.webp" width="1000" height="1501" alt="" loading="lazy">
 </section>
 
-<section class="reci potvrda"><div class="okvir" aria-hidden="true"><img src="../assets/pecat.webp" alt="" width="593" height="582"><img src="../assets/pecat.webp" alt="" width="593" height="582"></div><div class="tekst">
+<section class="reci potvrda"><div class="okvir" aria-hidden="true"></div><div class="tekst">
   <p class="prva p">Please confirm your attendance by 20&nbsp;January&nbsp;2027.</p>
   <p class="p">Parking is provided for all guests.</p>
 </div></section>

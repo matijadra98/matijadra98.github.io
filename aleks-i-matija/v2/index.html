@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#d9b47e">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Aleksandra i Matija, 30. januar 2027.">
 <meta property="og:description" content="Pozivnica za venčanje. Dodirnite pečat da je otvorite.">
@@ -31,24 +31,29 @@ body{font:400 clamp(21px,1.1rem + .5vw,25px)/1.45 CG,"Times New Roman",serif;col
 h1,h2{font-weight:400;color:var(--crvena);line-height:1.1;text-wrap:balance}
 h2{font-size:clamp(42px,8vw,64px)}
 p{text-wrap:pretty}
-section{position:relative;padding:clamp(72px,13vw,128px) 24px}
+section{position:relative;padding:clamp(72px,13vw,128px) calc(var(--ram) + 16px)}
 .dugme{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:4px 26px 7px;background:var(--bordo);color:#fff;font:600 20px/1 CG,serif;text-decoration:none;border-radius:3px;transition:background .2s}
 @media (hover:hover){.dugme:hover{background:#55191d}}
 :focus-visible{outline:2px solid var(--crvena);outline-offset:4px}
 
+/* ram: bela ivica i tanka linija, stoji preko koverte i stranice */
+:root{--ram:clamp(12px,3.4vw,26px)}
+.ram{position:fixed;inset:0;z-index:30;pointer-events:none;border:var(--ram) solid #fff}
+.ram::after{content:"";position:absolute;inset:0;border:1px solid var(--bordo)}
+
 /* prvi ekran */
-.prvi{min-height:calc(100*var(--vh));padding:calc(7*var(--vh)) 24px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.prvi h1{font-size:min(10.3vw,9*var(--vh),84px);margin:calc(2.6*var(--vh)) 0 calc(2*var(--vh))}
+.prvi{min-height:calc(100*var(--vh));padding:calc(8*var(--vh)) calc(var(--ram) + 8px) 0;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.prvi h1{font-size:min(9.7vw,9*var(--vh),84px);margin:calc(2.6*var(--vh)) 0 calc(2*var(--vh))}
 .prvi h1 span{display:block;white-space:nowrap}
 .prvi h1 .i{font-size:.8em;line-height:1.15}
-.prvi .datum{font-size:1.2em}
+.prvi p{font-size:min(1em,5vw)}.prvi .datum{font-size:1.2em}
 .prvi img{display:block;width:min(86vw,460px,calc(44*var(--vh)));height:auto;margin-top:calc(1*var(--vh))}
 
 /* uvodne reci */
 .reci{background:var(--bordo);color:#fff;overflow:hidden}
 .reci::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;background:url(assets/cvet.webp) center/contain no-repeat;opacity:.2}
 .reci div{position:relative;max-width:21em;margin:0 auto}
-.reci .prva{font-size:1.5em;line-height:1.25;font-weight:600;margin-bottom:1.1em}
+.reci .prva{text-wrap:balance;font-size:min(1.5em,7.2vw);line-height:1.25;font-weight:600;margin-bottom:1.1em}
 .reci p+p+p{margin-top:1.1em}
 
 /* odbrojavanje */
@@ -57,8 +62,8 @@ section{position:relative;padding:clamp(72px,13vw,128px) 24px}
 .sat[hidden]{display:none}
 
 /* gde i kada */
-.gde{background:url(assets/papir.webp) center/400px;padding-left:18px;padding-right:18px}
-.luk{max-width:620px;margin:0 auto;background:#fff;border-radius:400px 400px 4px 4px;padding:clamp(110px,27vw,170px) 22px clamp(56px,10vw,80px);box-shadow:0 18px 50px rgba(80,45,10,.28)}
+.gde{background:url(assets/papir.webp) center/400px;padding-left:calc(var(--ram) + 14px);padding-right:calc(var(--ram) + 14px)}
+.luk{max-width:620px;margin:0 auto;background:#fff;border-radius:400px 400px 4px 4px;padding:clamp(110px,27vw,170px) 22px clamp(56px,10vw,80px);box-shadow:0 1px 2px rgba(80,45,10,.35)}
 .luk h2{margin-bottom:.9em}
 .vreme{font-size:clamp(44px,11vw,60px);line-height:1;font-variant-numeric:lining-nums}
 .luk h3{font-size:1.35em;font-weight:600;color:var(--crvena);margin:.35em 0 .1em;line-height:1.2}
@@ -71,12 +76,12 @@ section{position:relative;padding:clamp(72px,13vw,128px) 24px}
 
 /* koverta preko celog ekrana */
 .koverta{position:fixed;inset:0;z-index:20;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;display:block;color:inherit;font:inherit;touch-action:manipulation}
-.dzep{position:absolute;inset:0;filter:drop-shadow(0 -3px 14px rgba(60,30,5,.45));transition:transform 1.5s cubic-bezier(.6,.02,.3,1) .95s}
-.dzep i{position:absolute;inset:0;background:linear-gradient(rgba(90,50,10,.16),rgba(255,240,205,.14)),url(assets/papir.webp) center/400px;clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
+.dzep{position:absolute;inset:0;filter:drop-shadow(0 -1px 1.5px rgba(70,38,8,.5));transition:transform 1.5s cubic-bezier(.6,.02,.3,1) .95s}
+.dzep i{position:absolute;inset:0;background:linear-gradient(rgba(110,66,20,.13),rgba(110,66,20,.13)),url(assets/papir.webp) center/400px;clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
 .poklopac{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(0deg);transition:transform 1.25s cubic-bezier(.55,.03,.6,.9) .2s,visibility 0s 1.45s}
-.list{position:absolute;inset:0;filter:drop-shadow(0 8px 12px rgba(60,30,5,.5))}
+.list{position:absolute;inset:0;filter:drop-shadow(0 1px 1.5px rgba(70,38,8,.6))}
 .list i{position:absolute;inset:0;background:url(assets/reljef.webp) 50% 100%/cover;background-size:max(100vw,calc(66*var(--vh))) auto;background-position:50% 0;background-color:#d9b47e;clip-path:polygon(0 0,100% 0,100% 26%,50% 63%,0 26%)}
-.poklopac img{position:absolute;left:50%;top:62%;width:clamp(128px,min(38vw,20*var(--vh)),190px);height:auto;translate:-50% -50%;filter:drop-shadow(0 7px 8px rgba(50,10,5,.5));transition:scale .2s}
+.poklopac img{position:absolute;left:50%;top:62%;width:clamp(128px,min(38vw,20*var(--vh)),190px);height:auto;translate:-50% -50%;filter:drop-shadow(0 1px 1px rgba(45,12,5,.6));transition:scale .2s}
 .koverta:active .poklopac img{scale:.95}
 .poruka{position:absolute;left:0;right:0;bottom:max(calc(9*var(--vh)),34px);font-size:24px;color:#4a2412;transition:opacity .3s}
 .otvara .poklopac{transform:rotateX(96deg);visibility:hidden}
@@ -97,6 +102,8 @@ section{position:relative;padding:clamp(72px,13vw,128px) 24px}
   <span class="poklopac"><span class="list"><i></i></span><img src="assets/pecat.webp" alt="" width="593" height="582"></span>
   <span class="poruka">Dodirnite pečat</span>
 </button>
+
+<div class="ram" aria-hidden="true"></div>
 
 <main>
 <section class="prvi">

@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /aleks-i-matija/
+Allow: /poziv-za-vencanje/
 Disallow: /

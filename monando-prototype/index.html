@@ -55,6 +55,9 @@ tr[data-open]{cursor:pointer}tr[data-open]:hover td{background:#FAF8F3}
 .c-grey{background:#EEEBE3;color:#4A5754}.c-ink{background:#fff;color:var(--ink);border-color:var(--ink)}.c-amber{background:#FBEFD2;color:var(--amber)}
 .c-red{background:#F8DEDA;color:var(--red)}.c-green{background:#D9F2E7;color:var(--gd)}.c-ai{background:#fff;color:var(--mut);border-color:var(--line);font-weight:500}
 .bar{height:7px;background:#EEEBE3;border-radius:4px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--green)}
+.co{margin-bottom:16px}.cohead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px}.cohead h3{margin:0;font-size:19px}
+.coents{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px}.coents a{flex:1 1 260px;max-width:420px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:3px}.coents a:hover{border-color:var(--ink)}.coents .bar{margin-top:4px}
+.cosum{padding:10px 16px;border-top:1px solid var(--line);background:#FBFAF7;font-size:14px}.comore{margin:10px 16px 14px}
 .empty{padding:26px;text-align:center;color:var(--mut)}
 .phase{margin-bottom:14px}.phase h3{font-size:15px;margin:0;padding:11px 14px;background:#FBFAF7;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .phase h3 span{font-weight:400;color:var(--mut);font-size:13.5px}
@@ -184,10 +187,10 @@ const can=a=>P[S.me].can.includes(a);
 function log(o,x){const h={t:now(),w:S.me,x};o.hist.push(h);S.log.push(Object.assign({id:o.id},h));save()}
 function entStatus(e,per){const ts=S.tasks.filter(t=>t.ent===e.id&&t.per===per);if(!e.live||!ts.length)return'Not set up';
  if(ts.every(t=>t.st==='Complete'))return'Signed off';if(ts.every(t=>t.st==='Not started'))return'Not started';if(ts.some(t=>t.st==='Blocked'))return'Blocked';if(ts.some(late))return'At risk';return'On track'}
-function table(id,cols,rows,open,dflt){const s=U.sort[id]||dflt||{k:cols[0].k,d:1},c=cols.find(c=>c.k===s.k)||cols[0];
- rows=rows.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return(x>y?1:x<y?-1:0)*s.d});
+function table(id,cols,rows,open,dflt){const s=U.sort[id]||dflt||{k:cols[0].k,d:1},c=cols.find(c=>c.k===s.k);
+ if(c)rows=rows.slice().sort((a,b)=>{const x=c.v(a),y=c.v(b);return(x>y?1:x<y?-1:0)*s.d});
  if(!rows.length)return'<div class="card"><div class="empty">Nothing matches these filters.</div></div>';
- return`<div class="card"><table><thead><tr>${cols.map(c=>`<th data-sort="${id}|${c.k}" class="${c.num?'num':''}">${c.l}<span class="ar">${s.k===c.k?(s.d>0?'▲':'▼'):''}</span></th>`).join('')}</tr></thead><tbody>${
+ return`<div class="card"><table><thead><tr>${cols.map(c=>`<th data-sort="${id}|${c.k}" class="${c.num?'num':''}">${c.l}<span class="ar">${c&&s.k===c.k?(s.d>0?'▲':'▼'):''}</span></th>`).join('')}</tr></thead><tbody>${
  rows.map(r=>`<tr data-open="${open(r)}">${cols.map((c,i)=>`<td class="${c.num?'num':''}${i===0?' main':''}" data-l="${c.l}">${c.h?c.h(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 const search=(k,ph)=>`<input type="search" data-q="${k}" placeholder="${ph}" value="${esc(U.q[k]||'')}" aria-label="Search">`;
 const sel=(k,opts,lab)=>`<select data-f="${k}" aria-label="${lab}">${opts.map(o=>`<option value="${esc(o[0])}"${(U.f[k]||'all')===o[0]?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
@@ -199,17 +202,36 @@ function overview(){const per=U.per,rows=ents().filter(e=>fok('ovst',entStatus(e
  const k=[[ents().filter(e=>entStatus(e,per)==='Signed off').length+' of '+ents().filter(e=>e.live).length,'Entities signed off'],[ts.filter(late).length,'Tasks past their due day'],[ts.filter(t=>t.st==='Blocked').length,'Blocked tasks'],
   [je.filter(j=>['Ready for review','Reviewed','Approved'].includes(j.st)).length,'Entries waiting for a person'],[ic.filter(i=>i.st!=='Matched').length,'Intercompany items not agreed']];
  const att=ts.filter(t=>t.st==='Blocked'||late(t)).sort((a,b)=>a.due<b.due?-1:1).slice(0,8);
- return`<h1>Group overview</h1><p class="lead">State of the close for ${$p(per).n} across the group. Open a row to work in that entity.</p>
+ return`<h1>Group overview</h1><p class="lead">State of the close for ${$p(per).n}, company by company, with what is still left to do in each.</p>
  <div class="kpis">${k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
- <div class="tools">${sel('ovst',[['all','All statuses'],...['Signed off','On track','At risk','Blocked','Not started','Not set up'].map(s=>[s,s])],'Status')}</div>
- ${table('ov',[{k:'n',l:'Entity',v:e=>e.n,h:e=>`${esc(e.n)}<div class="sub">${FIRMS[e.firm]} · ${e.c} · ${e.ccy} · ${e.sys}</div>`},
+ ${ovBody(per,rows)}
+ <h2>Needs attention</h2>${att.length?table('att',[{k:'title',l:'Task',v:t=>t.title,h:t=>`${esc(t.title)}<div class="sub">${esc($e(t.ent).n)}</div>`},{k:'st',l:'Status',v:t=>t.st,h:t=>chip(t.st)+(late(t)?' '+chip('Overdue').replace('c-grey','c-red'):'')},
+  {k:'why',l:'Reason',v:t=>t.why||'Past its due day'},{k:'own',l:'Owner',v:t=>P[t.own].n},{k:'due',l:'Due',v:t=>t.due,h:t=>dfmt(t.due)}],att,t=>'task:'+t.id,{k:'due',d:1}):'<div class="card"><div class="empty">Nothing is blocked or late for this selection.</div></div>'}`}
+const RANK=['Blocked','At risk','On track','Not started','Signed off','Not set up'];
+function todo(es,per){const ids=es.map(e=>e.id),L=[];
+ S.tasks.filter(t=>t.per===per&&ids.includes(t.ent)&&t.st!=='Complete').forEach(t=>L.push({o:'task:'+t.id,what:t.title,ent:t.ent,kind:'Close task',st:t.st,who:t.own,due:t.due,late:late(t)}));
+ S.je.filter(j=>j.per===per&&ids.includes(j.ent)&&!['Posted','Rejected'].includes(j.st)).forEach(j=>L.push({o:'je:'+j.id,what:j.id+' '+j.desc,ent:j.ent,kind:j.kind,st:j.st,who:j.prep,due:''}));
+ S.ic.filter(i=>i.per===per&&(ids.includes(i.a)||ids.includes(i.b))&&i.st!=='Matched').forEach(i=>L.push({o:'ic:'+i.id,what:i.id+' '+i.kind+' with '+$e(ids.includes(i.a)?i.b:i.a).n,ent:ids.includes(i.a)?i.a:i.b,kind:'Intercompany',st:i.st,who:ids.includes(i.a)?i.oa:i.ob,due:''}));
+ return L}
+function ovBody(per,rows){const v=U.f.ovview||'firm';
+ const head=`<div class="tools"><div class="seg"><button data-view="firm" class="${v==='firm'?'on':''}">By company</button><button data-view="table" class="${v==='table'?'on':''}">All entities</button></div>${sel('ovst',[['all','All statuses'],...RANK.map(s=>[s,s])],'Status')}</div>`;
+ if(v==='table')return head+`${table('ov',[{k:'n',l:'Entity',v:e=>e.n,h:e=>`${esc(e.n)}<div class="sub">${FIRMS[e.firm]} · ${e.c} · ${e.ccy} · ${e.sys}</div>`},
   {k:'st',l:'Close status',v:e=>entStatus(e,per),h:e=>chip(entStatus(e,per))+(e.live?'':`<div class="sub">${esc(e.why)}</div>`)},
   {k:'pr',l:'Tasks complete',v:e=>prog(e,per)[0]/(prog(e,per)[1]||1),h:e=>{const[a,b]=prog(e,per);return b?`<div class="bar"><i style="width:${a/b*100}%"></i></div><div class="sub">${a} of ${b}</div>`:'<span class="sub">None</span>'}},
   {k:'late',l:'Past due',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&late(t)).length},
   {k:'bl',l:'Blocked',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Blocked').length},
-  {k:'ap',l:'Waiting for approval',num:1,v:e=>S.je.filter(j=>j.ent===e.id&&j.per===per&&j.st==='Reviewed').length+S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Waiting for review').length}],rows,e=>'ent:'+e.id)}
- <h2>Needs attention</h2>${att.length?table('att',[{k:'title',l:'Task',v:t=>t.title,h:t=>`${esc(t.title)}<div class="sub">${esc($e(t.ent).n)}</div>`},{k:'st',l:'Status',v:t=>t.st,h:t=>chip(t.st)+(late(t)?' '+chip('Overdue').replace('c-grey','c-red'):'')},
-  {k:'why',l:'Reason',v:t=>t.why||'Past its due day'},{k:'own',l:'Owner',v:t=>P[t.own].n},{k:'due',l:'Due',v:t=>t.due,h:t=>dfmt(t.due)}],att,t=>'task:'+t.id,{k:'due',d:1}):'<div class="card"><div class="empty">Nothing is blocked or late for this selection.</div></div>'}`}
+  {k:'ap',l:'Waiting for approval',num:1,v:e=>S.je.filter(j=>j.ent===e.id&&j.per===per&&j.st==='Reviewed').length+S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Waiting for review').length}],rows,e=>'ent:'+e.id)}`;
+ const cards=Object.entries(FIRMS).map(([f,name])=>{const es=ents().filter(e=>e.firm===f);if(!es.length)return'';
+  const sts=es.map(e=>entStatus(e,per)),st=RANK.find(r=>sts.includes(r));if(!fok('ovst',st))return'';
+  const L=todo(es,per),ts=S.tasks.filter(t=>t.per===per&&es.some(e=>e.id===t.ent)),done=ts.filter(t=>t.st==='Complete').length,more=U.f['more_'+f],n=k=>L.filter(x=>x.kind===k).length,tk=n('Close task'),ic=n('Intercompany'),je=L.length-tk-ic;
+  const cols=[{k:'what',l:'Still to do',v:x=>x.what,h:x=>`${esc(x.what)}<div class="sub">${es.length>1?esc($e(x.ent).n)+' · ':''}${esc(x.kind)}</div>`},{k:'st',l:'Status',v:x=>x.st,h:x=>chip(x.st)+(x.late?' <span class="chip c-red">Past due</span>':'')},
+   {k:'who',l:'Owner',v:x=>P[x.who].n},{k:'due',l:'Due',v:x=>x.due||'9999',h:x=>x.due?dfmt(x.due):''}];
+  const order=x=>(x.st==='Blocked'?0:x.late?1:2)+(x.due||'9999'),shown=L.slice().sort((a,b)=>order(a)<order(b)?-1:1).slice(0,more?999:5);
+  return`<section class="card co"><div class="cohead"><div><h3>${name}</h3><span class="sub">${es.length} ${es.length>1?'entities':'entity'}${ts.length?` · ${done} of ${ts.length} tasks complete`:''}</span></div>${chip(st)}</div>
+  <div class="coents">${es.map(e=>{const[a,b]=prog(e,per);return`<a href="#" data-open="ent:${e.id}"><b>${esc(e.n)}</b><span class="sub">${e.c} · ${e.ccy} · ${e.sys}</span>${e.live?`<div class="bar"><i style="width:${b?a/b*100:0}%"></i></div>`:`<span class="sub">${esc(e.why)}</span>`}</a>`}).join('')}</div>
+  ${L.length?`<div class="cosum"><b>${L.length} left to do:</b> ${[[tk,'close task'],[je,'entry','entries'],[ic,'intercompany item']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]>1?(x[2]||x[1]+'s'):x[1])).join(', ')}</div>${table('co_'+f,cols,shown,x=>x.o,{k:'_',d:1}).replace(/^<div class="card">|<\/div>$/g,'')}${L.length>5?`<button class="btn sm comore" data-more="${f}">${more?'Show fewer':'Show all '+L.length}</button>`:''}`
+   :`<div class="cosum">${ts.length?'<b>Nothing left to do.</b> Every task is complete and every entry is posted.':'No close tasks for this period.'}</div>`}</section>`}).join('');
+ return head+(cards||'<div class="card"><div class="empty">No company matches these filters.</div></div>')}
 const prog=(e,per)=>{const ts=S.tasks.filter(t=>t.ent===e.id&&t.per===per);return[ts.filter(t=>t.st==='Complete').length,ts.length]};
 function close(){const per=U.per,ts=S.tasks.filter(t=>t.per===per&&inE(t.ent)&&fok('clst',t.st)&&fok('clown',t.own)&&hit('cl',t.title,$e(t.ent).n,P[t.own].n,t.why));
  const all=S.tasks.filter(t=>t.per===per&&inE(t.ent)),one=U.ent!=='all';
@@ -336,6 +358,8 @@ function act(a){const c=cur(),o=c&&c.o,set=(st,msg,x)=>{o.st=st;log(o,x||msg);to
 document.addEventListener('click',ev=>{const t=ev.target,q=s=>t.closest(s);let x;
  if((x=q('[data-act]'))){if(x.disabled)return;act(x.dataset.act);return render()}
  if((x=q('[data-nav]'))){U.r=x.dataset.nav;U.open=null;window.scrollTo(0,0);return render()}
+ if((x=q('[data-view]'))){U.f.ovview=x.dataset.view;return render()}
+ if((x=q('[data-more]'))){U.f['more_'+x.dataset.more]=!U.f['more_'+x.dataset.more];return render()}
  if((x=q('[data-tab]'))){U.f.qtab=x.dataset.tab;return render()}
  if((x=q('[data-sort]'))){const[id,k]=x.dataset.sort.split('|'),s=U.sort[id];U.sort[id]={k,d:s&&s.k===k?-s.d:1};return render()}
  if((x=q('[data-open]'))){ev.preventDefault();const v=x.dataset.open;if(v.startsWith('ent:')){U.ent=v.slice(4);U.r='close';window.scrollTo(0,0)}else U.open=v;return render()}});

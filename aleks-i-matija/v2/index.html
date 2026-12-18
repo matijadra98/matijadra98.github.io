@@ -107,10 +107,36 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .otvara .dzep{transform:translateY(105%)}
 .otvara .poruka{opacity:0}
 
+/* prvi ekran posle otvaranja: imena se ispisuju sleva nadesno, buket izraste odozdo */
+.prvi p,.prvi h1 span,.prvi img{--kad:0s}
+.js .prvi p,.js .prvi .i{opacity:0;transition:opacity 1s var(--kad)}
+.js .prvi h1 span:not(.i){clip-path:inset(-20% 101% -30% -3%);transition:clip-path 1.25s cubic-bezier(.45,.1,.35,1) var(--kad)}
+.js .prvi img{clip-path:inset(100% 0 0 0);transition:clip-path 2.1s cubic-bezier(.3,.1,.2,1) var(--kad)}
+.prvi h1 span:first-child{--kad:.35s}.prvi h1 .i{--kad:1.15s}.prvi h1 span:last-child{--kad:1.35s}.prvi .datum{--kad:2.2s}.prvi img{--kad:1.5s}
+.otvoreno .prvi p,.otvoreno .prvi .i{opacity:1}
+.otvoreno .prvi h1 span:not(.i){clip-path:inset(-20% -3% -30% -3%)}
+.otvoreno .prvi img{clip-path:inset(0)}
+/* buket se jedva primetno njise */
+.prvi img,.kraj img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
+@keyframes dah{from{rotate:-.9deg}to{rotate:.9deg}}
+
+/* ram se iscrta od sredine ka uglovima, pa procvetaju irisi */
+.js .okvir{background-size:0 var(--linija),0 var(--linija),var(--linija) 0,var(--linija) 0;transition:background-size 1.5s cubic-bezier(.4,.1,.2,1) .15s}
+.js .okvir svg{opacity:0;transition:opacity .9s 1.25s}
+.js .okvir.tu{background-size:var(--d) var(--linija),var(--d) var(--linija),var(--linija) var(--d),var(--linija) var(--d)}
+.js .okvir.tu svg{opacity:1}
+
+/* latice: padnu jednom, iza teksta */
+.latice{position:absolute!important;inset:calc(var(--ivica) + var(--ugao)*.07);overflow:hidden;border-radius:calc(var(--ugao)*.84);pointer-events:none}
+.latice i{position:absolute;top:-44px;left:var(--x);width:var(--v);height:var(--v);animation:pad var(--t) linear var(--c) both}
+.latice b{display:block;width:100%;height:100%;background:var(--s) center/contain no-repeat;animation:okret var(--o) ease-in-out var(--c) infinite alternate}
+@keyframes pad{from{transform:translateY(0)}to{transform:translateY(calc(var(--visina) + 90px))}}
+@keyframes okret{from{transform:translateX(-26px) rotate(-70deg) rotateX(15deg)}to{transform:translateX(26px) rotate(80deg) rotateX(62deg)}}
+
 /* pojavljivanje pri skrolu */
 .js .p{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.3,1)}
 .js .p.tu{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.prvi img,.kraj img{animation:none}html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <noscript><style>.koverta{display:none}</style></noscript>
 <script>document.documentElement.className='js zatvoreno'</script>
@@ -174,8 +200,19 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   k.onclick=function(){
     if(k.classList.contains('otvara'))return;k.classList.add('otvara');
     var brzo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    setTimeout(function(){r.classList.add('otvoreno');document.querySelector('.prvi .okvir').classList.add('tu');latice('.prvi',13,1.2)},brzo?0:950);
     setTimeout(function(){r.classList.remove('zatvoreno');k.remove();document.querySelector('meta[name=theme-color]').content='#ffffff'},brzo?60:2500);
   };
+  function latice(gde,n,kad){
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var s=document.querySelector(gde),d=document.createElement('div'),u=function(a,b){return a+Math.random()*(b-a)},kraj=0,sir=Math.min(1.5,Math.max(1,innerWidth/700));
+    n=Math.round(n*sir);d.className='latice';d.setAttribute('aria-hidden','true');d.style.setProperty('--visina',s.offsetHeight+'px');
+    for(var i=0;i<n;i++){var l=document.createElement('i'),t=u(6.5,10.5),c=kad+i*.42+u(0,.5);kraj=Math.max(kraj,t+c);
+      l.style.cssText='--x:'+(i%3==1?(i*61.8)%92:i%2?u(0,13):u(80,93)).toFixed(1)+'%;--v:'+u(18,29).toFixed(0)+'px;--t:'+t.toFixed(1)+'s;--c:'+c.toFixed(1)+'s;--o:'+u(1.9,3.4).toFixed(1)+'s;--s:url(assets/latica-'+(i%3+1)+'.webp)';
+      l.appendChild(document.createElement('b'));d.appendChild(l)}
+    s.insertBefore(d,s.firstChild);setTimeout(function(){d.remove()},kraj*1000+300);
+  }
+
   // oblici: 1 dan, 2 dana; 1 sat, 2 sata, 5 sati; 1 minut, 2 minuta
   function oblik(n,a,b,c){var x=n%10,y=n%100;return x==1&&y!=11?a:x>1&&x<5&&(y<12||y>14)?b:c}
   var cilj=Date.parse('2027-01-30T16:00:00+01:00');
@@ -188,9 +225,9 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
     $('m').textContent=m;$('mt').textContent=oblik(m,'minut','minuta','minuta');
   }
   kucaj();setInterval(kucaj,5000);
-  var p=document.querySelectorAll('.p');
+  var p=document.querySelectorAll('.p,section:not(.prvi) .okvir');
   if(!('IntersectionObserver' in window)){p.forEach(function(e){e.classList.add('tu')});return}
-  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tu');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add('tu');o.unobserve(e.target);if(e.target.matches('.kraj h2'))latice('.kraj',9,.3)}})},{rootMargin:'0px 0px -8% 0px'});
   p.forEach(function(e){o.observe(e)});
 })();
 </script>

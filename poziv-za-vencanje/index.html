@@ -56,15 +56,14 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}
 
 /* prvi ekran */
-.prvi{min-height:calc(100*var(--vh));padding:calc(var(--ivica) + max(var(--ugao)*.82,7*var(--vh))) calc(var(--ivica) + 14px) calc(var(--ivica) + var(--ugao)*.34);display:flex;flex-direction:column;align-items:center}
+.prvi{min-height:calc(100*var(--vh));padding:calc(var(--ivica) + var(--ugao)*.4) calc(var(--ivica) + 14px);display:flex;flex-direction:column;align-items:center;justify-content:center}
 /* raspored po njihovom primeru: poziv i datum kurzivom gore, razmak, imena razmaknutim slovima, kosi & */
-.prvi{--slovo:min(9.8vw,8*var(--vh),84px)}
-.prvi h1{font-size:var(--slovo);letter-spacing:.045em;margin:calc(6.2*var(--vh)) 0 calc(1.2*var(--vh))}
+.prvi{--slovo:min(9.8vw,11*var(--vh),96px)}
+.prvi h1{font-size:var(--slovo);letter-spacing:.045em;margin:min(2em,12*var(--vh)) 0 0}
 .prvi h1 span{display:block;white-space:nowrap;text-indent:.045em}
-.prvi h1 .i{font:italic 450 1.08em/1 CG,serif;letter-spacing:0;text-indent:0;margin:min(.42em,2*var(--vh)) 0 min(.36em,1.7*var(--vh))}
+.prvi h1 .i{font:italic 450 1.08em/1 CG,serif;letter-spacing:0;text-indent:0;margin:min(.75em,5*var(--vh)) 0 min(.62em,4.2*var(--vh))}
 .prvi p{font:italic 600 calc(var(--slovo)*.53)/1.3 CG,serif;white-space:nowrap}
 .prvi .datum{font-weight:300}
-.prvi img{display:block;flex:1 1 0;min-height:min(clamp(250px,46vw,360px),max(170px,33*var(--vh)));width:100%;object-fit:contain;margin-top:calc(1.4*var(--vh))}
 
 /* uvodne reci */
 .reci{background:var(--bordo);color:#fff;overflow:hidden}
@@ -111,17 +110,15 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .otvara .dzep{transform:translateY(105%)}
 .otvara .poruka{opacity:0}
 
-/* prvi ekran posle otvaranja: imena se ispisuju sleva nadesno, buket izraste odozdo */
-.prvi p,.prvi h1 span,.prvi img{--kad:0s}
+/* prvi ekran posle otvaranja: imena se ispisuju sleva nadesno */
+.prvi p,.prvi h1 span{--kad:0s}
 .js .prvi p,.js .prvi .i{opacity:0;transition:opacity 1s var(--kad)}
 .js .prvi h1 span:not(.i){clip-path:inset(-20% 101% -30% -3%);transition:clip-path 1.25s cubic-bezier(.45,.1,.35,1) var(--kad)}
-.js .prvi img{clip-path:inset(100% 0 0 0);transition:clip-path 2.1s cubic-bezier(.3,.1,.2,1) var(--kad)}
-.prvi .datum{--kad:.35s}.prvi h1 span:first-child{--kad:.8s}.prvi h1 .i{--kad:1.6s}.prvi h1 span:last-child{--kad:1.8s}.prvi img{--kad:1.9s}
+.prvi .datum{--kad:.35s}.prvi h1 span:first-child{--kad:.8s}.prvi h1 .i{--kad:1.6s}.prvi h1 span:last-child{--kad:1.8s}
 .otvoreno .prvi p,.otvoreno .prvi .i{opacity:1}
 .otvoreno .prvi h1 span:not(.i){clip-path:inset(-20% -3% -30% -3%)}
-.otvoreno .prvi img{clip-path:inset(0)}
 /* buket se jedva primetno njise */
-.prvi img,.kraj img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
+.kraj img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
 @keyframes dah{from{rotate:-.9deg}to{rotate:.9deg}}
 
 /* ram se iscrta od sredine ka uglovima, pa procvetaju irisi */
@@ -140,7 +137,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 /* pojavljivanje pri skrolu */
 .js .p{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.3,1)}
 .js .p.tu{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.prvi img,.kraj img{animation:none}html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.kraj img{animation:none}html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <noscript><style>.koverta{display:none}</style></noscript>
 <script>document.documentElement.className='js zatvoreno'</script>
@@ -159,7 +156,6 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   <p>Sa radošću vas pozivamo na naše venčanje</p>
   <p class="datum">U subotu, 30. januara 2027. godine</p>
   <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
-  <img src="assets/buket.webp" width="1000" height="1501" alt="Buket irisa vezan bordo trakom">
 </section>
 
 <section class="reci"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div><div class="tekst">

@@ -47,6 +47,12 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .okvir svg:nth-child(4){left:auto;right:0;top:auto;bottom:0;transform:scale(-1)}
 .reci .okvir{color:#d9ab8c}
 
+/* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze */
+.prvi::before,.broji::before,.kraj::before{content:"";position:absolute;inset:0;background:url(assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
+.broji::before{background-position:30% 40%}.kraj::before{background-position:70% 65%}
+.prvi>*,.broji>*,.kraj>*{position:relative}
+.prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}
+
 /* prvi ekran */
 .prvi{min-height:calc(100*var(--vh));padding:calc(var(--ivica) + max(var(--ugao)*.82,7*var(--vh))) calc(var(--ivica) + 14px) calc(var(--ivica) + var(--ugao)*.34);display:flex;flex-direction:column;align-items:center}
 .prvi h1{font-size:min(9.7vw,8.6*var(--vh),84px);margin:calc(2.2*var(--vh)) 0 calc(1.6*var(--vh))}

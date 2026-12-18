@@ -16,14 +16,16 @@
 <meta name="twitter:image" content="https://poziv-za-vencanje.github.io/koverta.jpg">
 <title>Wedding invitation: Aleksandra &amp; Matija, 30 January 2027</title>
 <link rel="preload" as="image" href="../assets/reljef-zeleni.webp">
-<link rel="preload" as="image" href="../assets/pecat.webp">
+<link rel="preload" as="image" href="../assets/pecat-senka.webp">
+<link rel="preload" as="font" type="font/woff2" href="../assets/cg-400-latin-m.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/cg-kurziv-latin-m.woff2" crossorigin>
 <style>
-@font-face{font-family:CG;font-weight:400;src:url(../assets/cg-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
-@font-face{font-family:CG;font-weight:400;src:url(../assets/cg-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
-@font-face{font-family:CG;font-weight:600;src:url(../assets/cg-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
-@font-face{font-family:CG;font-weight:600;src:url(../assets/cg-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
-@font-face{font-family:CG;font-style:italic;font-weight:300 600;src:url(../assets/cg-kurziv-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
-@font-face{font-family:CG;font-style:italic;font-weight:300 600;src:url(../assets/cg-kurziv-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+@font-face{font-family:CG;font-weight:400;src:url(../assets/cg-400-latin-m.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:CG;font-weight:400;src:url(../assets/cg-400-latin-ext-m.woff2) format("woff2");unicode-range:U+0100-02BA}
+@font-face{font-family:CG;font-weight:600;src:url(../assets/cg-600-latin-m.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:CG;font-weight:600;src:url(../assets/cg-600-latin-ext-m.woff2) format("woff2");unicode-range:U+0100-02BA}
+@font-face{font-family:CG;font-style:italic;font-weight:300 600;src:url(../assets/cg-kurziv-latin-m.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:CG;font-style:italic;font-weight:300 600;src:url(../assets/cg-kurziv-latin-ext-m.woff2) format("woff2");unicode-range:U+0100-02BA}
 :root{--vh:1vh;--bordo:#70282c;--crvena:#921023;--tekst:#2b1c1c}
 @supports (height:1svh){:root{--vh:1svh}}
 *{box-sizing:border-box;margin:0}
@@ -41,14 +43,18 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 /* ram: dupla linija, spoljna jaca, unutrasnja tanja. --ivica = razmak od ruba ekrana, --unutra = do unutrasnje linije,
    --ugao = vazduh izmedju rama i teksta */
 :root{--ivica:clamp(9px,2.8vmin,24px);--razmak:clamp(6px,1.8vmin,12px);--unutra:calc(var(--ivica) + var(--razmak));--ugao:clamp(54px,18vmin,124px)}
-.okvir,.okvir::after{position:absolute;inset:var(--ivica);color:#a5693f;pointer-events:none;--linija:1.5px;
- background:linear-gradient(currentColor,currentColor) 50% 0/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 0 50%/var(--linija) 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 50%/var(--linija) 100% no-repeat}
-.okvir::after{content:"";inset:var(--razmak);color:inherit;--linija:1px;opacity:.65}
+.okvir{position:absolute;inset:var(--ivica);color:#a5693f;pointer-events:none}
+.okvir i{position:absolute;background:currentColor;left:0;top:0}
+.okvir i:nth-child(-n+2){right:0;height:1.5px}.okvir i:nth-child(2){top:auto;bottom:0}
+.okvir i:nth-child(3),.okvir i:nth-child(4){bottom:0;width:1.5px}.okvir i:nth-child(4){left:auto;right:0}
+.okvir i:nth-child(n+5){opacity:.65;left:var(--razmak);top:var(--razmak)}
+.okvir i:nth-child(5),.okvir i:nth-child(6){right:var(--razmak);height:1px}.okvir i:nth-child(6){top:auto;bottom:var(--razmak)}
+.okvir i:nth-child(n+7){bottom:var(--razmak);width:1px}.okvir i:nth-child(8){left:auto;right:var(--razmak)}
 .reci .okvir{color:#d9ab8c}
 
 /* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze; isecen je tacno po liniji rama */
-.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:var(--unutra);background:url(../assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
-.broji::before{background-position:30% 40%}.kraj::before{background-position:70% 65%}
+.prvi::before,.broji::before,.kraj::before{content:"";position:absolute;inset:var(--unutra);background:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(255,255,255,.58) 45%,rgba(255,255,255,0) 100%),url(../assets/reljef-bled.webp) var(--mesto,50% 0)/clamp(430px,62vw,860px);pointer-events:none}
+.broji::before{--mesto:30% 40%}.kraj::before{--mesto:70% 65%}
 .prvi>*,.broji>*,.kraj>*{position:relative}
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}
 
@@ -63,11 +69,11 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .prvi .datum{font-weight:300}
 
 /* veliki buket iza teksta, jedva obojen (izabrana proba 5) */
-.prvi>.pozadina{position:absolute;left:50%;top:50%;width:auto;height:min(88%,150vw);translate:-50% -50%;opacity:.2;pointer-events:none}
+.prvi>.pozadina{position:absolute;left:50%;top:50%;width:auto;height:min(88%,150vw);translate:-50% -50%;pointer-events:none}
 
 /* uvodne reci */
 .reci{background:var(--bordo);color:#fff;overflow:hidden}
-.reci::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;background:url(../assets/cvet.webp) center/contain no-repeat;opacity:.2}
+.reci::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;background:url(../assets/cvet-bled.webp) center/contain no-repeat}
 .reci .tekst{position:relative;max-width:21em;margin:0 auto}
 .reci .prva{text-wrap:balance;font-size:min(1.5em,7.2vw);line-height:1.25;font-weight:600;margin-bottom:1.1em}
 .reci p+p+p{margin-top:1.1em}
@@ -79,7 +85,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 
 /* gde i kada */
 .gde{background:var(--bordo);color:#fff;overflow:hidden}
-.gde::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;scale:-1 1;background:url(../assets/cvet.webp) center/contain no-repeat;opacity:.2}
+.gde::before{content:"";position:absolute;left:50%;top:50%;width:min(130vw,720px);aspect-ratio:838/900;translate:-50% -50%;scale:-1 1;background:url(../assets/cvet-bled.webp) center/contain no-repeat}
 .gde .okvir{color:#d9ab8c}
 .gde h2,.gde h3,.gde .vreme{color:#fff}
 .gde .dugme{background:#fff;color:var(--bordo)}
@@ -98,12 +104,14 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 
 /* koverta preko celog ekrana */
 .koverta{position:fixed;inset:0;z-index:20;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;display:block;color:inherit;font:inherit;touch-action:manipulation}
-.dzep{position:absolute;inset:0;filter:drop-shadow(0 -1px 1.5px rgba(28,32,12,.5));transition:transform 1.5s cubic-bezier(.6,.02,.3,1) .95s}
-.dzep i{position:absolute;inset:0;background:linear-gradient(rgba(40,46,18,.1),rgba(40,46,18,.1)),url(../assets/papir-zeleni.webp) center/400px;clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
-.poklopac{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(0deg);transition:transform 1.25s cubic-bezier(.55,.03,.6,.9) .2s,visibility 0s 1.45s}
-.list{position:absolute;inset:0;filter:drop-shadow(0 1px 1.5px rgba(28,32,12,.55))}
+.dzep{position:absolute;inset:0;will-change:transform;transition:transform 1.25s cubic-bezier(.6,.02,.3,1) .75s}
+.dzep::before{content:"";position:absolute;inset:0;background:rgba(28,32,12,.42);transform:translateY(-1.5px);clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
+.dzep i{position:absolute;inset:0;background:linear-gradient(rgba(40,46,18,.1),rgba(40,46,18,.1)),url(../assets/papir-zeleni.webp) center/400px #797d55;clip-path:polygon(0 22%,50% 57%,100% 22%,100% 101%,0 101%)}
+.poklopac{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(0deg);will-change:transform;transition:transform 1.05s cubic-bezier(.55,.03,.6,.9) .05s,visibility 0s 1.1s}
+.list{position:absolute;inset:0}
+.list::before{content:"";position:absolute;inset:0;background:rgba(28,32,12,.42);transform:translateY(1.5px);clip-path:polygon(0 0,100% 0,100% 26%,50% 63%,0 26%)}
 .list i{position:absolute;inset:0;background:url(../assets/reljef-zeleni.webp) 50% 100%/cover;background-size:max(100vw,calc(66*var(--vh))) auto;background-position:50% 0;background-color:#797d55;clip-path:polygon(0 0,100% 0,100% 26%,50% 63%,0 26%)}
-.poklopac img{position:absolute;left:50%;top:62%;width:clamp(128px,min(38vw,20*var(--vh)),190px);height:auto;translate:-50% -50%;filter:drop-shadow(0 1px 1px rgba(45,12,5,.6));transition:scale .2s}
+.poklopac img{position:absolute;left:50%;top:62%;width:clamp(128px,min(38vw,20*var(--vh)),190px);height:auto;translate:-50% -50%;transition:scale .2s}
 .koverta:active .poklopac img{scale:.95}
 .poruka{position:absolute;left:0;right:0;bottom:max(calc(9*var(--vh)),34px);font-size:24px;color:#fdf8ec;transition:opacity .3s}
 .otvara .poklopac{transform:rotateX(96deg);visibility:hidden}
@@ -113,10 +121,10 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 /* prvi ekran posle otvaranja: imena se ispisuju sleva nadesno */
 .prvi p,.prvi h1 span{--kad:0s}
 .js .prvi p,.js .prvi .i{opacity:0;transition:opacity 1s var(--kad)}
-.js .prvi h1 span:not(.i){clip-path:inset(-20% 101% -30% -3%);transition:clip-path 1.25s cubic-bezier(.45,.1,.35,1) var(--kad)}
-.prvi .datum{--kad:.35s}.prvi h1 span:first-child{--kad:.8s}.prvi h1 .i{--kad:1.6s}.prvi h1 span:last-child{--kad:1.8s}
-.js .prvi>.pozadina{clip-path:inset(100% 0 0 0);transition:clip-path 2.8s cubic-bezier(.3,.1,.2,1) 1.2s}
-.otvoreno .prvi>.pozadina{clip-path:inset(0)}
+.js .prvi h1 span:not(.i){will-change:clip-path;transform:translateZ(0);clip-path:inset(-20% 101% -30% -3%);transition:clip-path 1.25s cubic-bezier(.45,.1,.35,1) var(--kad)}
+.prvi .datum{--kad:.25s}.prvi h1 span:first-child{--kad:.55s}.prvi h1 .i{--kad:1.25s}.prvi h1 span:last-child{--kad:1.4s}
+.js .prvi>.pozadina{opacity:0;transform:translateY(26px);transition:opacity 2.2s .5s,transform 2.6s cubic-bezier(.2,.7,.3,1) .5s}
+.otvoreno .prvi>.pozadina{opacity:1;transform:none}
 .otvoreno .prvi p,.otvoreno .prvi .i{opacity:1}
 .otvoreno .prvi h1 span:not(.i){clip-path:inset(-20% -3% -30% -3%)}
 /* buket se jedva primetno njise */
@@ -124,21 +132,24 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 @keyframes dah{from{rotate:-.9deg}to{rotate:.9deg}}
 
 /* ram se iscrta od sredine ka uglovima, prvo spoljna, pa unutrasnja linija */
-.js .okvir,.js .okvir::after{background-size:0 var(--linija),0 var(--linija),var(--linija) 0,var(--linija) 0;transition:background-size 1.5s cubic-bezier(.4,.1,.2,1) .15s}
-.js .okvir::after{transition-delay:.45s}
-.js .okvir.tu,.js .okvir.tu::after{background-size:100% var(--linija),100% var(--linija),var(--linija) 100%,var(--linija) 100%}
+.js .okvir i{transition:transform 1.4s cubic-bezier(.4,.1,.2,1) .1s}.js .okvir i:nth-child(n+5){transition-delay:.35s}
+.js .okvir:not(.tu) i{transform:scaleX(0)}.js .okvir:not(.tu) i:nth-child(3),.js .okvir:not(.tu) i:nth-child(4),.js .okvir:not(.tu) i:nth-child(n+7){transform:scaleY(0)}
 
 /* latice: padnu jednom, iza teksta */
 .latice{position:absolute!important;inset:var(--unutra);overflow:hidden;pointer-events:none}
-.latice i{position:absolute;top:-44px;left:var(--x);width:var(--v);height:var(--v);animation:pad var(--t) linear var(--c) both}
-.latice b{display:block;width:100%;height:100%;background:var(--s) center/contain no-repeat;animation:okret var(--o) ease-in-out var(--c) infinite alternate}
-@keyframes pad{from{transform:translateY(0)}to{transform:translateY(calc(var(--visina) + 90px))}}
+.latice i{position:absolute;top:-44px;left:var(--x);width:var(--v);height:var(--v);background:var(--s) center/contain no-repeat;animation:pad var(--t) linear var(--c) both,okret var(--o) ease-in-out var(--c) infinite alternate}
+@keyframes pad{from{translate:0 0}to{translate:0 calc(var(--visina) + 90px)}}
 @keyframes okret{from{transform:translateX(-26px) rotate(-70deg) rotateX(15deg)}to{transform:translateX(26px) rotate(80deg) rotateX(62deg)}}
 
 /* pojavljivanje pri skrolu */
 .js .p{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.3,1)}
 .js .p.tu{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.kraj>img{animation:none}html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important}}
+/* telefon sa ukljucenim "Smanji kretanje": koverta se meko pretopi, bez okretanja, klizanja i latica */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kraj>img{animation:none}
+.koverta{transition:opacity 1.1s ease .1s}.koverta.otvara{opacity:0}
+.otvara .poklopac,.otvara .dzep{transform:none;visibility:visible;transition:none}
+.js .prvi>.pozadina,.js .p{transform:none}
+.js .okvir i,.js .okvir:not(.tu) i:nth-child(n){transform:none;transition:opacity 1.4s .2s}.js .okvir:not(.tu) i:nth-child(n){opacity:0}}
 </style>
 <noscript><style>.koverta{display:none}</style></noscript>
 <script>document.documentElement.className='js zatvoreno'</script>
@@ -146,30 +157,30 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 <body>
 <button class="koverta" id="koverta" aria-label="Open the invitation">
   <span class="dzep"><i></i></span>
-  <span class="poklopac"><span class="list"><i></i></span><img src="../assets/pecat.webp" alt="" width="593" height="582"></span>
+  <span class="poklopac"><span class="list"><i></i></span><img src="../assets/pecat-senka.webp" alt="" width="540" height="530"></span>
   <span class="poruka">Tap the seal</span>
 </button>
 
 <main>
-<section class="prvi"><img class="pozadina" src="../assets/buket.webp" width="1000" height="1501" alt=""><div class="okvir" aria-hidden="true"></div>
+<section class="prvi"><img class="pozadina" src="../assets/buket-bled.webp" width="1000" height="1501" alt=""><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p>We joyfully invite you to our wedding</p>
   <p class="datum">On Saturday, 30 January 2027</p>
   <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
 </section>
 
-<section class="reci"><div class="okvir" aria-hidden="true"></div><div class="tekst">
+<section class="reci"><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tekst">
   <p class="prva p">They say it’s not only where you travel that matters, but who you travel with.</p>
   <p class="p">So far we have gathered many miles, photographs and stories, and now a brand new journey awaits us.</p>
   <p class="p">We would love you to be part of this stop along our way.</p>
 </div></section>
 
-<section class="broji"><div class="okvir" aria-hidden="true"></div>
+<section class="broji"><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h2 class="p" id="naslov">See you in</h2>
   <div class="sat p" id="sat" role="timer"><div><b id="d">–</b><span id="dt">days</span></div><div><b id="h">–</b><span id="ht">hours</span></div><div><b id="m">–</b><span id="mt">minutes</span></div></div>
   <a class="dugme p" href="wedding.ics">Add to calendar</a>
 </section>
 
-<section class="gde"><div class="okvir" aria-hidden="true"></div><div class="mesta">
+<section class="gde"><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="mesta">
   <h2 class="p">Where and when</h2>
   <article class="p">
     <p class="vreme">16:00</p>
@@ -185,13 +196,13 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   </article>
 </div></section>
 
-<section class="kraj"><div class="okvir" aria-hidden="true"></div>
+<section class="kraj"><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p class="p">With love,</p>
   <h2 class="p">Aleks &amp; Matija</h2>
-  <img class="p" src="../assets/buket.webp" width="1000" height="1501" alt="" loading="lazy">
+  <img class="p" src="../assets/buket-mali.webp" width="1000" height="1501" alt="" loading="lazy">
 </section>
 
-<section class="reci potvrda"><div class="okvir" aria-hidden="true"></div><div class="tekst">
+<section class="reci potvrda"><div class="okvir" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tekst">
   <p class="prva p">Please confirm your attendance by 20&nbsp;January&nbsp;2027.</p>
   <p class="p">Parking is provided for all guests.</p>
 </div></section>
@@ -203,17 +214,18 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   scrollTo(0,0);if('scrollRestoration' in history)history.scrollRestoration='manual';
   k.onclick=function(){
     if(k.classList.contains('otvara'))return;k.classList.add('otvara');
-    var brzo=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    setTimeout(function(){r.classList.add('otvoreno');document.querySelector('.prvi .okvir').classList.add('tu');latice('.prvi',20,1.2)},brzo?0:950);
-    setTimeout(function(){r.classList.remove('zatvoreno');k.remove();document.querySelector('meta[name=theme-color]').content='#ffffff'},brzo?60:2500);
+    var mirno=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    setTimeout(function(){r.classList.add('otvoreno');document.querySelector('.prvi .okvir').classList.add('tu');latice('.prvi',20,1.2)},mirno?350:750);
+    setTimeout(function(){r.classList.remove('zatvoreno');k.remove();document.querySelector('meta[name=theme-color]').content='#ffffff'},mirno?1250:2050);
   };
   function latice(gde,n,kad){
     if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     var s=document.querySelector(gde),d=document.createElement('div'),u=function(a,b){return a+Math.random()*(b-a)},kraj=0,sir=Math.min(1.5,Math.max(1,innerWidth/700));
+    if((navigator.deviceMemory||8)<4||(navigator.hardwareConcurrency||8)<4)n*=.5;   // slabiji telefon: upola manje latica
     n=Math.round(n*sir);d.className='latice';d.setAttribute('aria-hidden','true');d.style.setProperty('--visina',s.offsetHeight+'px');
     for(var i=0;i<n;i++){var l=document.createElement('i'),t=u(11,16),c=kad+i*.4+u(0,.6);kraj=Math.max(kraj,t+c);
       l.style.cssText='--x:'+(i%3==1?(i*61.8)%92:i%2?u(0,13):u(80,93)).toFixed(1)+'%;--v:'+u(18,29).toFixed(0)+'px;--t:'+t.toFixed(1)+'s;--c:'+c.toFixed(1)+'s;--o:'+u(3.2,5.2).toFixed(1)+'s;--s:url(../assets/latica-'+(i%3+1)+'.webp)';
-      l.appendChild(document.createElement('b'));d.appendChild(l)}
+      d.appendChild(l)}
     s.insertBefore(d,s.firstChild);setTimeout(function(){d.remove()},kraj*1000+300);
   }
 

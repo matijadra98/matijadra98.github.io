@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aleks i Matija//Pozivnica//EN
+BEGIN:VEVENT
+UID:vencanje-2027-01-30@aleks-i-matija
+DTSTAMP:20261218T120000Z
+DTSTART:20270130T150000Z
+SUMMARY:Wedding: Aleksandra & Matija
+LOCATION:Lazarica Church\, Zvezdara\, Belgrade
+DESCRIPTION:Wedding ceremony at 16:00\, Lazarica Church.\nWedding dinner at 18:00\, Smokvica Restaurant\, Airport City.
+END:VEVENT
+END:VCALENDAR

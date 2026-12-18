@@ -38,31 +38,30 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 @media (hover:hover){.dugme:hover{background:#55191d}}
 :focus-visible{outline:2px solid var(--crvena);outline-offset:4px}
 
-/* ram: svaka celina ima svoj, pa tekst nikad ne prelazi preko ukrasa.
-   --ivica = razmak od ruba ekrana, --ugao = velicina ukrasa; obe prate i sirinu i visinu ekrana */
-:root{--ivica:clamp(7px,2.2vmin,22px);--ugao:clamp(54px,18vmin,124px);--linija:max(1px,calc(var(--ugao)*.012))}
-.okvir{position:absolute;inset:var(--ivica);color:#a5693f;pointer-events:none;--k:calc(var(--ugao)*.07 - var(--linija)/2);--d:calc(100% - 1.54*var(--ugao));
- background:linear-gradient(currentColor,currentColor) 50% var(--k)/var(--d) var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 50% calc(100% - var(--k))/var(--d) var(--linija) no-repeat,linear-gradient(currentColor,currentColor) var(--k) 50%/var(--linija) var(--d) no-repeat,linear-gradient(currentColor,currentColor) calc(100% - var(--k)) 50%/var(--linija) var(--d) no-repeat}
-.okvir svg{position:absolute;left:0;top:0;width:var(--ugao);height:var(--ugao)}
-.okvir svg:nth-child(2){left:auto;right:0;transform:scaleX(-1)}
-.okvir svg:nth-child(3){top:auto;bottom:0;transform:scaleY(-1)}
-.okvir svg:nth-child(4){left:auto;right:0;top:auto;bottom:0;transform:scale(-1)}
+/* ram: tanka linija, a na njoj gore i dole njihov pecat. --ivica = razmak linije od ruba levo i desno,
+   --gore = razmak gore i dole (da pecat stane ceo), --ugao = vazduh izmedju rama i teksta */
+:root{--ivica:clamp(12px,3.4vmin,26px);--pecat:clamp(42px,11.5vmin,76px);--gore:calc(var(--pecat)*.5 + 6px);--ugao:clamp(54px,18vmin,124px);--linija:1px}
+@media (min-width:760px){:root{--linija:1.5px}}
+.okvir{position:absolute;inset:var(--gore) var(--ivica);color:#a5693f;pointer-events:none;
+ background:linear-gradient(currentColor,currentColor) 50% 0/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 50% 100%/100% var(--linija) no-repeat,linear-gradient(currentColor,currentColor) 0 50%/var(--linija) 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 50%/var(--linija) 100% no-repeat}
+.okvir img{position:absolute;left:50%;top:0;width:var(--pecat);height:auto;translate:-50% -50%;filter:drop-shadow(0 1px 1px rgba(45,12,5,.45))}
+.okvir img+img{top:100%}
 .reci .okvir{color:#d9ab8c}
 
 /* reljefno cvece na belim stranama: samo senka, podloga ostaje bela; iza teksta je blaze; isecen je tacno po liniji rama */
-.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:calc(var(--ivica) + var(--ugao)*.07);border-radius:calc(var(--ugao)*.84);background:url(assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
+.prvi::before,.broji::before,.kraj::before{content:"";opacity:.38;position:absolute;inset:var(--gore) var(--ivica);background:url(assets/reljef-beli.webp) 50% 0/clamp(430px,62vw,860px);pointer-events:none;-webkit-mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%);mask:radial-gradient(ellipse min(62%,520px) 46% at 50% 44%,rgba(0,0,0,.42) 45%,#000 100%)}
 .broji::before{background-position:30% 40%}.kraj::before{background-position:70% 65%}
 .prvi>*,.broji>*,.kraj>*{position:relative}
 .prvi>.okvir,.broji>.okvir,.kraj>.okvir{position:absolute}
 
 /* prvi ekran */
-.prvi{min-height:calc(100*var(--vh));padding:calc(var(--ivica) + var(--ugao)*.4) calc(var(--ivica) + 14px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.prvi{min-height:calc(100*var(--vh));padding:calc(var(--gore) + var(--pecat)*.5 + 1.8*var(--vh)) calc(var(--ivica) + 12px) calc(var(--gore) + var(--pecat)*.5 + 16px);display:flex;flex-direction:column;align-items:center}
 /* raspored po njihovom primeru: poziv i datum kurzivom gore, razmak, imena razmaknutim slovima, kosi & */
-.prvi{--slovo:min(9.8vw,11*var(--vh),96px)}
-.prvi h1{font-size:var(--slovo);letter-spacing:.045em;margin:min(2em,12*var(--vh)) 0 0}
+.prvi{--slovo:min(9vw,9*var(--vh),88px)}
+.prvi h1{font-size:var(--slovo);letter-spacing:.045em;margin:min(2.7em,10.5*var(--vh)) 0 auto}
 .prvi h1 span{display:block;white-space:nowrap;text-indent:.045em}
 .prvi h1 .i{font:italic 450 1.08em/1 CG,serif;letter-spacing:0;text-indent:0;margin:min(.75em,5*var(--vh)) 0 min(.62em,4.2*var(--vh))}
-.prvi p{font:italic 600 calc(var(--slovo)*.53)/1.3 CG,serif;white-space:nowrap}
+.prvi p{font:italic 600 max(14px,calc(var(--slovo)*.53))/1.3 CG,serif;white-space:nowrap}
 .prvi .datum{font-weight:300}
 
 /* uvodne reci */
@@ -92,9 +91,9 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .mesta article+article{margin-top:66px}
 @media (min-width:760px){.mesta{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.mesta h2{grid-column:1/-1}.mesta article+article{margin-top:0}}
 
-.kraj{padding-bottom:calc(var(--ivica) + var(--ugao)*.5)}
+.kraj{padding-bottom:calc(var(--gore) + var(--pecat)*.5 + 22px)}
 .kraj h2{margin:.3em 0 34px}
-.kraj img{display:block;width:min(66vw,400px);height:auto;margin:0 auto;scale:-1 1}
+.kraj>img{display:block;width:min(66vw,400px);height:auto;margin:0 auto;scale:-1 1}
 
 /* koverta preko celog ekrana */
 .koverta{position:fixed;inset:0;z-index:20;border:0;padding:0;width:100%;height:100%;background:none;cursor:pointer;overflow:hidden;perspective:1500px;perspective-origin:50% 30%;display:block;color:inherit;font:inherit;touch-action:manipulation}
@@ -118,17 +117,17 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .otvoreno .prvi p,.otvoreno .prvi .i{opacity:1}
 .otvoreno .prvi h1 span:not(.i){clip-path:inset(-20% -3% -30% -3%)}
 /* buket se jedva primetno njise */
-.kraj img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
+.kraj>img{transform-origin:50% 96%;animation:dah 8s ease-in-out infinite alternate}
 @keyframes dah{from{rotate:-.9deg}to{rotate:.9deg}}
 
-/* ram se iscrta od sredine ka uglovima, pa procvetaju irisi */
+/* ram se iscrta od sredine ka uglovima, pa se pojave pecati */
 .js .okvir{background-size:0 var(--linija),0 var(--linija),var(--linija) 0,var(--linija) 0;transition:background-size 1.5s cubic-bezier(.4,.1,.2,1) .15s}
-.js .okvir svg{opacity:0;transition:opacity .9s 1.25s}
-.js .okvir.tu{background-size:var(--d) var(--linija),var(--d) var(--linija),var(--linija) var(--d),var(--linija) var(--d)}
-.js .okvir.tu svg{opacity:1}
+.js .okvir img{opacity:0;transition:opacity .9s 1.25s}
+.js .okvir.tu{background-size:100% var(--linija),100% var(--linija),var(--linija) 100%,var(--linija) 100%}
+.js .okvir.tu img{opacity:1}
 
 /* latice: padnu jednom, iza teksta */
-.latice{position:absolute!important;inset:calc(var(--ivica) + var(--ugao)*.07);overflow:hidden;border-radius:calc(var(--ugao)*.84);pointer-events:none}
+.latice{position:absolute!important;inset:var(--gore) var(--ivica);overflow:hidden;pointer-events:none}
 .latice i{position:absolute;top:-44px;left:var(--x);width:var(--v);height:var(--v);animation:pad var(--t) linear var(--c) both}
 .latice b{display:block;width:100%;height:100%;background:var(--s) center/contain no-repeat;animation:okret var(--o) ease-in-out var(--c) infinite alternate}
 @keyframes pad{from{transform:translateY(0)}to{transform:translateY(calc(var(--visina) + 90px))}}
@@ -137,7 +136,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 /* pojavljivanje pri skrolu */
 .js .p{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.3,1)}
 .js .p.tu{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.kraj img{animation:none}html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.kraj>img{animation:none}html{scroll-behavior:auto}*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <noscript><style>.koverta{display:none}</style></noscript>
 <script>document.documentElement.className='js zatvoreno'</script>
@@ -149,28 +148,26 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   <span class="poruka">Dodirnite pečat</span>
 </button>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- pravi ga ../ornament.py --><symbol id="ugao" viewBox="0 0 100 100"><g fill="currentColor"><path d="M80.00 6.40L79.42 6.40L78.83 6.41L78.25 6.42L77.67 6.44L77.08 6.47L76.49 6.50L75.90 6.54L75.31 6.58L74.71 6.63L74.12 6.68L73.52 6.74L72.91 6.81L72.30 6.88L71.69 6.96L71.07 7.04L70.45 7.13L69.82 7.22L69.18 7.30L68.53 7.39L67.88 7.48L67.22 7.57L66.55 7.67L65.88 7.78L65.19 7.89L64.50 8.02L63.80 8.15L62.19 8.49L60.60 8.87L59.04 9.29L57.51 9.76L56.02 10.27L54.56 10.83L53.13 11.44L51.74 12.10L50.38 12.80L49.06 13.56L47.78 14.36L46.52 15.22L45.31 16.12L44.13 17.08L42.98 18.09L41.87 19.16L40.79 20.27L39.74 21.44L38.73 22.66L37.75 23.94L36.80 25.27L35.88 26.65L34.99 28.09L34.12 29.58L33.28 31.13L32.47 32.72L33.53 33.28L34.36 31.70L35.21 30.21L36.10 28.77L37.01 27.40L37.95 26.09L38.92 24.84L39.92 23.65L40.94 22.51L41.99 21.43L43.06 20.41L44.16 19.43L45.29 18.50L46.44 17.63L47.62 16.79L48.83 16.01L50.07 15.26L51.33 14.55L52.63 13.89L53.95 13.26L55.31 12.67L56.70 12.12L58.13 11.60L59.59 11.11L61.08 10.66L62.61 10.24L64.20 9.85L64.87 9.67L65.54 9.49L66.20 9.31L66.85 9.15L67.50 8.99L68.13 8.83L68.76 8.69L69.39 8.56L70.01 8.43L70.63 8.32L71.24 8.23L71.85 8.15L72.45 8.07L73.05 8.00L73.64 7.93L74.23 7.87L74.82 7.82L75.40 7.77L75.98 7.73L76.56 7.70L77.14 7.67L77.71 7.64L78.28 7.62L78.86 7.61L79.43 7.60L80.00 7.60Z"/><path d="M7.60 80.00L7.60 79.43L7.61 78.86L7.62 78.28L7.64 77.71L7.67 77.14L7.70 76.56L7.73 75.98L7.77 75.40L7.82 74.82L7.87 74.23L7.93 73.64L8.00 73.05L8.07 72.45L8.15 71.85L8.23 71.24L8.32 70.63L8.43 70.01L8.56 69.39L8.69 68.76L8.83 68.13L8.99 67.50L9.15 66.85L9.31 66.20L9.49 65.54L9.67 64.87L9.85 64.20L10.24 62.61L10.66 61.08L11.11 59.59L11.60 58.13L12.12 56.70L12.67 55.31L13.26 53.95L13.89 52.63L14.55 51.33L15.26 50.07L16.01 48.83L16.79 47.62L17.63 46.44L18.50 45.29L19.43 44.16L20.41 43.06L21.43 41.99L22.51 40.94L23.65 39.92L24.84 38.92L26.09 37.95L27.40 37.01L28.77 36.10L30.21 35.21L31.70 34.36L33.28 33.53L32.72 32.47L31.13 33.28L29.58 34.12L28.09 34.99L26.65 35.88L25.27 36.80L23.94 37.75L22.66 38.73L21.44 39.74L20.27 40.79L19.16 41.87L18.09 42.98L17.08 44.13L16.12 45.31L15.22 46.52L14.36 47.78L13.56 49.06L12.80 50.38L12.10 51.74L11.44 53.13L10.83 54.56L10.27 56.02L9.76 57.51L9.29 59.04L8.87 60.60L8.49 62.19L8.15 63.80L8.02 64.50L7.89 65.19L7.78 65.88L7.67 66.55L7.57 67.22L7.48 67.88L7.39 68.53L7.30 69.18L7.22 69.82L7.13 70.45L7.04 71.07L6.96 71.69L6.88 72.30L6.81 72.91L6.74 73.52L6.68 74.12L6.63 74.71L6.58 75.31L6.54 75.90L6.50 76.49L6.47 77.08L6.44 77.67L6.42 78.25L6.41 78.83L6.40 79.42L6.40 80.00Z"/><path d="M71.94 7.18L70.80 7.49L69.69 7.82L68.61 8.18L67.57 8.56L66.56 8.97L65.60 9.41L64.67 9.88L63.78 10.37L62.93 10.88L62.12 11.42L61.35 11.99L60.63 12.58L59.95 13.19L59.31 13.82L58.73 14.48L58.18 15.17L57.69 15.87L57.25 16.60L56.86 17.34L56.52 18.11L56.24 18.89L56.02 19.70L55.85 20.52L55.75 21.35L55.70 22.20L55.71 23.00L55.68 23.94L55.51 24.45L55.25 24.98L54.92 25.45L54.55 25.87L54.13 26.22L53.69 26.51L53.22 26.73L52.74 26.87L52.26 26.95L51.79 26.96L51.33 26.91L50.90 26.80L50.50 26.63L50.14 26.42L49.82 26.17L49.54 25.89L49.32 25.59L49.14 25.26L49.01 24.93L48.94 24.59L48.91 24.26L48.92 23.94L48.98 23.63L49.08 23.35L49.21 23.09L49.37 22.87L49.55 22.67L49.75 22.51L49.96 22.38L50.18 22.30L50.40 22.24L50.61 22.22L50.82 22.23L51.01 22.27L51.19 22.34L51.34 22.42L51.47 22.53L51.57 22.64L51.65 22.77L51.70 22.89L51.73 23.02L51.73 23.13L51.69 23.26L52.12 23.40L52.19 23.24L52.23 23.04L52.24 22.81L52.20 22.58L52.12 22.34L52.00 22.11L51.82 21.89L51.60 21.69L51.34 21.52L51.04 21.39L50.70 21.30L50.35 21.27L49.97 21.29L49.58 21.38L49.20 21.53L48.83 21.74L48.49 22.02L48.18 22.36L47.91 22.75L47.70 23.20L47.55 23.68L47.47 24.20L47.47 24.75L47.55 25.30L47.71 25.85L47.96 26.38L48.29 26.89L48.71 27.35L49.19 27.77L49.74 28.11L50.35 28.38L51.01 28.56L51.70 28.65L52.41 28.64L53.12 28.53L53.83 28.31L54.51 27.99L55.15 27.57L55.73 27.06L56.25 26.45L56.68 25.78L57.02 25.03L57.27 24.16L57.29 23.00L57.24 22.20L57.25 21.46L57.31 20.73L57.42 20.00L57.59 19.29L57.80 18.58L58.06 17.88L58.37 17.19L58.73 16.51L59.15 15.84L59.61 15.18L60.12 14.54L60.68 13.91L61.28 13.30L61.94 12.70L62.64 12.12L63.39 11.56L64.18 11.02L65.02 10.51L65.90 10.01L66.82 9.55L67.79 9.10L68.80 8.69L69.84 8.30L70.93 7.94L72.06 7.62Z"/><path d="M7.62 72.06L7.94 70.93L8.30 69.84L8.69 68.80L9.10 67.79L9.55 66.82L10.01 65.90L10.51 65.02L11.02 64.18L11.56 63.39L12.12 62.64L12.70 61.94L13.30 61.28L13.91 60.68L14.54 60.12L15.18 59.61L15.84 59.15L16.51 58.73L17.19 58.37L17.88 58.06L18.58 57.80L19.29 57.59L20.00 57.42L20.73 57.31L21.46 57.25L22.20 57.24L23.00 57.29L24.16 57.27L25.03 57.02L25.78 56.68L26.45 56.25L27.06 55.73L27.57 55.15L27.99 54.51L28.31 53.83L28.53 53.12L28.64 52.41L28.65 51.70L28.56 51.01L28.38 50.35L28.11 49.74L27.77 49.19L27.35 48.71L26.89 48.29L26.38 47.96L25.85 47.71L25.30 47.55L24.75 47.47L24.20 47.47L23.68 47.55L23.20 47.70L22.75 47.91L22.36 48.18L22.02 48.49L21.74 48.83L21.53 49.20L21.38 49.58L21.29 49.97L21.27 50.35L21.30 50.70L21.39 51.04L21.52 51.34L21.69 51.60L21.89 51.82L22.11 52.00L22.34 52.12L22.58 52.20L22.81 52.24L23.04 52.23L23.24 52.19L23.40 52.12L23.26 51.69L23.13 51.73L23.02 51.73L22.89 51.70L22.77 51.65L22.64 51.57L22.53 51.47L22.42 51.34L22.34 51.19L22.27 51.01L22.23 50.82L22.22 50.61L22.24 50.40L22.30 50.18L22.38 49.96L22.51 49.75L22.67 49.55L22.87 49.37L23.09 49.21L23.35 49.08L23.63 48.98L23.94 48.92L24.26 48.91L24.59 48.94L24.93 49.01L25.26 49.14L25.59 49.32L25.89 49.54L26.17 49.82L26.42 50.14L26.63 50.50L26.80 50.90L26.91 51.33L26.96 51.79L26.95 52.26L26.87 52.74L26.73 53.22L26.51 53.69L26.22 54.13L25.87 54.55L25.45 54.92L24.98 55.25L24.45 55.51L23.94 55.68L23.00 55.71L22.20 55.70L21.35 55.75L20.52 55.85L19.70 56.02L18.89 56.24L18.11 56.52L17.34 56.86L16.60 57.25L15.87 57.69L15.17 58.18L14.48 58.73L13.82 59.31L13.19 59.95L12.58 60.63L11.99 61.35L11.42 62.12L10.88 62.93L10.37 63.78L9.88 64.67L9.41 65.60L8.97 66.56L8.56 67.57L8.18 68.61L7.82 69.69L7.49 70.80L7.18 71.94Z"/><path d="M50.15 12.47L49.69 11.94L49.22 11.42L48.74 10.92L48.26 10.44L47.77 9.98L47.27 9.54L46.77 9.12L46.26 8.72L45.74 8.33L45.22 7.97L44.69 7.63L44.15 7.32L43.62 7.02L43.08 6.75L42.53 6.50L41.98 6.27L41.43 6.07L40.88 5.89L40.32 5.74L39.77 5.61L39.21 5.51L38.65 5.44L38.10 5.39L37.54 5.37L36.99 5.38L36.48 5.42L36.22 5.39L35.76 5.53L35.39 5.70L35.04 5.91L34.72 6.16L34.44 6.44L34.21 6.75L34.01 7.07L33.86 7.42L33.75 7.77L33.68 8.12L33.66 8.48L33.69 8.83L33.75 9.16L33.86 9.48L34.00 9.78L34.17 10.05L34.37 10.29L34.59 10.50L34.83 10.67L35.08 10.81L35.34 10.92L35.61 10.98L35.87 11.02L36.13 11.01L36.38 10.98L36.61 10.92L36.83 10.82L37.02 10.71L37.19 10.57L37.34 10.42L37.46 10.26L37.55 10.09L37.62 9.91L37.66 9.74L37.67 9.57L37.65 9.40L37.62 9.25L37.56 9.11L37.49 8.99L37.40 8.88L37.31 8.80L37.20 8.74L37.11 8.70L36.92 9.05L36.97 9.09L37.00 9.13L37.03 9.18L37.04 9.23L37.05 9.29L37.06 9.36L37.05 9.43L37.03 9.50L37.00 9.58L36.96 9.65L36.90 9.72L36.84 9.79L36.76 9.85L36.68 9.90L36.58 9.95L36.47 9.98L36.36 10.00L36.24 10.01L36.11 10.01L35.98 9.99L35.85 9.95L35.72 9.90L35.59 9.83L35.47 9.74L35.35 9.64L35.24 9.51L35.14 9.38L35.06 9.22L34.99 9.05L34.94 8.87L34.91 8.68L34.91 8.48L34.92 8.28L34.96 8.07L35.03 7.86L35.12 7.65L35.24 7.45L35.38 7.25L35.55 7.07L35.75 6.91L35.97 6.76L36.21 6.64L36.41 6.56L36.52 6.58L37.06 6.53L37.55 6.50L38.05 6.50L38.56 6.52L39.07 6.56L39.59 6.63L40.10 6.72L40.62 6.84L41.15 6.97L41.67 7.13L42.20 7.32L42.73 7.52L43.26 7.75L43.79 8.01L44.31 8.28L44.84 8.58L45.36 8.90L45.88 9.24L46.40 9.60L46.91 9.98L47.41 10.39L47.92 10.82L48.41 11.26L48.90 11.73L49.38 12.22L49.85 12.73Z"/><path d="M12.73 49.85L12.22 49.38L11.73 48.90L11.26 48.41L10.82 47.92L10.39 47.41L9.98 46.91L9.60 46.40L9.24 45.88L8.90 45.36L8.58 44.84L8.28 44.31L8.01 43.79L7.75 43.26L7.52 42.73L7.32 42.20L7.13 41.67L6.97 41.15L6.84 40.62L6.72 40.10L6.63 39.59L6.56 39.07L6.52 38.56L6.50 38.05L6.50 37.55L6.53 37.06L6.58 36.52L6.56 36.41L6.64 36.21L6.76 35.97L6.91 35.75L7.07 35.55L7.25 35.38L7.45 35.24L7.65 35.12L7.86 35.03L8.07 34.96L8.28 34.92L8.48 34.91L8.68 34.91L8.87 34.94L9.05 34.99L9.22 35.06L9.38 35.14L9.51 35.24L9.64 35.35L9.74 35.47L9.83 35.59L9.90 35.72L9.95 35.85L9.99 35.98L10.01 36.11L10.01 36.24L10.00 36.36L9.98 36.47L9.95 36.58L9.90 36.68L9.85 36.76L9.79 36.84L9.72 36.90L9.65 36.96L9.58 37.00L9.50 37.03L9.43 37.05L9.36 37.06L9.29 37.05L9.23 37.04L9.18 37.03L9.13 37.00L9.09 36.97L9.05 36.92L8.70 37.11L8.74 37.20L8.80 37.31L8.88 37.40L8.99 37.49L9.11 37.56L9.25 37.62L9.40 37.65L9.57 37.67L9.74 37.66L9.91 37.62L10.09 37.55L10.26 37.46L10.42 37.34L10.57 37.19L10.71 37.02L10.82 36.83L10.92 36.61L10.98 36.38L11.01 36.13L11.02 35.87L10.98 35.61L10.92 35.34L10.81 35.08L10.67 34.83L10.50 34.59L10.29 34.37L10.05 34.17L9.78 34.00L9.48 33.86L9.16 33.75L8.83 33.69L8.48 33.66L8.12 33.68L7.77 33.75L7.42 33.86L7.07 34.01L6.75 34.21L6.44 34.44L6.16 34.72L5.91 35.04L5.70 35.39L5.53 35.76L5.39 36.22L5.42 36.48L5.38 36.99L5.37 37.54L5.39 38.10L5.44 38.65L5.51 39.21L5.61 39.77L5.74 40.32L5.89 40.88L6.07 41.43L6.27 41.98L6.50 42.53L6.75 43.08L7.02 43.62L7.32 44.15L7.63 44.69L7.97 45.22L8.33 45.74L8.72 46.26L9.12 46.77L9.54 47.27L9.98 47.77L10.44 48.26L10.92 48.74L11.42 49.22L11.94 49.69L12.47 50.15Z"/><path d="M33.00 33.00C29.04 32.72 26.35 29.75 26.21 26.21C29.75 26.35 32.72 29.04 33.00 33.00"/></g><g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width=".75" stroke-linejoin="round"><path d="M82.00 7.60C76.42 6.16 70.56 9.58 68.31 13.74C73.08 13.37 78.63 11.08 82.00 7.60"/><path d="M7.60 82.00C6.16 76.42 9.58 70.56 13.74 68.31C13.37 73.08 11.08 78.63 7.60 82.00"/><path d="M26.92 26.92C24.16 19.92 26.64 12.49 33.35 13.55C37.60 14.26 40.07 18.01 39.93 21.26C35.55 18.58 30.45 20.55 26.92 26.92"/><path d="M26.92 26.92C19.92 24.16 12.49 26.64 13.55 33.35C14.26 37.60 18.01 40.07 21.26 39.93C18.58 35.55 20.55 30.45 26.92 26.92"/><path d="M26.64 26.64C19.21 28.40 11.65 21.83 11.79 11.79C21.83 11.65 28.40 19.21 26.64 26.64"/></g><path d="M81.18 7.97C76.84 8.93 73.42 10.46 70.14 12.68M7.97 81.18C8.93 76.84 10.46 73.42 12.68 70.14M25.22 25.22C20.55 21.40 17.16 17.73 14.62 14.62M25.72 24.02C24.94 19.85 22.39 16.74 18.58 14.90M24.02 25.72C19.85 24.94 16.74 22.39 14.90 18.58M27.20 22.96C27.77 17.87 31.73 15.61 36.82 18.43M22.96 27.20C17.87 27.77 15.61 31.73 18.43 36.82" fill="none" stroke="currentColor" stroke-width=".5" stroke-linecap="round" opacity=".8"/></symbol></svg>
-
 <main>
-<section class="prvi"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div>
+<section class="prvi"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div>
   <p>Sa radošću vas pozivamo na naše venčanje</p>
   <p class="datum">U subotu, 30. januara 2027. godine</p>
   <h1><span>Aleksandra Koković</span> <span class="i">&amp;</span> <span>Matija Dragutinović</span></h1>
 </section>
 
-<section class="reci"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div><div class="tekst">
+<section class="reci"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div><div class="tekst">
   <p class="prva p">Kažu da nije važno samo gde putujemo, već i sa kim.</p>
   <p class="p">Do sada smo sakupili mnogo kilometara, fotografija i priča, a sada nas čeka jedno sasvim novo putovanje.</p>
   <p class="p">Voleli bismo da baš vi budete deo ove stanice na našem putu.</p>
 </div></section>
 
-<section class="broji"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div>
+<section class="broji"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div>
   <h2 class="p" id="naslov">Vidimo se za</h2>
   <div class="sat p" id="sat" role="timer"><div><b id="d">–</b><span id="dt">dana</span></div><div><b id="h">–</b><span id="ht">sati</span></div><div><b id="m">–</b><span id="mt">minuta</span></div></div>
   <a class="dugme p" href="vencanje.ics">Dodajte u kalendar</a>
 </section>
 
-<section class="gde"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div><div class="mesta">
+<section class="gde"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div><div class="mesta">
   <h2 class="p">Gde i kada</h2>
   <article class="p">
     <p class="vreme">16:00</p>
@@ -186,13 +183,13 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
   </article>
 </div></section>
 
-<section class="kraj"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div>
+<section class="kraj"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div>
   <p class="p">S ljubavlju,</p>
   <h2 class="p">Aleks &amp; Matija</h2>
   <img class="p" src="assets/buket.webp" width="1000" height="1501" alt="" loading="lazy">
 </section>
 
-<section class="reci potvrda"><div class="okvir" aria-hidden="true"><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg><svg><use href="#ugao"/></svg></div><div class="tekst">
+<section class="reci potvrda"><div class="okvir" aria-hidden="true"><img src="assets/pecat.webp" alt="" width="593" height="582"><img src="assets/pecat.webp" alt="" width="593" height="582"></div><div class="tekst">
   <p class="prva p">Molimo vas da potvrdite dolazak do&nbsp;20.&nbsp;januara&nbsp;2027.</p>
   <p class="p">Parking je obezbeđen za sve goste.</p>
 </div></section>

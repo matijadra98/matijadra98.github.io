@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b0e11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aleksandra i Matija, 30. januar 2027.">
+<meta property="og:description" content="Pozivnica za venčanje. Dodirnite pečat da je otvorite.">
+<meta property="og:url" content="https://matijadra98.github.io/aleks-i-matija/">
+<meta property="og:image" content="https://matijadra98.github.io/aleks-i-matija/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matijadra98.github.io/aleks-i-matija/og-image.jpg">
+<title>Aleksandra i Matija, 30. januar 2027.</title>
+<style>
+@font-face{font-family:"SS4";src:url(assets/ss4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E}
+@font-face{font-family:"SS4";src:url(assets/ss4-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA}
+:root{--vh:1vh}@supports (height:1dvh){:root{--vh:1dvh}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#2b0e11 radial-gradient(90% 70% at 50% 42%,#541b21 0,#2b0e11 100%) fixed;color:#f3e3d3;font:400 17px/1.4 "SS4",Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent;--u:min(calc(90vw/3500),calc((100*var(--vh) - var(--dno) - 44px)/5000));--dno:96px}
+@media (max-width:480px){body{--dno:118px}}
+.scena{position:fixed;left:50%;top:calc((100*var(--vh) - var(--dno) + 14px)/2);width:calc(3500*var(--u));height:calc(5000*var(--u));margin:calc(-2500*var(--u)) 0 0 calc(-1750*var(--u))}
+
+/* koverta */
+.deo{position:absolute;left:0;top:0;width:100%;transition:translate 1.7s cubic-bezier(.6,.02,.35,1) 1.35s,visibility 0s 3.2s}
+.deo svg{display:block;width:100%;height:auto;overflow:visible}
+.ledja{z-index:1;filter:drop-shadow(0 calc(60*var(--u)) calc(120*var(--u)) rgba(0,0,0,.45))}
+.dzep{z-index:4;pointer-events:none}
+.poklopac{z-index:5;height:calc(2560*var(--u));transform-origin:50% 0;transform:perspective(calc(9000*var(--u))) rotateX(0deg);transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.5,.05,.3,1) .3s,translate 1.7s cubic-bezier(.6,.02,.35,1) 1.35s,z-index 0s .85s,visibility 0s 3.2s}
+/* lice i nalicje se menjaju kad je poklopac na pola (Safari ne poštuje backface-visibility uz filter) */
+.lice,.nalicje{position:absolute;inset:0}
+.nalicje{visibility:hidden}.otvoreno .nalicje{visibility:visible;transition:visibility 0s .77s}
+.otvoreno .lice{visibility:hidden;transition:visibility 0s .77s}
+.lice svg{filter:drop-shadow(0 calc(25*var(--u)) calc(35*var(--u)) rgba(50,25,5,.5))}
+.nalicje{transform:rotateX(180deg);pointer-events:none}.scena{cursor:pointer}
+.nalicje svg{transform:scaleY(-1);transform-origin:50% calc(1280*var(--u))}
+.pecat{position:absolute;left:calc(1750*var(--u));top:calc(2330*var(--u));width:calc(1300*var(--u));height:calc(1300*var(--u));margin:calc(-650*var(--u)) 0 0 calc(-650*var(--u));padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transition:scale .25s}
+.pecat svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 calc(14*var(--u)) calc(22*var(--u)) rgba(50,25,5,.4))}
+.pecat img{position:absolute;left:14%;top:14.5%;width:72%;filter:drop-shadow(0 calc(14*var(--u)) calc(14*var(--u)) rgba(30,5,5,.5))}
+.pecat:hover{scale:1.03}.pecat:active{scale:.96}
+.pecat:focus-visible,.traka :focus-visible{outline:2px solid #fff;outline-offset:4px}
+.otvoreno .poklopac{transform:perspective(calc(9000*var(--u))) rotateX(180deg);z-index:2}
+.otvoreno .deo{translate:0 calc(150*var(--vh));visibility:hidden}
+.otvoreno .pecat{pointer-events:none}
+
+/* kartice: slazu se kao u dizajnu, poravnate po dnu */
+.karte{position:absolute;z-index:3;left:calc(100*var(--u));bottom:calc(100*var(--u));width:calc(3300*var(--u));height:calc(4800*var(--u));transform-origin:50% 100%;transition:transform .9s cubic-bezier(.4,.05,.2,1)}
+.karta{position:absolute;bottom:0;left:50%;translate:-50% 0;display:block;height:auto;box-shadow:0 calc(20*var(--u)) calc(90*var(--u)) rgba(20,4,6,.42);transition:transform .95s cubic-bezier(.55,.03,.35,1),visibility 0s .95s;user-select:none;-webkit-user-drag:none}
+.k1{width:100%}.k2{width:calc(2700*var(--u))}.k3{width:calc(2100*var(--u))}
+.otvoreno .karte{cursor:pointer}
+[data-korak="1"] .karte{transform:scale(1.15)}
+[data-korak="1"] .k3,[data-korak="2"] .k3,[data-korak="2"] .k2{transform:translateY(calc(130*var(--vh))) rotate(5deg);visibility:hidden}
+[data-korak="0"] .karta,[data-korak="1"] .k2{transition:transform .95s cubic-bezier(.2,.6,.3,1),visibility 0s}
+[data-korak="2"] .karte{cursor:default}
+
+/* donja traka */
+.traka{position:fixed;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));min-height:52px;display:flex;gap:10px;justify-content:center;align-items:center;padding:0 16px;z-index:9}
+.traka>*{display:none}
+.traka .poziv{display:block}
+.otvoreno .poziv{display:none}
+.spremno[data-korak="0"] .dalje,.spremno[data-korak="1"] .dalje,.spremno[data-korak="2"] .kraj{display:inline-flex;animation:pojava .6s both}
+.dugme{align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:1px solid rgba(243,227,211,.55);border-radius:3px;background:none;color:#f3e3d3;font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+@media (hover:hover){.dugme:hover{background:#f3e3d3;color:#4a161b}}
+@keyframes pojava{from{opacity:0}}
+@media (max-width:480px){.traka{flex-wrap:wrap;gap:6px 8px;padding:0 10px;bottom:max(14px,env(safe-area-inset-bottom))}.dugme{font-size:16px;padding:0 14px}#opet{border-color:transparent;min-height:40px;text-decoration:underline;text-underline-offset:4px;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body data-korak="0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="zlato" width="900" height="900" patternUnits="userSpaceOnUse"><image href="assets/zlato.webp" width="900" height="900"/></pattern>
+<linearGradient id="levo" x1="0" x2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".16"/><stop offset="1" stop-color="#5d3a10" stop-opacity=".26"/></linearGradient>
+<linearGradient id="desno" x1="1" x2="0"><stop offset="0" stop-color="#fff3cf" stop-opacity=".08"/><stop offset="1" stop-color="#5d3a10" stop-opacity=".3"/></linearGradient>
+<linearGradient id="dole" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#5d3a10" stop-opacity=".14"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".16"/></linearGradient>
+<linearGradient id="gore" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5d3a10" stop-opacity=".12"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".24"/></linearGradient>
+<filter id="senka" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-14" stdDeviation="26" flood-color="#3a2005" flood-opacity=".5"/></filter>
+<clipPath id="poklop"><path d="M0 30Q0 0 40 0H3460Q3500 0 3500 30L1850 2500Q1750 2610 1650 2500Z"/></clipPath>
+</defs></svg>
+
+<main class="scena">
+  <div class="deo ledja" aria-hidden="true"><svg viewBox="0 0 3500 5000"><rect width="3500" height="5000" rx="36" fill="#54191f"/></svg></div>
+
+  <div class="karte" id="karte">
+    <img class="karta k1" src="assets/k1.webp" width="1320" height="1920" draggable="false" alt="Sa radošću vas pozivamo na naše venčanje, u subotu, 30. januara 2027. godine. Aleksandra Koković i Matija Dragutinović. Crkva Lazarica, Zvezdara, Beograd, venčanje u 16:00. Restoran Smokvica, Airport City, Beograd, svečana večera u 18:00.">
+    <img class="karta k2" src="assets/k2.webp" width="1080" height="1560" draggable="false" alt="S ljubavlju, Aleks i Matija. Kažu da nije važno samo gde putujemo, već i sa kim. Do sada smo sakupili mnogo kilometara, fotografija i priča, a sada nas čeka jedno sasvim novo putovanje. Voleli bismo da baš vi budete deo ove stanice na našem putu.">
+    <img class="karta k3" src="assets/k3.webp" width="840" height="960" draggable="false" alt="30.01.2027, buket irisa sa bordo trakom">
+  </div>
+
+  <div class="deo dzep" aria-hidden="true"><svg viewBox="0 0 3500 5000">
+    <path d="M0 0V4964Q0 5000 36 5000L1800 2420Z" fill="url(#zlato)"/><path d="M0 0V4964Q0 5000 36 5000L1800 2420Z" fill="url(#levo)"/>
+    <path d="M3500 0V4964Q3500 5000 3464 5000L1700 2420Z" fill="url(#zlato)"/><path d="M3500 0V4964Q3500 5000 3464 5000L1700 2420Z" fill="url(#desno)"/>
+    <g filter="url(#senka)"><path d="M10 4985Q0 5000 36 5000H3464Q3500 5000 3490 4985L1840 2330Q1750 2210 1660 2330Z" fill="url(#zlato)"/></g><path d="M10 4985Q0 5000 36 5000H3464Q3500 5000 3490 4985L1840 2330Q1750 2210 1660 2330Z" fill="url(#dole)"/>
+  </svg></div>
+
+  <div class="deo poklopac">
+    <div class="nalicje" aria-hidden="true"><svg viewBox="0 0 3500 2560"><g clip-path="url(#poklop)"><rect width="3500" height="2620" fill="url(#zlato)"/><path d="M130 -10H3370L1830 2330Q1750 2420 1670 2330Z" fill="#70282c"/><image href="assets/cvet.webp" x="900" y="-60" width="1750" height="1880" opacity=".75"/></g></svg></div>
+    <div class="lice"><svg viewBox="0 0 3500 2560" aria-hidden="true"><path d="M0 30Q0 0 40 0H3460Q3500 0 3500 30L1850 2500Q1750 2610 1650 2500Z" fill="url(#zlato)"/><path d="M0 30Q0 0 40 0H3460Q3500 0 3500 30L1850 2500Q1750 2610 1650 2500Z" fill="url(#gore)"/></svg>
+      <button class="pecat" id="pecat" aria-label="Otvorite pozivnicu"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path id="rozeta" fill="#f7f5f2" stroke="#6d2226" stroke-width="1.3"/></svg><img src="assets/pecat.webp" alt="" draggable="false"></button>
+    </div>
+  </div>
+</main>
+
+<div class="traka">
+  <p class="poziv">Dodirnite pečat</p>
+  <button class="dugme dalje" id="dalje">Sledeća kartica</button>
+  <a class="dugme kraj" href="https://www.google.com/maps/search/?api=1&amp;query=Crkva+Lazarica+Zvezdara+Beograd" target="_blank" rel="noopener">Crkva na mapi</a>
+  <a class="dugme kraj" href="https://www.google.com/maps/search/?api=1&amp;query=Smokvica+Airport+City+Omladinskih+brigada+90a+Beograd" target="_blank" rel="noopener">Restoran na mapi</a>
+  <button class="dugme kraj" id="opet">Ispočetka</button>
+</div>
+
+<script>
+(function(){
+  var b=document.body,$=function(i){return document.getElementById(i)},d='',n=16,i,a;
+  // talasasta ivica papira ispod pecata
+  for(i=0;i<=360;i++){a=i*Math.PI/180;var r=95+2.6*Math.cos(n*a);d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}
+  $('rozeta').setAttribute('d',d+'Z');
+  var spor=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function otvori(){if(b.classList.contains('otvoreno'))return;b.classList.add('otvoreno');setTimeout(function(){b.classList.add('spremno')},spor?2900:50)}
+  function dalje(){var k=+b.dataset.korak;if(b.classList.contains('spremno')&&k<2)b.dataset.korak=k+1}
+  document.querySelector('.scena').addEventListener('click',otvori);$('dalje').onclick=dalje;$('karte').addEventListener('click',dalje);
+  $('opet').onclick=function(){b.dataset.korak=0};
+})();
+</script>
+</body>
+</html>

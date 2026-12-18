@@ -108,6 +108,7 @@ section{position:relative;padding:calc(var(--ivica) + var(--ugao) + 12px) calc(v
 .otvara .poruka{opacity:0}
 
 /* prvi ekran posle otvaranja: imena se ispisuju sleva nadesno, buket izraste odozdo */
+.prvi p:not(.datum){font-weight:600}
 .prvi p,.prvi h1 span,.prvi img{--kad:0s}
 .js .prvi p,.js .prvi .i{opacity:0;transition:opacity 1s var(--kad)}
 .js .prvi h1 span:not(.i){clip-path:inset(-20% 101% -30% -3%);transition:clip-path 1.25s cubic-bezier(.45,.1,.35,1) var(--kad)}

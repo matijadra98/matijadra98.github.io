@@ -132,6 +132,8 @@ h3{font-size:1.32rem}
 .photo{display:block;overflow:hidden;background:#e6e0d6;aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transition:transform .8s ease}
 .people-3 a:hover img{transform:scale(1.03)}
+.photo.empty{display:flex;align-items:center;justify-content:center;background:#ece7de;border:1px solid var(--line)}
+.photo.empty i{font:500 clamp(2.4rem,5vw,3.6rem)/1 var(--serif);font-style:normal;color:#b3aba0;letter-spacing:.02em}
 .people{display:grid;gap:clamp(40px,5vw,64px)}
 .person.nophoto{grid-template-columns:1fr;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,52px)}
 .person.nophoto p{max-width:76ch}

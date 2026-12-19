@@ -17,21 +17,22 @@ address{font-style:normal}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
 .skip:focus{left:8px}
+.site-header :focus-visible{outline-color:#fff}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .muted{color:var(--muted)}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:20;background:var(--bordo);border-bottom:1px solid #84323a}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:500 1.22rem/1 var(--serif)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font:500 1.22rem/1 var(--serif)}
 .brand img{width:54px;height:42px}
 .site-nav{display:flex;align-items:center;gap:34px}
-.site-nav a{text-decoration:none;font-weight:500;font-size:1.02rem;color:var(--ink);padding:10px 0;background:linear-gradient(var(--red),var(--red)) left 100%/0 2px no-repeat;transition:background-size .3s ease}
+.site-nav a{text-decoration:none;font-weight:500;font-size:1.02rem;color:#fff;padding:10px 0;background:linear-gradient(#e7b3ac,#e7b3ac) left 100%/0 2px no-repeat;transition:background-size .3s ease}
 .site-nav a:hover,.site-nav a[aria-current]{background-size:100% 2px}
-.site-nav .nav-cta{border:1px solid var(--bordo);color:var(--bordo);padding:10px 20px;background:none;transition:background-color .25s,color .25s}
-.site-nav .nav-cta:hover,.site-nav .nav-cta[aria-current]{background:var(--bordo);color:#fff}
+.site-nav .nav-cta{border:1px solid #fff;color:#fff;padding:10px 20px;background:none;transition:background-color .25s,color .25s}
+.site-nav .nav-cta:hover,.site-nav .nav-cta[aria-current]{background:#fff;color:var(--bordo)}
 .menu-toggle{display:none;width:48px;height:48px;border:0;background:none;cursor:pointer;margin-right:-10px}
-.menu-lines,.menu-lines::before,.menu-lines::after{display:block;width:24px;height:2px;background:var(--ink);margin:auto;position:relative;transition:transform .25s}
+.menu-lines,.menu-lines::before,.menu-lines::after{display:block;width:24px;height:2px;background:#fff;margin:auto;position:relative;transition:transform .25s}
 .menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0}
 .menu-lines::before{top:-7px}.menu-lines::after{top:7px}
 
@@ -59,7 +60,7 @@ address{font-style:normal}
 .hero-lead{max-width:54ch;margin:24px 0 34px}
 .arcs{position:absolute;left:0;bottom:0;width:100%;height:clamp(150px,19vw,270px);pointer-events:none}
 .page-hero{padding:clamp(40px,5vw,68px) 0 clamp(32px,4vw,52px);border-bottom:1px solid var(--line);position:relative}
-.page-hero .hero-title{font-size:clamp(2.1rem,4.2vw,3.3rem);max-width:19ch}
+.page-hero .hero-title{font-size:clamp(2.1rem,4.2vw,3.3rem);max-width:26ch}
 .page-hero .hero-lead{margin-bottom:0}
 .page-hero{background:var(--bordo);border-bottom:0}
 .page-hero .hero-title{color:#fff}
@@ -241,11 +242,11 @@ html{scroll-padding-top:90px}
   .tl-item::before{left:0}
   .when{text-align:left;margin:0 0 6px}
   .menu-toggle{display:block}
-  .site-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 24px}
+  .site-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bordo);border-bottom:1px solid #84323a;flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 24px}
   .site-nav.open{display:flex}
-  .site-nav a{padding:16px 0;border-bottom:1px solid var(--line);background:none;font-size:1.05rem}
-  .site-nav a[aria-current]{color:var(--red)}
-  .site-nav .nav-cta{margin-top:18px;text-align:center;border:1px solid var(--ink)}
+  .site-nav a{padding:16px 0;border-bottom:1px solid #84323a;background:none;font-size:1.05rem}
+  .site-nav a[aria-current]{color:#f1c9c3}
+  .site-nav .nav-cta{margin-top:18px;text-align:center;border:1px solid #fff}
   .menu-toggle[aria-expanded="true"] .menu-lines{background:transparent}
   .menu-toggle[aria-expanded="true"] .menu-lines::before{transform:translateY(7px) rotate(45deg)}
   .menu-toggle[aria-expanded="true"] .menu-lines::after{transform:translateY(-7px) rotate(-45deg)}

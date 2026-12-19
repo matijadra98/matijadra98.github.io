@@ -58,7 +58,7 @@ tr[data-open]{cursor:pointer}tr[data-open]:hover td{background:#FAF8F3}
 .co{margin-bottom:16px}.cohead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px}.cohead h3{margin:0;font-size:19px}
 .coents{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 14px}.coents a{flex:1 1 260px;max-width:420px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:3px}.coents a:hover{border-color:var(--ink)}.coents .bar{margin-top:4px}
 .cosum{padding:10px 16px;border-top:1px solid var(--line);background:#FBFAF7;font-size:14px}.comore{margin:10px 16px 14px}
-.corow{cursor:pointer}.corow:hover td{background:#FAF8F3}.corow.op td{background:#F3F0E8;border-bottom:0}.tw{display:inline-block;width:18px;color:var(--mut)}.corow td{padding-top:8px;padding-bottom:8px}
+.corow{cursor:pointer}.corow:hover td{background:#FAF8F3}.corow.op td{background:#F3F0E8;border-bottom:0}.tw{display:inline-block;width:18px;color:var(--mut)}.cno{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}.corow td{padding-top:8px;padding-bottom:8px}
 .codet>td{padding:12px 14px 16px;background:#F3F0E8}.codet .coents{padding:0 0 12px}.codet .coents a{background:#fff}.codet .cosum{border:1px solid var(--line);border-radius:10px;background:#fff}
 .note{background:#EAF6F0;border:1px solid #BFE3D2;border-radius:8px;padding:8px 10px;font-size:14px}
 .cogrid{display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:start}
@@ -109,14 +109,14 @@ const P={pn:{n:'Sanjay Narain',r:'Finance lead',can:['review','approve']},tw:{n:
  em:{n:'June Harrison',r:'Site accountant',can:['prepare']},rs:{n:'Ghislain McDonald',r:'Site accountant',can:['prepare']},lo:{n:"Lisa O'Brien",r:'Site accountant',can:['prepare']},
  dk:{n:'Matija Dragutinovic',r:'Finance operations',can:['prepare','review']},jh:{n:'Peter Milton',r:'ERP administrator, view only',can:[]},ai:{n:'AI assistant',r:'Prepares only',can:[]}};
 const FIRMS={sp:'Spantech',ag:'AccuSpan Gases',mj:'MJS',mm:'Micro Materials',ac:'Acceleron',sw:'Swara'};
-const E=[{id:'e1',n:'Spantech Products Ltd',firm:'sp',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'em',rev:'tw'},
- {id:'e2',n:'MJS Purge Systems Ltd',firm:'mj',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'rs',rev:'tw'},
- {id:'e3',n:'Micro Materials Ltd',firm:'mm',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'lo',rev:'tw'},
- {id:'e4',n:'AG Gases & Equipment Ltd',firm:'ag',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'tw',rev:'dk'},
- {id:'e5',n:'Acceleron Investment UK Limited',firm:'ac',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'tw',rev:'dk'},
- {id:'e6',n:'Accuspan Calgas India Private Limited',firm:'ag',c:'India',ccy:'INR',sys:'Separate ERP instance',live:0,why:'Read-only review done. Close not set up.'},
- {id:'e7',n:'Swara Acacia Lodge',firm:'sw',c:'Kenya',ccy:'KES',sys:'Other accounting system',live:0,why:'Read-only access. Entries are listed here and posted by a person.'},
- {id:'e8',n:'Spantech Sp. z o.o.',firm:'sp',c:'Poland',ccy:'PLN',sys:'Not connected',live:0,why:'No connection yet.'}];
+const E=[{id:'e1',no:'1001001UK',n:'Spantech Products Ltd',firm:'sp',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'em',rev:'tw'},
+ {id:'e2',no:'1002001UK',n:'MJS Purge Systems Ltd',firm:'mj',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'rs',rev:'tw'},
+ {id:'e3',no:'1004001UK',n:'Micro Materials Ltd',firm:'mm',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'lo',rev:'tw'},
+ {id:'e4',no:'1003001UK',n:'AG Gases & Equipment Ltd',firm:'ag',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'tw',rev:'dk'},
+ {id:'e5',no:'1005001UK',n:'Acceleron Investment UK Limited',firm:'ac',c:'UK',ccy:'GBP',sys:'Shared ERP',live:1,own:'tw',rev:'dk'},
+ {id:'e6',no:'1003002IN',n:'Accuspan Calgas India Private Limited',firm:'ag',c:'India',ccy:'INR',sys:'Separate ERP instance',live:0,why:'Read-only review done. Close not set up.'},
+ {id:'e7',no:'1006001KE',n:'Swara Acacia Lodge',firm:'sw',c:'Kenya',ccy:'KES',sys:'Other accounting system',live:0,why:'Read-only access. Entries are listed here and posted by a person.'},
+ {id:'e8',no:'1001002PL',n:'Spantech Sp. z o.o.',firm:'sp',c:'Poland',ccy:'PLN',sys:'Not connected',live:0,why:'No connection yet.'}];
 const PER=[{id:'2026-12',n:'December 2026',end:'2026-12-31'},{id:'2026-11',n:'November 2026',end:'2026-11-30'},{id:'2026-10',n:'October 2026',end:'2026-10-31'},{id:'FY26',n:'Year end 31 March 2026',end:'2026-03-31',ye:1}];
 const PH=['Bank and cash','Payables and documents','Accruals and prepayments','Tax and payroll accounts','Intercompany','Review and sign-off'];
 const TT=[['stmt',0,'Bank statements loaded and complete',2,[],'Every bank line must belong to a statement, and each statement must follow from the one before.',['All accounts have a statement for the month','Opening balance equals last closing balance','No manual lines with a date outside the month']],
@@ -214,7 +214,7 @@ function overview(){const per=U.per,rows=ents().filter(e=>fok('ovst',entStatus(e
  const k=per===RP?[[sum('n'),'Rows on the close list'],[sum('done'),'Closed after approval'],[sum('open'),'Open with a person'],[sum('rev'),'Automatic checks to review'],[sum('open',1),'Documents still missing'],[ents().reduce((a,e)=>a+(REAL.questions[e.id]||0),0),'Questions not answered']]:[[ents().filter(e=>entStatus(e,per)==='Signed off').length+' of '+ents().filter(e=>e.live).length,'Entities signed off'],[ts.filter(late).length,'Tasks past their due day'],[ts.filter(t=>t.st==='Blocked').length,'Blocked tasks'],
   [je.filter(j=>['Ready for review','Reviewed','Approved'].includes(j.st)).length,'Entries waiting for a person'],[ic.filter(i=>i.st!=='Matched').length,'Intercompany items not agreed']];
  const att=ts.filter(t=>t.st==='Blocked'||late(t)).sort((a,b)=>a.due<b.due?-1:1).slice(0,8);
- return`<h1>Companies</h1><p class="lead">One row per company for ${$p(per).n}. The ones that need us are at the top. Open a row to see its legal entities and what is still left to do.</p>
+ return`<h1>Companies</h1><p class="lead">One row per client company for ${$p(per).n}, with our client number and the full legal name. The ones that need us are at the top, and every column sorts. Open a row to see what is done and what is still left to do.</p>
  ${per===RP?'<p class="note" style="margin:0 0 14px"><b>Real data.</b> November 2026 is the real close list as it stood on 4 December 2026: tasks, counts and owners. Amounts, suppliers and the findings themselves are left out.</p>':''}
  <div class="kpis">${k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
  ${ovBody(per,rows)}
@@ -228,8 +228,8 @@ function todo(es,per){const ids=es.map(e=>e.id),L=[];
  S.ic.filter(i=>i.per===per&&(ids.includes(i.a)||ids.includes(i.b))&&i.st!=='Matched').forEach(i=>L.push({o:'ic:'+i.id,what:i.id+' '+i.kind+' with '+$e(ids.includes(i.a)?i.b:i.a).n,ent:ids.includes(i.a)?i.a:i.b,kind:'Intercompany',st:i.st,who:ids.includes(i.a)?i.oa:i.ob,due:''}));
  return L}
 function sample(){const A=['Ashby','Bexley','Corran','Dunmore','Elswick','Farrow','Glenholm','Hadley','Ingram','Kestrel','Linton','Marlow','Norcott','Orwell','Penrose','Quarry','Redmire','Selby','Tarn','Ulver','Varley','Westcott','Yarrow','Zennor'],B=['Tools','Foods','Logistics','Dental','Packaging','Joinery','Electrical','Print','Marine','Textiles','Brewing','Plastics','Motors'],o=[];
- for(let i=0;i<294;i++){const h=(Math.imul(i+7,2654435761)>>>0)%100,st=h<7?'Blocked':h<24?'At risk':h<58?'On track':h<66?'Not started':'Signed off',done=st==='Signed off'?11:st==='Not started'?0:3+h%8;
-  o.push({id:'x'+i,name:A[i%24]+' '+B[Math.floor(i/24)]+' Ltd',sub:'Sample company',st,done,total:11,left:st==='Signed off'?0:11-done+h%4,late:st==='At risk'?1+h%4:st==='Blocked'?h%5:0,bl:st==='Blocked'?1+h%2:0,ap:st==='Signed off'||st==='Not started'?0:h%3})}return o}
+ for(let i=0;i<292;i++){const h=(Math.imul(i+7,2654435761)>>>0)%100,st=h<7?'Blocked':h<24?'At risk':h<58?'On track':h<66?'Not started':'Signed off',done=st==='Signed off'?11:st==='Not started'?0:3+h%8;
+  o.push({id:'x'+i,no:(1007+i)+'001UK',name:A[i%24]+' '+B[Math.floor(i/24)]+' Ltd',sub:'Sample company',st,done,total:11,left:st==='Signed off'?0:11-done+h%4,late:st==='At risk'?1+h%4:st==='Blocked'?h%5:0,bl:st==='Blocked'?1+h%2:0,ap:st==='Signed off'||st==='Not started'?0:h%3})}return o}
 function doneList(es,per){const ids=es.map(e=>e.id),L=[],last=o=>o.hist[o.hist.length-1]||{w:'ai',t:''};
  S.tasks.filter(t=>t.per===per&&ids.includes(t.ent)&&t.st==='Complete').forEach(t=>L.push({o:'task:'+t.id,what:t.title,ent:t.ent,kind:t.real?(t.real.n?t.real.n+(t.real.n>1?' rows, all closed':' row, closed'):'No rows raised'):'Close task',who:last(t).w,when:last(t).t}));
  if(per===RP)return L;
@@ -237,18 +237,18 @@ function doneList(es,per){const ids=es.map(e=>e.id),L=[],last=o=>o.hist[o.hist.l
  S.ic.filter(i=>i.per===per&&(ids.includes(i.a)||ids.includes(i.b))&&i.st==='Matched').forEach(i=>L.push({o:'ic:'+i.id,what:i.id+' '+i.kind+' with '+$e(ids.includes(i.a)?i.b:i.a).n,ent:ids.includes(i.a)?i.a:i.b,kind:'Intercompany, agreed',who:last(i).w,when:last(i).t}));
  return L}
 function ovBody(per,rows){const v=U.f.ovview||'firm',big=U.f.demo300==='on';
- const seg=`<div class="seg"><button data-view="firm" class="${v==='firm'?'on':''}">By company</button><button data-view="table" class="${v==='table'?'on':''}">By legal entity</button></div>`;
+ const seg='';
  if(v==='table')return`<div class="tools">${seg}${sel('ovst',[['all','All statuses'],...RANK.map(s=>[s,s])],'Status')}</div>${table('ov',[{k:'n',l:'Entity',v:e=>e.n,h:e=>`${esc(e.n)}<div class="sub">${FIRMS[e.firm]} · ${e.c} · ${e.ccy} · ${e.sys}</div>`},
   {k:'st',l:'Close status',v:e=>entStatus(e,per),h:e=>chip(entStatus(e,per))+(e.live?'':`<div class="sub">${esc(e.why)}</div>`)},
   {k:'pr',l:'Tasks complete',v:e=>prog(e,per)[0]/(prog(e,per)[1]||1),h:e=>{const[a,b]=prog(e,per);return b?`<div class="bar"><i style="width:${a/b*100}%"></i></div><div class="sub">${a} of ${b}</div>`:'<span class="sub">None</span>'}},
   {k:'late',l:'Past due',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&late(t)).length},
   {k:'bl',l:'Blocked',num:1,v:e=>S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Blocked').length},
   {k:'ap',l:'Waiting for approval',num:1,v:e=>S.je.filter(j=>j.ent===e.id&&j.per===per&&j.st==='Reviewed').length+S.tasks.filter(t=>t.ent===e.id&&t.per===per&&t.st==='Waiting for review').length}],rows,e=>'ent:'+e.id)}`;
- let C=Object.entries(FIRMS).map(([f,name])=>{const es=ents().filter(e=>e.firm===f);if(!es.length)return null;const sts=es.map(e=>entStatus(e,per)),L=todo(es,per),ts=S.tasks.filter(t=>t.per===per&&es.some(e=>e.id===t.ent));
-  return{id:f,name,es,L,sub:es.length+(es.length>1?' legal entities':' legal entity'),st:RANK.find(r=>sts.includes(r)),done:ts.filter(t=>t.st==='Complete').length,total:ts.length,left:L.length,late:L.filter(x=>x.late).length,bl:L.filter(x=>x.st==='Blocked').length,ap:L.filter(x=>['Waiting for review','Ready for review','Reviewed','Approved'].includes(x.st)).length}}).filter(Boolean);
+ let C=ents().map(e0=>{const es=[e0],name=e0.n,f=e0.id;const sts=es.map(e=>entStatus(e,per)),L=todo(es,per),ts=S.tasks.filter(t=>t.per===per&&es.some(e=>e.id===t.ent));
+  return{id:f,no:e0.no,name,es,L,sub:FIRMS[e0.firm]+' group · '+e0.c+' · '+e0.ccy,st:RANK.find(r=>sts.includes(r)),done:ts.filter(t=>t.st==='Complete').length,total:ts.length,left:L.length,late:L.filter(x=>x.late).length,bl:L.filter(x=>x.st==='Blocked').length,ap:L.filter(x=>['Waiting for review','Ready for review','Reviewed','Approved'].includes(x.st)).length}}).filter(Boolean);
  if(big)C=C.concat(sample());
- const cur=U.f.ovst||'all',K={name:c=>c.name.toLowerCase(),st:c=>RANK.indexOf(c.st)*1e6-c.late*1000-c.left,pr:c=>c.total?c.done/c.total:-1,done:c=>c.done,left:c=>c.left,late:c=>c.late,bl:c=>c.bl,ap:c=>c.ap},so=U.sort.cos||{k:'st',d:1};
- const R=C.filter(c=>fok('ovst',c.st)&&hit('co',c.name)).sort((a,b)=>{const x=K[so.k](a),y=K[so.k](b);return(x>y?1:x<y?-1:0)*so.d||(a.name<b.name?-1:1)});
+ const cur=U.f.ovst||'all',K={no:c=>c.no,name:c=>c.name.toLowerCase(),st:c=>RANK.indexOf(c.st)*1e6-c.late*1000-c.left,pr:c=>c.total?c.done/c.total:-1,done:c=>c.done,left:c=>c.left,late:c=>c.late,bl:c=>c.bl,ap:c=>c.ap},so=U.sort.cos||{k:'st',d:1};
+ const R=C.filter(c=>fok('ovst',c.st)&&hit('co',c.name,c.no,c.sub)).sort((a,b)=>{const x=K[so.k](a),y=K[so.k](b);return(x>y?1:x<y?-1:0)*so.d||(a.name<b.name?-1:1)});
  const PG=25,pages=Math.max(1,Math.ceil(R.length/PG)),pg=Math.min(U.f.copage||0,pages-1),show=R.slice(pg*PG,pg*PG+PG);
  const th=(k,l,n)=>`<th data-sort="cos|${k}" class="${n?'num':''}">${l}<span class="ar">${so.k===k?(so.d>0?'▲':'▼'):''}</span></th>`,z=n=>n?`<b>${n}</b>`:'<span class="sub">0</span>';
  const detail=c=>{if(!c.es)return'<div class="cosum">Sample company, added to show the list at full size. It has no detail in the prototype.</div>';
@@ -259,13 +259,13 @@ function ovBody(per,rows){const v=U.f.ovview||'firm',big=U.f.demo300==='on';
    const dcols=[{k:'what',l:'Done ('+D.length+')',v:x=>x.what,h:x=>`${esc(x.what)}<div class="sub">${c.es.length>1?esc($e(x.ent).n)+' · ':''}${esc(x.kind)}</div>`},{k:'who',l:'Completed by',v:x=>P[x.who].n,h:x=>`${x.who==='ai'?'Automatic check':P[x.who].n}<div class="sub">${esc(x.when.split(',')[0])}</div>`}];
    cols[0].l='Still to do ('+c.L.length+')';
    return`<div class="cogrid"><div>${c.L.length?table('co_'+c.id,cols,c.L.slice().sort((a,b)=>order(a)<order(b)?-1:1),x=>x.o,{k:'_',d:1}):'<div class="cosum"><b>Nothing left to do.</b> Every task is complete and every entry is posted.</div>'}</div><div>${D.length?table('cd_'+c.id,dcols,D,x=>x.o,{k:'_',d:1}):'<div class="cosum">Nothing completed yet.</div>'}</div></div>`})()}`};
- return`<div class="tools">${seg}${search('co','Find a company')}<label class="tog"><input type="checkbox" data-demo ${big?'checked':''}> Show how it looks with 300 companies</label></div>
+ return`<div class="tools">${seg}${search('co','Find by name or client number')}<label class="tog"><input type="checkbox" data-demo ${big?'checked':''}> Show how it looks with 300 companies</label></div>
  <div class="tools"><div class="seg">${[['all','All']].concat(RANK.map(r=>[r,r])).map(([k,l])=>`<button data-st="${k}" class="${cur===k?'on':''}">${l} ${k==='all'?C.length:C.filter(c=>c.st===k).length}</button>`).join('')}</div></div>
- ${show.length?`<div class="card"><table class="cos"><thead><tr>${th('name','Company')}${th('st','Close status')}${th('pr','Progress')}${th('done','Tasks done',1)}${th('left','Left to do',1)}${th('late','Past due',1)}${th('bl','Blocked',1)}${th('ap','Waiting for approval',1)}</tr></thead><tbody>${show.map(c=>{const op=U.f.coopen===c.id;
-  return`<tr data-co="${c.id}" class="corow${op?' op':''}"><td class="main" data-l="Company"><span class="tw">${op?'▾':'▸'}</span>${esc(c.name)}<div class="sub">${c.sub}</div></td><td data-l="Close status">${chip(c.st)}</td>
+ ${show.length?`<div class="card"><table class="cos"><thead><tr>${th('no','Client no.')}${th('name','Company')}${th('st','Close status')}${th('pr','Progress')}${th('done','Tasks done',1)}${th('left','Left to do',1)}${th('late','Past due',1)}${th('bl','Blocked',1)}${th('ap','Waiting for approval',1)}</tr></thead><tbody>${show.map(c=>{const op=U.f.coopen===c.id;
+  return`<tr data-co="${c.id}" class="corow${op?' op':''}"><td class="cno" data-l="Client no."><span class="tw">${op?'▾':'▸'}</span>${c.no}</td><td class="main" data-l="Company">${esc(c.name)}<div class="sub">${c.sub}</div></td><td data-l="Close status">${chip(c.st)}</td>
   <td data-l="Progress">${c.total?`<div class="bar"><i style="width:${c.done/c.total*100}%"></i></div><div class="sub">${Math.round(c.done/c.total*100)}%</div>`:'<span class="sub">None</span>'}</td>
   <td class="num" data-l="Tasks done">${c.total?`<b style="color:var(--gd)">${c.done}</b> <span class="sub">of ${c.total}</span>`:z(0)}</td>
-  <td class="num" data-l="Left to do">${z(c.left)}</td><td class="num" data-l="Past due">${c.late?`<b style="color:var(--red)">${c.late}</b>`:z(0)}</td><td class="num" data-l="Blocked">${c.bl?`<b style="color:var(--red)">${c.bl}</b>`:z(0)}</td><td class="num" data-l="Waiting for approval">${z(c.ap)}</td></tr>${op?`<tr class="codet"><td colspan="8">${detail(c)}</td></tr>`:''}`}).join('')}</tbody></table></div>
+  <td class="num" data-l="Left to do">${z(c.left)}</td><td class="num" data-l="Past due">${c.late?`<b style="color:var(--red)">${c.late}</b>`:z(0)}</td><td class="num" data-l="Blocked">${c.bl?`<b style="color:var(--red)">${c.bl}</b>`:z(0)}</td><td class="num" data-l="Waiting for approval">${z(c.ap)}</td></tr>${op?`<tr class="codet"><td colspan="9">${detail(c)}</td></tr>`:''}`}).join('')}</tbody></table></div>
  <div class="pager"><span class="sub">Showing ${pg*PG+1} to ${pg*PG+show.length} of ${R.length} ${R.length===1?'company':'companies'}${R.length<C.length?' (filtered from '+C.length+')':''}. Worst first unless you sort.</span>${pages>1?`<button class="btn sm" data-pg="-1" ${pg?'':'disabled'}>Previous</button><span class="sub">Page ${pg+1} of ${pages}</span><button class="btn sm" data-pg="1" ${pg<pages-1?'':'disabled'}>Next</button>`:''}</div>`
  :'<div class="card"><div class="empty">No company matches these filters.</div></div>'}`}
 const prog=(e,per)=>{const ts=S.tasks.filter(t=>t.ent===e.id&&t.per===per);return[ts.filter(t=>t.st==='Complete').length,ts.length]};
@@ -363,7 +363,7 @@ function render(){const per=U.per,cnt={close:S.tasks.filter(t=>t.per===per&&inE(
  <label>Legal entity<select data-ctx="ent"><option value="all">All entities</option>${E.filter(x=>U.firm==='all'||x.firm===U.firm).map(x=>`<option value="${x.id}"${U.ent===x.id?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>
  <label>Period<select data-ctx="per">${PER.map(p=>`<option value="${p.id}"${U.per===p.id?' selected':''}>${p.n}</option>`).join('')}</select></label>
  <label>Signed in as<select data-ctx="me">${Object.entries(P).filter(([k])=>k!=='ai').map(([k,v])=>`<option value="${k}"${S.me===k?' selected':''}>${v.n}, ${v.r}</option>`).join('')}</select></label>
- <div class="where ${e?'':'grp'}"><small>Working in</small>${e?esc(e.n)+' · '+e.c+' · '+e.ccy:U.firm==='all'?'Whole group, all entities':FIRMS[U.firm]+', all entities'}<small>${$p(per).n}</small></div></div>
+ <div class="where ${e?'':'grp'}"><small>Working in</small>${e?e.no+' · '+esc(e.n)+' · '+e.c+' · '+e.ccy:U.firm==='all'?'Whole group, all entities':FIRMS[U.firm]+', all entities'}<small>${$p(per).n}</small></div></div>
  <div class="page">${{overview,close,entries,interco,queue}[U.r]()}</div></main></div>${d}${m}${U.toast?`<div class="toast" role="status">${esc(U.toast)}</div>`:''}`}
 let tt;function toast(x){U.toast=x;clearTimeout(tt);tt=setTimeout(()=>{U.toast='';render()},3200)}
 function ask(h,p,ok,fn,inp,ph){U.modal={h,p,ok,fn,inp,ph};render();const i=document.getElementById('minp');if(i)i.focus()}

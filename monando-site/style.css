@@ -102,16 +102,16 @@ p{color:var(--soft)}
 .plan{background:#fff;border-radius:26px;padding:30px 26px 28px;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(15,31,28,.05)}
 .plan.pick{background:var(--ink);color:#fff}.plan.pick p,.plan.pick li{color:#c3cecb}.plan.pick .pr small{color:#9fb0ac}
 .plan h3{font-size:25px}.plan .for{font-size:15.5px;margin-top:6px;min-height:48px}
-.plan .pr{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:22px 0 4px}
-.plan .pr.txt{font-size:32px;letter-spacing:-.02em;line-height:46px;white-space:nowrap}
+.plan .pr{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:46px;height:46px;white-space:nowrap;margin:22px 0 8px}
+.plan .pr.txt{font-size:32px;letter-spacing:-.02em}
 .plan .pr small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}
-.plan .su{font-size:14.5px;color:var(--mute)}.plan.pick .su{color:#9fb0ac}
+.plan .su{font-size:14.5px;color:var(--mute);line-height:22px;min-height:66px}.plan.pick .su{color:#9fb0ac}
 .plan ul{list-style:none;margin:22px 0 26px;flex:1}
 .plan li{font-size:15.5px;line-height:1.4;padding:9px 0 9px 22px;position:relative;border-top:1px solid var(--line);color:var(--soft)}
 .plan.pick li{border-color:rgba(255,255,255,.16)}
 .plan li:before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .plan .btn{justify-content:center}
-.badge{align-self:flex-start;font-size:13px;font-weight:600;background:var(--green);color:var(--ink);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.plan{position:relative}.badge{position:absolute;top:30px;right:22px;font-size:13px;font-weight:600;background:var(--green);color:var(--ink);border-radius:999px;padding:4px 12px}
 
 table{width:100%;border-collapse:collapse;font-size:16.5px}
 th{text-align:left;font-weight:600;padding:14px 16px;border-bottom:2px solid var(--ink);vertical-align:bottom}
@@ -170,7 +170,7 @@ body{font-size:17px}.w{padding:0 20px}
 .grid3,.grid2,.grid4,.plans,.steps,.two{grid-template-columns:1fr}
 .top .logo{width:132px}.top .w{height:66px}
 .report{padding:22px;border-radius:22px}.kp b{font-size:23px}
-.plan .for{min-height:0}.band{border-radius:26px}
+.plan .for,.plan .su{min-height:0}.band{border-radius:26px}
 footer .w{grid-template-columns:1fr}
 .screen .row{grid-template-columns:1fr}
 }

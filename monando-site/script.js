@@ -30,13 +30,15 @@
   // hero: figures count up once
   d.querySelectorAll('.report .kp b').forEach(function (b, k) {
     var end = parseInt(b.textContent.replace(/[^0-9]/g, ''), 10), t0 = null, dur = 1100;
-    function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    function step() {
+      if (!t0) t0 = Date.now();
+      var p = Math.min((Date.now() - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
       b.textContent = '£' + v.toLocaleString('en-GB');
-      if (p < 1) requestAnimationFrame(step);
+      if (p < 1) setTimeout(step, 16);
     }
     b.textContent = '£0';
-    setTimeout(function () { requestAnimationFrame(step); }, (root.classList.contains('intro') ? 2300 : 450) + k * 90);
+    var start = function () { setTimeout(step, 450 + k * 90); };
+    if (root.classList.contains('wait')) window.addEventListener('monando-go', start); else start();
+    setTimeout(function () { if (b.textContent === '£0') b.textContent = '£' + end.toLocaleString('en-GB'); }, 9000);
   });
 })();

@@ -57,7 +57,7 @@ p{color:var(--soft)}
 .report .ft{font-size:13px;color:var(--mute);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .report h4{font-size:15px;margin:4px 0 6px}
 .deco{position:absolute;pointer-events:none}
-.hero .deco{width:min(760px,70vw);right:-240px;bottom:-250px;opacity:.9;z-index:0}
+.hero .deco{width:min(700px,64vw);right:-150px;bottom:-30px;z-index:0}
 .hero .w{position:relative;z-index:1}
 
 /* strip */
@@ -203,3 +203,4 @@ html:not(.wait) .report .todo li{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes card{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes dot{from{transform:scale(0)}to{transform:scale(1)}}
 html.wait .hero h1,html.wait .hero .lead,html.wait .hero .cta,html.wait .hero .note,html.wait .hero .report{opacity:0}
+.hero .note{display:flex;align-items:center;gap:10px}.hero .note:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}

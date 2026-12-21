@@ -103,6 +103,7 @@ p{color:var(--soft)}
 .plan.pick{background:var(--ink);color:#fff}.plan.pick p,.plan.pick li{color:#c3cecb}.plan.pick .pr small{color:#9fb0ac}
 .plan h3{font-size:25px}.plan .for{font-size:15.5px;margin-top:6px;min-height:48px}
 .plan .pr{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:22px 0 4px}
+.plan .pr.txt{font-size:32px;letter-spacing:-.02em;line-height:46px;white-space:nowrap}
 .plan .pr small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}
 .plan .su{font-size:14.5px;color:var(--mute)}.plan.pick .su{color:#9fb0ac}
 .plan ul{list-style:none;margin:22px 0 26px;flex:1}

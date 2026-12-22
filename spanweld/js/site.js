@@ -32,7 +32,9 @@ if(box&&$('.flt')){
   const sel=()=>{const o={};$$('input:checked',F).forEach(i=>{if(i.value)(o[i.name]=o[i.name]||[]).push(i.value)});return o};
   const hit=(l,s,skip)=>Object.entries(s).every(([k,v])=>k===skip||(k==='bar'?+(l.dataset.bar||0)>=+v[0]:v.some(x=>(l.dataset[k]||'').split('|').includes(x))));
   const run=()=>{
-    const s=sel(),tk=norm(term).split(' ').filter(Boolean),okT=l=>tk.every(t=>l._t.includes(t));let n=0;
+    // veličina cevi: 12", 12 inch, 300 mm -> proizvodi čiji raspon je pokriva
+    const m=term.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(″|”|"|'{2}|inch(?:es)?\b|in\b|mm\b)/i),mm=m?+m[1]*(/mm/i.test(m[2])?1:25.4):0,pipe=mm>=50?mm:0;
+    const s=sel(),tk=norm(pipe?term.replace(m[0],' ').replace(/\bpipes?\b/i,' '):term).split(' ').filter(Boolean),okT=l=>(!pipe||(l.dataset.pmin&&pipe>=+l.dataset.pmin-1&&pipe<=+l.dataset.pmax+1))&&tk.every(t=>l._t.includes(t));let n=0;
     its.forEach(l=>{const v=okT(l)&&hit(l,s);l.hidden=!v;n+=v});
     $$('label[data-v]',F).forEach(b=>{const i=$('input',b),k=i.name,v=i.value;const c=its.filter(l=>okT(l)&&hit(l,s,k)&&(k==='bar'?!v||+(l.dataset.bar||0)>=+v:(l.dataset[k]||'').split('|').includes(v))).length;const e=$('i',b);if(e)e.textContent=c;b.classList.toggle('no',!c&&!i.checked)});
     $('.n').textContent=(n===1?'1 product':n+' products')+(term?' for “'+term+'”':'');

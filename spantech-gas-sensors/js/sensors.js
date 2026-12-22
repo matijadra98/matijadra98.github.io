@@ -21,8 +21,8 @@
     var d = li.dataset;
     return {
       el: li, i: i, id: d.id, name: d.m, gasName: d.gn, g: d.g.split(' '), f: d.f.split('|'), b: d.b, o: d.o.split('|'), t: d.t,
-      /* najveći nazivni opseg u ppm, po gasu; prazno = na upit, x = nije u ppm */
-      max: d.x ? d.x.split(',').map(parseFloat) : null, noRange: d.x === '',
+      /* gornja granica opsega u ppm: ; razdvaja ponuđene opsege, , dva gasa; prazno = na upit, -1 = nije u ppm */
+      max: d.x ? d.x.split(';').map(function(o){ return o.split(',').map(parseFloat); }) : null, noRange: d.x === '',
       nm: norm(d.m), key: norm(d.s), tok: d.s.toLowerCase().split(/[^a-z0-9]+/),
       codes: all('.pan tbody tr', li).map(function(tr){ return { el: tr, c: tr.dataset.c, k: norm(tr.dataset.c), t: tr.dataset.t }; })
     };
@@ -65,12 +65,15 @@
     var v = parseFloat(String(st.a).replace(',', '.'));
     return v > 0 ? v * (st.u === 'vol' ? 10000 : 1) : 0;
   }
-  function reach(r){
-    /* opseg senzora za izabrani gas; kod senzora za dva gasa bez izbora uzima se manji */
+  function reach(r, lvl){
+    /* najmanji ponuđeni opseg koji pokriva nivo alarma; kod senzora za dva gasa
+       gleda se izabrani gas, a bez izbora manji od dva opsega */
     if (!r.max) return 0;
-    var m = r.max;
-    if (m.length > 1 && st.g.length === 1 && r.g.indexOf(st.g[0]) >= 0) return m[r.g.indexOf(st.g[0])];
-    return Math.min.apply(null, m);
+    var tops = r.max.map(function(m){
+      return m.length > 1 && st.g.length === 1 && r.g.indexOf(st.g[0]) >= 0 ? m[r.g.indexOf(st.g[0])] : Math.min.apply(null, m);
+    });
+    var fit = tops.filter(function(t){ return t >= lvl; });
+    return fit.length ? Math.min.apply(null, fit) : Math.max.apply(null, tops);
   }
 
   function apply(keepShown){
@@ -82,12 +85,12 @@
         (!st.f || r.f.indexOf(st.f) >= 0) && (!st.b || r.b === st.b) && (!st.o || r.o.indexOf(st.o) >= 0) && (!st.t || r.t === st.t);
       if (ok && lvl) {
         if (r.noRange) { unknown++; ok = false; }
-        else if (reach(r) < lvl) ok = false;
+        else if (reach(r, lvl) < lvl) ok = false;
       }
       if (ok) out.push([r, s]);
     });
     out.sort(function(a, b){
-      if (lvl) return reach(a[0]) - reach(b[0]) || a[0].i - b[0].i;
+      if (lvl) return reach(a[0], lvl) - reach(b[0], lvl) || a[0].i - b[0].i;
       return (st.q ? b[1] - a[1] : 0) || a[0].i - b[0].i;
     });
     /* tačan broj dela ili model: samo to */

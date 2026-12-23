@@ -1,7 +1,10 @@
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=/noanim/.test(location.hash)||/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement.dataset.root||'';
-const norm=s=>s.toLowerCase().replace(/[″”"]/g,'').replace(/½/g,'1/2').replace(/¼/g,'1/4').replace(/¾/g,'3/4').replace(/⅛/g,'1/8').replace(/⅜/g,'3/8').replace(/⅝/g,'5/8').replace(/cga[\s-]+(\d)/g,'cga$1').replace(/₂/g,'2').replace(/aluminum/g,'aluminium').replace(/[^a-z0-9/.]+/g,' ').trim();
+const norm=s=>s.toLowerCase().replace(/non[\s-]*reactive/g,'nonreactive').replace(/\b(?:2|dual|double)[\s-]stage/g,'two stage').replace(/\b(?:1|one)[\s-]stage/g,'single stage').replace(/(\d)(l|mm|bar|psi|kg)\b/g,'$1 $2').replace(/adapter/g,'adaptor').replace(/[″”"]/g,'').replace(/½/g,'1/2').replace(/¼/g,'1/4').replace(/¾/g,'3/4').replace(/⅛/g,'1/8').replace(/⅜/g,'3/8').replace(/⅝/g,'5/8').replace(/cga[\s-]+(\d)/g,'cga$1').replace(/₂/g,'2').replace(/aluminum/g,'aluminium').replace(/[^a-z0-9/.]+/g,' ').trim();
+const STOP=new Set('a an the for of to in with and or model no part number inch inches need some'.split(' ')),toks=s=>norm(s).split(' ').filter(t=>t&&!STOP.has(t)).map(t=>t.length>3&&/[^s]s$/.test(t)?t.slice(0,-1):t);
+const has=(w,t)=>/^\d{1,2}$/.test(t)?w.includes(t):w.some(x=>x.startsWith(t));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* korpa */
@@ -19,13 +22,13 @@ const mb=$('.mbtn'),nav=$('.nav');
 if(mb)mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
 
 /* direktorijum na naslovnoj */
-$$('.dir li a').forEach(a=>{const f=()=>$$('.dir .show img').forEach(i=>i.classList.toggle('on',i.dataset.c===a.dataset.c));a.addEventListener('pointerenter',f);a.addEventListener('focus',f)});
+$$('.fam').forEach(fm=>$$('li a',fm).forEach(a=>{const f=()=>$$('.show img',fm).forEach(i=>i.classList.toggle('on',i.dataset.c===a.dataset.c));a.addEventListener('pointerenter',f);a.addEventListener('focus',f)}));
 
 /* katalog */
 const box=$('.items');
 if(box&&$('.flt')){
   const its=[...box.children],F=$('.flt'),q=$('.srch input'),par=new URLSearchParams(location.search);
-  its.forEach((l,i)=>{l._t=norm(l.dataset.t);l._i=i});
+  its.forEach((l,i)=>{l._w=norm(l.dataset.t).split(' ');l._n=norm(l.dataset.n+' '+(l.dataset.m||'')).split(' ');l._i=i});
   let term=par.get('q')||'';if(q)q.value=term;
   $$('input',F).forEach(i=>{const v=par.getAll(i.name);if(v.length)i.checked=v.includes(i.value)});
   const srt=$('#sort');
@@ -34,12 +37,14 @@ if(box&&$('.flt')){
   const run=()=>{
     // veličina cevi: 12", 12 inch, 300 mm -> proizvodi čiji raspon je pokriva
     const m=term.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(″|”|"|'{2}|inch(?:es)?\b|in\b|mm\b)/i),mm=m?+m[1]*(/mm/i.test(m[2])?1:25.4):0,pipe=mm>=50?mm:0;
-    const s=sel(),tk=norm(pipe?term.replace(m[0],' ').replace(/\bpipes?\b/i,' '):term).split(' ').filter(Boolean),okT=l=>(!pipe||(l.dataset.pmin&&pipe>=+l.dataset.pmin-1&&pipe<=+l.dataset.pmax+1))&&tk.every(t=>l._t.includes(t));let n=0;
+    const s=sel(),tk=toks(pipe?term.replace(m[0],' ').replace(/\b(pipes?|pipework|tubes?)\b/ig,' '):term),okT=l=>(!pipe||(l.dataset.pmin&&pipe>=+l.dataset.pmin-1&&pipe<=+l.dataset.pmax+1))&&tk.every(t=>has(l._w,t));let n=0;
+    if(!srt.value){const sc=l=>tk.reduce((a,t)=>a+(l.dataset.m&&l.dataset.m.toLowerCase()===t?9:has(l._n,t)?1:0),0);its.slice().sort((a,b)=>sc(b)-sc(a)||a._i-b._i).forEach(l=>box.append(l))}
     its.forEach(l=>{const v=!!okT(l)&&hit(l,s);l.hidden=!v;n+=v?1:0});
     $$('label[data-v]',F).forEach(b=>{const i=$('input',b),k=i.name,v=i.value;const c=its.filter(l=>okT(l)&&hit(l,s,k)&&(k==='bar'?!v||+(l.dataset.bar||0)>=+v:(l.dataset[k]||'').split('|').includes(v))).length;const e=$('i',b);if(e)e.textContent=c;b.classList.toggle('no',!c&&!i.checked)});
     $('.n').textContent=(n===1?'1 product':n+' products')+(term?' for “'+term+'”':'');
     const on=Object.keys(s).length||term;$('.clr').hidden=!on;
-    $('.none').hidden=n>0;if(!n){$('.none h2').textContent=term?'“'+term+'” isn’t listed yet':'Nothing matches these filters';$('.none .btn').href=root+'request.html'+(term?'?item='+encodeURIComponent(term):'')}
+    $('.none').hidden=n>0;if(!n){$('.none h2').textContent=term?'No match for “'+term+'”':'Nothing matches these filters';$('.none .btn').href=root+'request.html'+(term?'?item='+encodeURIComponent(term):'')}
+    const sb=$('.fl-end .btn',F);if(sb)sb.textContent=n===1?'Show 1 product':'Show '+n+' products';
     const u=new URLSearchParams();if(term)u.set('q',term);Object.entries(s).forEach(([k,v])=>v.forEach(x=>u.append(k,x)));
     try{history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash)}catch(e){}
   };
@@ -48,7 +53,9 @@ if(box&&$('.flt')){
   if(q){q.addEventListener('input',()=>{term=q.value.trim();run()});q.form.addEventListener('submit',e=>{e.preventDefault();q.blur()})}
   srt.onchange=()=>{const k=srt.value;its.slice().sort((a,b)=>k==='az'?a.dataset.n.localeCompare(b.dataset.n):k==='bar'?(+b.dataset.bar||0)-(+a.dataset.bar||0):a._i-b._i).forEach(l=>box.append(l))};
   $$('.seg button').forEach(b=>b.onclick=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));box.classList.toggle('list',b.dataset.v==='list')});
-  const fb=$('.fbtn');fb.onclick=()=>{const o=F.classList.toggle('open');fb.setAttribute('aria-expanded',o);fb.textContent=o?'Hide filters':'Filters'};
+  const fb=$('.fbtn');sheet=o=>{F.classList.toggle('open',o);document.body.classList.toggle('lock',o);fb.setAttribute('aria-expanded',o);o?$('[data-close]',F).focus():fb.focus()};fb.onclick=()=>sheet(true);
+  $$('[data-close]',F).forEach(b=>b.onclick=()=>{sheet(false);$('.bar').scrollIntoView({block:'center'})});
+  addEventListener('keydown',e=>{if(!F.classList.contains('open'))return;if(e.key==='Escape')sheet(false);if(e.key==='Tab'){const x=$$('button,input',F).filter(i=>i.offsetParent),a=x[0],z=x[x.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   run();
 }
 
@@ -58,9 +65,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.qty button');if
 /* strana proizvoda */
 const buy=$('form.buyf');
 if(buy){
-  $$('.th button').forEach(b=>b.onclick=()=>{$$('.th button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=$('.gal .main img'),s=$('img',b);m.src=s.src;m.alt=s.alt;m.className=s.className});
+  $$('.th button').forEach(b=>b.onclick=()=>{$$('.th button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=$('.gal .main img'),s=$('img',b);m.src=s.src;m.alt=s.alt;m.className=s.className;const w=$('.full-d');if(w){w.hidden=!s.classList.contains('dr');w.firstChild.href=s.src}});
+  const th=$('.th');if(th&&$('.dr',th))th.insertAdjacentHTML('afterend','<p class="full-d" hidden><a class="tl" target="_blank" rel="noopener">'+th.dataset.dr+'</a></p>');
   buy.addEventListener('submit',e=>{e.preventDefault();let ok=true;const o=[];
-    $$('.fld',buy).forEach(f=>{const i=$('input,select',f),v=i.value.trim();let bad=!v;if(i.type==='number'&&v)bad=+v<+i.min||+v>+i.max;f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}o.push(i.dataset.l+': '+v)});
+    $$('.fld',buy).forEach(f=>{const i=$('input,select',f),v=i.value.trim();let bad=!v;if(i.type==='number'&&v){const st=+i.step||1,k=(+v-(+i.min))/st;bad=+v<+i.min||+v>+i.max||Math.abs(k-Math.round(k))>1e-6}f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}const L=i.dataset.l;o.push(L==='Pipe size, inches'?v+'″ pipe':L==='Pipe size, mm'?v+' mm pipe':L.startsWith('Flow rate')?v+' L/min':L+' '+v)});
     if(!ok)return;const n=Math.max(1,parseInt($('.qty input',buy).value)||1);add(JSON.parse(buy.dataset.p),n,o.join(', '));
     $('.said').innerHTML=(n===1?'Added to your basket. ':n+' added to your basket. ')+'<a class="tl" href="'+root+'basket.html">View basket</a>'});
 }
@@ -68,7 +76,7 @@ if(buy){
 /* korpa: strana */
 const bl=$('.bl');
 if(bl){const draw=()=>{const b=get();$('.empty').hidden=b.length>0;$('.full').hidden=!b.length;
-  bl.innerHTML=b.map((p,i)=>`<li><img src="${root}slike/p/${esc(p.img)}-1.webp" alt="" width="92" height="92"><div><h3><a href="${root}products/${esc(p.slug)}.html">${esc(p.name)}</a></h3><p class="mut">${esc([p.mat,p.opt].filter(Boolean).join('. '))}</p></div><div class="qty"><button type="button" data-d="-1" aria-label="One fewer">−</button><input type="number" min="1" value="${+p.qty||1}" data-i="${i}" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></div><button class="x" data-r="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')};
+  bl.innerHTML=b.map((p,i)=>`<li><img src="${root}slike/p/${esc(p.img)}-1.webp" alt="" width="92" height="92"><div><h3><a href="${root}products/${esc(p.slug)}.html">${esc(p.name)}</a></h3><p class="mut">${esc([p.model&&'Model '+p.model,p.mat,p.opt].filter(Boolean).join(', '))}</p></div><div class="qty"><button type="button" data-d="-1" aria-label="One fewer">−</button><input type="number" min="1" value="${+p.qty||1}" data-i="${i}" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></div><button class="x" data-r="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')};
   draw();bl.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const b=get();b[i].qty=Math.max(1,parseInt(e.target.value)||1);put(b);draw()});
   bl.addEventListener('click',e=>{const r=e.target.dataset.r;if(r==null)return;const b=get();b.splice(r,1);put(b);draw()})}
 
@@ -79,7 +87,7 @@ if(rq){
   const it=new URLSearchParams(location.search).get('item');row(it||'');
   $('.more').onclick=()=>$('input',row()).focus();
   L.addEventListener('click',e=>{if(e.target.closest('.x')){e.target.closest('.ln').remove();if(!L.children.length)row()}});
-  const b=get(),bb=$('.frb');if(b.length){bb.hidden=false;$('.oh').textContent='Anything else?';$('ul',bb).innerHTML=b.map(p=>`<li>${+p.qty} × ${esc(p.name)}<span class="mut">${p.mat||p.opt?', '+esc([p.mat,p.opt].filter(Boolean).join(', ')):''}</span></li>`).join('')}
+  const b=get(),bb=$('.frb');if(b.length){bb.hidden=false;$('.oh').textContent='Anything else?';$('ul',bb).innerHTML=b.map(p=>`<li>${+p.qty} × ${esc(p.name)}<span class="mut">${p.model||p.mat||p.opt?', '+esc([p.model&&'model '+p.model,p.mat,p.opt].filter(Boolean).join(', ')):''}</span></li>`).join('')}
   rq.addEventListener('submit',e=>{e.preventDefault();let first;
     $$('[required]',rq).forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.closest('.fld').classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&!first)first=i});
     const has=b.length||$$('[name=item]',rq).some(i=>i.value.trim())||$('[name=notes]',rq).value.trim();$('.noitem').hidden=!!has;if(!has&&!first)first=$('[name=item]',rq);
@@ -91,13 +99,21 @@ if(rq){
 $$('.cmp input').forEach(i=>i.addEventListener('input',()=>i.parentNode.style.setProperty('--x',i.value+'%')));
 
 /* pokret */
-const still=/noanim/.test(location.hash)||/[?&]static/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!still&&window.gsap){
   gsap.registerPlugin(ScrollTrigger);
-  if($('.hero .pic'))gsap.from('.hero .pic img',{scale:1.06,transformOrigin:'75% 60%',duration:1.4,ease:'power3.out'});
+  document.documentElement.classList.add('anim');
+  const sp=$('.stage .pic img');if(sp)gsap.from(sp,{x:46,rotation:1.6,scale:.975,opacity:0,duration:1.25,ease:'power3.out'});
+  $$('.grp3 img').forEach((g,i)=>gsap.from(g,{x:30+i*14,opacity:0,duration:1,delay:i*.1,ease:'power3.out'}));
+  const lm=$('.lum');if(lm){const st=$('.st',lm),tl=gsap.timeline({scrollTrigger:{trigger:lm,start:'top 55%',end:'bottom 100%',scrub:.4}});
+    tl.fromTo(st,{backgroundColor:'#EFF0F0'},{backgroundColor:'#0D0F11',duration:.42,ease:'power1.inOut'},.3)
+      .fromTo($('.lit',lm),{opacity:1},{opacity:0,duration:.42,ease:'power1.inOut'},.3)
+      .fromTo($('.dk',lm),{opacity:0},{opacity:1,duration:.42,ease:'power1.in'},.3)
+      .fromTo($('h2',lm),{color:'#17191C'},{color:'#fff',duration:.07},.485).fromTo($('.tx p',lm),{color:'#33373C'},{color:'#C9CED3',duration:.07},.485)
+      .fromTo($('.note',lm),{opacity:0},{opacity:1,duration:.12},.66).to({},{duration:.2})}
+  $$('.work .im img').forEach(im=>gsap.fromTo(im,{scale:1.14},{scale:1,ease:'none',scrollTrigger:{trigger:im.parentNode,start:'top bottom',end:'bottom 40%',scrub:.6}}));
   $$('.rv').forEach(el=>gsap.from(el,{y:26,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
   const hl=$('.hl');if(hl){const tl=gsap.timeline({scrollTrigger:{trigger:hl,start:'top 78%',end:'bottom 58%',scrub:.5}});
-    $$('.b',hl).forEach(b=>tl.fromTo(b,{clipPath:'inset(0% 100% 0% 0% round 14px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',ease:'none'}))}
+    $$('.b',hl).forEach(b=>tl.fromTo(b,{clipPath:'inset(0% 100% 0% 0% round 12px)'},{clipPath:'inset(0% 0% 0% 0% round 12px)',ease:'none'}))}
   const c=$('.cmp');if(c){const o={v:84};gsap.to(o,{v:50,duration:1.4,ease:'power2.inOut',scrollTrigger:{trigger:c,start:'top 70%',once:true},onUpdate:()=>{c.style.setProperty('--x',o.v+'%');$('input',c).value=o.v}})}
   addEventListener('load',()=>ScrollTrigger.refresh());
 }

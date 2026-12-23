@@ -183,7 +183,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .act .btn{flex:1 1 200px}
 .said{min-height:1.6em;margin:14px 0 0;font-weight:500;color:var(--ink)}
 .det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
-.det h2{font-size:1.4rem;margin-bottom:16px}.spec{margin:0;border-top:1px solid var(--line)}
+.det h2,.sizes h2,.full-t h2{font-size:1.4rem;margin-bottom:16px}
+.fld[hidden]{display:none}.fld small a{color:inherit;text-underline-offset:4px}
+.full-t{max-width:760px;margin-bottom:clamp(36px,4vw,60px)}.full-t p{margin:0}
+.sizes{margin-top:clamp(44px,5vw,76px);scroll-margin-top:100px}.sizes .tb{margin:20px 0 18px}.sizes .tb tbody th{border-top:1px solid var(--line);color:var(--ink);font-weight:600}.sizes .tb tbody th,.sizes .tb td{padding:10px 12px 10px 0}.sizes .tb tr:last-child th{border-bottom:1px solid var(--line)}.sizes .tb thead th{border:0}
+.spec{margin:0;border-top:1px solid var(--line)}
 .pts li{padding:11px 0 11px 28px;position:relative;border-bottom:1px solid var(--line)}.pts li::before{content:"";position:absolute;left:0;top:21px;width:14px;height:6px;border-radius:6px;background:var(--red)}
 
 /* zavarivanje */
@@ -239,5 +243,6 @@ form h2{font-size:1.5rem;margin:0 0 16px}form .blk{margin-bottom:38px}
  .items.list .it{grid-template-columns:70px minmax(0,1fr) auto;gap:2px 14px}
  .bar{gap:12px}.bar .n{flex:1 1 50%}.bar .seg{order:-1}.bar .n{order:-2}.steps,.f2,.ft .g{grid-template-columns:1fr}.bl li{grid-template-columns:70px minmax(0,1fr) 46px;gap:12px 14px}.bl img{width:70px;height:70px}.bl .qty{grid-column:2;width:max-content}.bl .x{grid-column:3;grid-row:1}
  .dia svg>text,.dia svg>rect+text,.dia svg path+text{display:none}.dia svg{width:calc(100% + 28px);max-width:none;margin:0 -14px}.leg{display:grid;gap:6px;margin-top:18px}.leg li{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:500}.leg li::before{content:"";width:26px;height:0;border-top:3px solid #58595B}.leg .o::before{border-top:3px dashed var(--red)}.leg .y::before{height:12px;border:1.5px solid var(--ink);background:var(--glow);border-radius:4px}
+ .sizes .tb td{white-space:nowrap}.sizes .tb th:nth-child(2){white-space:normal}.sizes .tb th,.sizes .tb td{padding-right:8px!important;vertical-align:bottom}
  .strip{grid-auto-columns:62vw}.wide-ph{aspect-ratio:1.4}.tb td:nth-child(2),.tb th:nth-child(2){white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -67,8 +67,9 @@ const buy=$('form.buyf');
 if(buy){
   $$('.th button').forEach(b=>b.onclick=()=>{$$('.th button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=$('.gal .main img'),s=$('img',b);m.src=s.src;m.alt=s.alt;m.className=s.className;const w=$('.full-d');if(w){w.hidden=!s.classList.contains('dr');w.firstChild.href=s.src}});
   const th=$('.th');if(th&&$('.dr',th))th.insertAdjacentHTML('afterend','<p class="full-d" hidden><a class="tl" target="_blank" rel="noopener">'+th.dataset.dr+'</a></p>');
+  const sz=$('[data-size]',buy);if(sz){const f=$('.oth',buy),t=()=>{f.hidden=sz.value!=='other'};sz.addEventListener('change',()=>{t();if(!f.hidden)$('input',f).focus()});t()}
   buy.addEventListener('submit',e=>{e.preventDefault();let ok=true;const o=[];
-    $$('.fld',buy).forEach(f=>{const i=$('input,select',f),v=i.value.trim();let bad=!v;if(i.type==='number'&&v){const st=+i.step||1,k=(+v-(+i.min))/st;bad=+v<+i.min||+v>+i.max||Math.abs(k-Math.round(k))>1e-6}f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}const L=i.dataset.l;o.push(L==='Pipe size, inches'?v+'″ pipe':L==='Pipe size, mm'?v+' mm pipe':L.startsWith('Flow rate')?v+' L/min':L+' '+v)});
+    $$('.fld:not([hidden])',buy).forEach(f=>{const i=$('input,select',f),v=i.value.trim();let bad=!v;if(i.type==='number'&&v){const st=+i.step||1,k=(+v-(+i.min))/st;bad=+v<+i.min||+v>+i.max||Math.abs(k-Math.round(k))>1e-6}f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}const L=i.dataset.l;if(v==='other')return;const so=i.matches('[data-size]')&&i.selectedOptions[0].dataset.o;o.push(so?so:L==='Pipe size, inches'?v+'″ pipe':L==='Pipe size, mm'?v+' mm pipe':L.startsWith('Flow rate')?v+' L/min':L+' '+v)});
     if(!ok)return;const n=Math.max(1,parseInt($('.qty input',buy).value)||1);add(JSON.parse(buy.dataset.p),n,o.join(', '));
     $('.said').innerHTML=(n===1?'Added to your basket. ':n+' added to your basket. ')+'<a class="tl" href="'+root+'basket.html">View basket</a>'});
 }

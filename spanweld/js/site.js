@@ -8,11 +8,16 @@ const has=(w,t)=>/^\d{1,2}$/.test(t)?w.includes(t):w.some(x=>x.startsWith(t));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* korpa */
-const KEY='spanweld-basket';
+const KEY='spanweld-basket-2';
+const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const line=p=>+p.price>0?Math.round(p.price*100)*p.qty/100:0;
+/* zbir: samo stavke koje imaju cenu; ostale se broje posebno */
+const total=b=>{const s=b.reduce((a,p)=>a+line(p),0),v=Math.round(s*20)/100,r=b.filter(p=>!line(p)).length;
+  return s?`<dl><div><dt>Subtotal ex VAT</dt><dd>${gbp(s)}</dd></div><div><dt>VAT at 20%</dt><dd>${gbp(v)}</dd></div><div class="t"><dt>Total inc VAT</dt><dd>${gbp(s+v)}</dd></div></dl><p>Delivery is not included.${r?' '+(r===1?'One line is':r+' lines are')+' priced on request and not in this total.':''}</p>`:''};
 const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 const count=()=>{const n=get().reduce((a,b)=>a+b.qty,0);$$('.bask b').forEach(b=>{b.textContent=n;b.classList.toggle('on',n>0)})};
 const put=b=>{try{localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}count()};
-const add=(p,qty,opt)=>{const b=get(),x=b.find(i=>i.id===p.id&&i.opt===opt);x?x.qty+=qty:b.push({...p,qty,opt});put(b)};
+const add=(p,qty,opt)=>{const b=get(),x=b.find(i=>i.id===p.id&&i.opt===opt);x?(x.qty+=qty,x.price=p.price):b.push({...p,qty,opt});put(b)};
 count();
 document.addEventListener('click',e=>{const a=e.target.closest('button.add');if(!a)return;
   add(JSON.parse(a.dataset.p),1,'');a.classList.add('ok');const t=a.textContent;a.textContent='Added';setTimeout(()=>{a.classList.remove('ok');a.textContent='Add'},1400)});
@@ -67,17 +72,17 @@ const buy=$('form.buyf');
 if(buy){
   $$('.th button').forEach(b=>b.onclick=()=>{$$('.th button').forEach(x=>x.setAttribute('aria-pressed',x===b));const m=$('.gal .main img'),s=$('img',b);m.src=s.src;m.alt=s.alt;m.className=s.className;const w=$('.full-d');if(w){w.hidden=!s.classList.contains('dr');w.firstChild.href=s.src}});
   const th=$('.th');if(th&&$('.dr',th))th.insertAdjacentHTML('afterend','<p class="full-d" hidden><a class="tl" target="_blank" rel="noopener">'+th.dataset.dr+'</a></p>');
-  const sz=$('[data-size]',buy);if(sz){const f=$('.oth',buy),t=()=>{f.hidden=sz.value!=='other'};sz.addEventListener('change',()=>{t();if(!f.hidden)$('input',f).focus()});t()}
+  const sz=$('[data-size]',buy);if(sz){const f=$('.oth',buy),t=()=>{f.hidden=sz.value!=='other'};const pe=$('.price',buy),p0=pe.innerHTML;sz.addEventListener('change',()=>{t();const c=sz.selectedOptions[0].dataset.c;pe.innerHTML=!sz.value?p0:c?gbp(+c)+' <span class="mut">ex VAT</span><small>'+gbp(Math.round(c*120)/100)+' inc VAT. Delivery is not included.</small>':'Price on request';if(!f.hidden)$('input',f).focus()});t()}
   buy.addEventListener('submit',e=>{e.preventDefault();let ok=true;const o=[];
     $$('.fld:not([hidden])',buy).forEach(f=>{const i=$('input,select',f),v=i.value.trim();let bad=!v;if(i.type==='number'&&v){const st=+i.step||1,k=(+v-(+i.min))/st;bad=+v<+i.min||+v>+i.max||Math.abs(k-Math.round(k))>1e-6}f.classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&ok){i.focus();ok=false}const L=i.dataset.l;if(v==='other')return;const so=i.matches('[data-size]')&&i.selectedOptions[0].dataset.o;o.push(so?so:L==='Pipe size, inches'?v+'″ pipe':L==='Pipe size, mm'?v+' mm pipe':L.startsWith('Flow rate')?v+' L/min':L+' '+v)});
-    if(!ok)return;const n=Math.max(1,parseInt($('.qty input',buy).value)||1);add(JSON.parse(buy.dataset.p),n,o.join(', '));
+    if(!ok)return;const n=Math.max(1,parseInt($('.qty input',buy).value)||1);const it=JSON.parse(buy.dataset.p);if(sz)it.price=+sz.selectedOptions[0].dataset.c||null;add(it,n,o.join(', '));
     $('.said').innerHTML=(n===1?'Added to your basket. ':n+' added to your basket. ')+'<a class="tl" href="'+root+'basket.html">View basket</a>'});
 }
 
 /* korpa: strana */
 const bl=$('.bl');
 if(bl){const draw=()=>{const b=get();$('.empty').hidden=b.length>0;$('.full').hidden=!b.length;
-  bl.innerHTML=b.map((p,i)=>`<li><img src="${root}slike/p/${esc(p.img)}-1.webp" alt="" width="92" height="92"><div><h3><a href="${root}products/${esc(p.slug)}.html">${esc(p.name)}</a></h3><p class="mut">${esc([p.model&&'Model '+p.model,p.mat,p.opt].filter(Boolean).join(', '))}</p></div><div class="qty"><button type="button" data-d="-1" aria-label="One fewer">−</button><input type="number" min="1" value="${+p.qty||1}" data-i="${i}" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></div><button class="x" data-r="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')};
+  bl.innerHTML=b.map((p,i)=>`<li><img src="${root}slike/p/${esc(p.img)}-1.webp" alt="" width="92" height="92"><div><h3><a href="${root}products/${esc(p.slug)}.html">${esc(p.name)}</a></h3><p class="mut">${esc([p.model&&'Model '+p.model,p.mat,p.opt].filter(Boolean).join(', '))}</p><p class="lp">${line(p)?'<b>'+gbp(line(p))+'</b> <span class="mut">ex VAT'+(p.qty>1?', '+gbp(+p.price)+' each':'')+'</span>':'Price on request'}</p></div><div class="qty"><button type="button" data-d="-1" aria-label="One fewer">−</button><input type="number" min="1" value="${+p.qty||1}" data-i="${i}" aria-label="Quantity"><button type="button" data-d="1" aria-label="One more">+</button></div><button class="x" data-r="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('');$('.side .tot').innerHTML=total(b)};
   draw();bl.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const b=get();b[i].qty=Math.max(1,parseInt(e.target.value)||1);put(b);draw()});
   bl.addEventListener('click',e=>{const r=e.target.dataset.r;if(r==null)return;const b=get();b.splice(r,1);put(b);draw()})}
 
@@ -88,7 +93,7 @@ if(rq){
   const it=new URLSearchParams(location.search).get('item');row(it||'');
   $('.more').onclick=()=>$('input',row()).focus();
   L.addEventListener('click',e=>{if(e.target.closest('.x')){e.target.closest('.ln').remove();if(!L.children.length)row()}});
-  const b=get(),bb=$('.frb');if(b.length){bb.hidden=false;$('.oh').textContent='Anything else?';$('ul',bb).innerHTML=b.map(p=>`<li>${+p.qty} × ${esc(p.name)}<span class="mut">${p.model||p.mat||p.opt?', '+esc([p.model&&'model '+p.model,p.mat,p.opt].filter(Boolean).join(', ')):''}</span></li>`).join('')}
+  const b=get(),bb=$('.frb');if(b.length){bb.hidden=false;$('.oh').textContent='Anything else?';$('ul',bb).innerHTML=b.map(p=>`<li>${+p.qty} × ${esc(p.name)}<span class="mut">${p.model||p.mat||p.opt?', '+esc([p.model&&'model '+p.model,p.mat,p.opt].filter(Boolean).join(', ')):''}</span><span class="rp">${line(p)?gbp(line(p)):'Price on request'}</span></li>`).join('');$('.tot',bb).innerHTML=total(b)}
   rq.addEventListener('submit',e=>{e.preventDefault();let first;
     $$('[required]',rq).forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value));i.closest('.fld').classList.toggle('bad',bad);i.setAttribute('aria-invalid',bad);if(bad&&!first)first=i});
     const has=b.length||$$('[name=item]',rq).some(i=>i.value.trim())||$('[name=notes]',rq).value.trim();$('.noitem').hidden=!!has;if(!has&&!first)first=$('[name=item]',rq);

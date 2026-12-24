@@ -3,7 +3,7 @@
   var K='accuspan-enquiry', esc=AG.esc;
   function get(){ try{ return JSON.parse(localStorage.getItem(K))||[]; }catch(e){ return []; } }
   function set(a){ try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} badge(); draw(); }
-  function badge(){ var a=get(); document.querySelectorAll('[data-qn]').forEach(function(b){ b.hidden=!a.length; b.textContent=a.length; b.setAttribute('aria-label',a.length+' in your enquiry'); }); }
+  function badge(){ var a=get(); document.querySelectorAll('[data-qn]').forEach(function(b){ b.hidden=!a.length; var n=a.reduce(function(s,l){ return s+(+l.q||1); },0); b.textContent=n; b.setAttribute('aria-label',n+' in your enquiry'); }); }
   window.AGQ={
     get:get,
     has:function(l){ return get().some(function(x){ return x.c===l.c&&x.g===l.g; }); },

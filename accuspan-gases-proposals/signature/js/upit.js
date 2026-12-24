@@ -1,6 +1,6 @@
 /* Upit: boce dodate u Gas Finderu čuvaju se u pregledaču i čekaju na strani Contact. */
 (function(){
-  var K='accuspan-enquiry-signature', esc=AG.esc;
+  var K='accuspan-enquiry', esc=AG.esc;
   function get(){ try{ return JSON.parse(localStorage.getItem(K))||[]; }catch(e){ return []; } }
   function set(a){ try{ localStorage.setItem(K,JSON.stringify(a)); }catch(e){} badge(); draw(); }
   function badge(){ var a=get(); document.querySelectorAll('[data-qn]').forEach(function(b){ b.hidden=!a.length; var n=a.reduce(function(s,l){ return s+(+l.q||1); },0); b.textContent=n; b.setAttribute('aria-label',n+' in your enquiry'); }); }
@@ -17,7 +17,7 @@
       return '<li><div><b>'+esc(x.c)+'</b><span>'+esc(x.g)+'</span></div>'+
         '<label>Quantity<input type="number" min="1" inputmode="numeric" value="'+(+x.q||1)+'" data-i="'+i+'"></label>'+
         '<button type="button" data-rm="'+i+'" aria-label="Remove '+esc(x.c)+', '+esc(x.g)+'">Remove</button></li>';
-    }).join(''):'<li class="qempty"><p>No cylinders added yet. Pick a gas in the <a href="products.html#finder">Gas Finder</a>, or just describe what you need in the form.</p></li>';
+    }).join(''):'<li class="qempty"><p>No cylinders added yet. Pick a gas in the <a href="gas-finder.html">Gas Finder</a>, or just describe what you need in the form.</p></li>';
   }
   var box=document.getElementById('qlines');
   if(box){

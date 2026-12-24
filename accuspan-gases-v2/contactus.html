@@ -6,11 +6,12 @@
 <script>document.documentElement.className+=' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact us | AccuSpan Gases</title>
-<link rel="stylesheet" href="css/style.css?v=2bd3aeba">
-<link rel="stylesheet" href="css/ag.css?v=2bd3aeba">
-<link rel="stylesheet" href="css/v2.css?v=2bd3aeba">
-<script defer src="js/gasovi.js?v=2bd3aeba"></script>
-<script defer src="js/upit.js?v=2bd3aeba"></script>
+<link rel="icon" href="slike/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=45d6e989">
+<link rel="stylesheet" href="css/ag.css?v=45d6e989">
+<link rel="stylesheet" href="css/v2.css?v=45d6e989">
+<script defer src="js/gasovi.js?v=45d6e989"></script>
+<script defer src="js/upit.js?v=45d6e989"></script>
 <meta name="description" content="Contact us about anything related to our company or services. We’ll do our best to get back to you as soon as possible.">
 <link rel="canonical" href="https://matijadra98.github.io/accuspan-gases-v2/contactus.html">
 <meta property="og:type" content="website">
@@ -226,9 +227,11 @@
 </div>
 <section class="sec">
   <div class="wrap enq">
-    <div>
+    <div class="e1">
       <h2>Your Enquiry</h2>
       <ul class="qlines" id="qlines" aria-live="polite"></ul>
+    </div>
+    <div class="e3">
       <h2 class="ch">AccuSpan Gases</h2>
       <ul class="spec">
         <li><span>Address</span><b>Unit 1a, Britannic Works, Broom Street, Hanley, Stoke-on-Trent, ST1 2ER. UK</b></li>
@@ -241,9 +244,9 @@
     </div>
     <form class="qf" id="qf" novalidate aria-label="Enquiry form">
       <h2>Your Details</h2>
-      <label>Name<input name="Name" type="text" autocomplete="name" required><span class="err" hidden>Enter your name.</span></label>
+      <label>Name<input name="Name" type="text" aria-describedby="e-n" autocomplete="name" required><span class="err" id="e-n" hidden>Enter your name.</span></label>
       <label>Company<input name="Company" type="text" autocomplete="organization"></label>
-      <label>Email<input name="Email" type="email" autocomplete="email" required><span class="err" hidden>Enter an email address, for example name@company.com.</span></label>
+      <label>Email<input name="Email" type="email" aria-describedby="e-m" autocomplete="email" required><span class="err" id="e-m" hidden>Enter an email address, for example name@company.com.</span></label>
       <label>Phone number<input name="Phone" type="tel" autocomplete="tel"></label>
       <label class="wide">Detector or instrument <em>make and model, if you know it</em><input name="Detector" type="text"></label>
       <label class="wide">What do you need? <em>gases, concentrations, delivery country</em><textarea name="Question" rows="5"></textarea></label>
@@ -313,7 +316,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2bd3aeba"></script>
+<script src="js/main.js?v=45d6e989"></script>
 
 </body>
 </html>

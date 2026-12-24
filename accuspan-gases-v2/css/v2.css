@@ -35,20 +35,14 @@ nav.main > .item > a{font-size:16px;font-weight:500}
 .hh-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end}
 .hh-t{padding:76px 0 72px}
 .hh .lede{color:#C6CACF;margin-top:20px;max-width:46ch}
-.hq{margin-top:34px}
-.hq label{display:block;font-weight:600;font-size:18px;margin-bottom:10px}
+.hh .hq{margin-top:34px}
+.hh .hq label{display:block;font-weight:600;font-size:18px;margin-bottom:10px}
 .sbox{display:flex;height:62px;border-radius:3px;overflow:hidden;background:#fff;max-width:580px}
 .sbox select{flex:1;min-width:0;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231C1E21' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 18px center/12px;appearance:none;-webkit-appearance:none;font:500 20px var(--body);color:var(--ink);padding:0 44px 0 20px;text-overflow:ellipsis}
 .sbox button{border:0;background:var(--red);color:#fff;font:600 18px var(--body);padding:0 26px;cursor:pointer;white-space:nowrap}
 .sbox button:hover{background:var(--red-dark)}
 .sbox :focus-visible{outline-offset:-3px}
 .hcall{color:#A9AEB4;margin-top:18px}.hcall a{color:#fff;font-weight:600;white-space:nowrap}
-.hh-c{display:flex;justify-content:center;align-items:flex-start;height:100%;min-height:500px;position:relative}
-.hh-c img{position:absolute;width:auto;max-width:none;height:600px;top:52px}
-.hh-c img:nth-child(1){left:-9%;height:560px;top:118px}
-.hh-c img:nth-child(2){left:17%;height:690px;top:44px}
-.hh-c img:nth-child(3){left:43%;height:690px;top:44px;display:none}
-.hh-c img:nth-child(4){left:50%;height:650px;top:84px}
 
 /* ── opseg u razmeri ── */
 .scale{margin-top:34px;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -68,14 +62,6 @@ nav.main > .item > a{font-size:16px;font-weight:500}
 .scaleinfo dd{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
 .scaleinfo .more{margin:0}
 
-/* ── proizvodi u redovima ── */
-.lines h2{margin-bottom:28px}
-.ln{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(0,1.25fr);gap:20px 44px;align-items:center;border-top:1px solid var(--rule);padding:22px 0}
-.ln:last-child{border-bottom:1px solid var(--rule)}
-.ln img{width:240px;height:140px;object-fit:cover;background:#fff}
-.ln img.fit{object-fit:contain;padding:8px}
-.ln h3{font-size:30px}
-.ln:hover h3{color:var(--red-dark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 
 /* ── kako radimo ── */
 .made-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:start}
@@ -274,9 +260,7 @@ footer ul a{display:inline-block;padding:4px 0}
 
 @media (max-width:1240px){nav.main > .item > a{font-size:15px}}
 @media (max-width:1080px){
- .hh-c img:nth-child(1){left:-24%}
  .frow,.fhead{grid-template-columns:52px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.1fr) 132px;gap:0 16px}
- .ln{grid-template-columns:200px 1fr 1.2fr;gap:20px 28px}.ln img{width:200px;height:120px}
  .made-in,.enq,.mk-in{gap:44px}
  .how{grid-template-columns:1fr}
 }
@@ -284,11 +268,7 @@ footer ul a{display:inline-block;padding:4px 0}
  section{padding:60px 0}
  .two,.sec-head,.hh-in,.made-in,.mk-in,.enq{grid-template-columns:minmax(0,1fr)}
  .hh-in{gap:0}.hh-t{padding:44px 0 30px}
- .hh-c{min-height:230px;height:230px}
- .hh-c img,.hh-c img:nth-child(n){height:330px;top:14px;display:block}
- .hh-c img:nth-child(1){left:-8%;height:270px;top:52px}.hh-c img:nth-child(2){left:16%}.hh-c img:nth-child(3){left:39%}.hh-c img:nth-child(4){left:62%;height:316px;top:28px}
  .made figure img{height:340px}
- .ln{grid-template-columns:112px 1fr;gap:4px 18px;align-items:start}.ln img{width:112px;height:104px;grid-row:1/3}.ln h3{font-size:25px;align-self:end}.ln p{grid-column:2}
  .fhead{display:none}.frows{margin-top:18px}
  .frow{grid-template-columns:56px minmax(0,1fr);gap:10px 16px;padding:18px 0;align-items:start}
  .fim{grid-row:1/3}.fsp,.life,.fus,.fac{grid-column:2}
@@ -310,3 +290,76 @@ footer ul a{display:inline-block;padding:4px 0}
  header .nav-actions .btn-primary{padding:10px 12px;font-size:15px;min-height:44px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ══ drugi krug, 24.12.2026 ══ */
+/* isečene boce stoje na donjoj ivici bloka */
+.stand{display:flex;justify-content:center;align-items:flex-end;gap:2%;height:100%;overflow:hidden}
+.stand img{height:var(--h);width:auto;max-width:none;flex:none;object-fit:contain;display:block}
+.hh-in{align-items:stretch}
+.hh-c{position:relative;display:block;min-height:560px;margin-top:34px}
+.hh-c img{position:absolute;top:calc(100% - min(var(--h),100%));left:var(--x);left:calc(var(--x) + 14%)}
+.hh-c img:nth-child(1){filter:brightness(.82)}
+.phero.std{padding-bottom:0}
+.phero.std .wrap{align-items:stretch}
+.phero.std .wrap>div:first-child{padding-bottom:56px}
+.phero.std .stand{height:auto;min-height:430px;position:relative}
+.phero.std .stand img{height:calc(430px*.01*var(--n,100))}
+/* četiri velika ulaza */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px 28px;margin-top:34px}
+.pgi{height:380px;background:#DDE1E5;overflow:hidden;margin-bottom:18px}
+.pgi.stand{padding-top:30px;height:380px;gap:3%}
+.pgi .cov{width:100%;height:100%;object-fit:cover}
+.pg h3{font-size:30px}.pg p{color:var(--muted);margin-top:6px;max-width:58ch}
+.pg:hover h3{color:var(--red-dark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+/* gasovi po formuli */
+.glist{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:34px}
+.glist a{display:block;border-top:1px solid var(--rule);padding:14px 0 18px}
+.glist b{font:700 40px/1.1 var(--head);display:block}
+.glist span{color:var(--muted)}
+.glist a:hover b{color:var(--red-dark)}.glist a:hover span{text-decoration:underline;text-underline-offset:3px}
+.gwide{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.gwide div{border-top:1px solid var(--rule);padding:18px 0}
+.gwide dt{font:600 25px/1.15 var(--head)}.gwide dd{color:var(--muted);margin-top:4px}
+.gwide a,.tabs-note a{color:var(--red-dark);text-decoration:underline;text-underline-offset:3px}
+/* boce na sivoj podlozi */
+.card .c-img.ct,.alt .card .c-img.ct,.sec:not(.alt) .card .c-img.ct{background:#E4E7EA;height:330px;display:flex;justify-content:center;align-items:flex-end;padding:0;overflow:hidden}
+.card .c-img.ct img:not(.cover){height:300px;width:auto;mix-blend-mode:normal;object-fit:contain;padding:0}
+.card .c-img.ct svg{height:285px;width:auto}
+/* činjenice umesto velikih brojeva */
+.figs{display:block!important;border-top:2px solid var(--ink)}
+.fig.light{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:baseline;border:0!important;border-bottom:1px solid var(--rule)!important;padding:14px 0!important}
+.fig.light b{order:2;font:600 18px/1.4 var(--body);text-transform:none;letter-spacing:0}
+.fig.light span{color:var(--muted);margin:0}
+.offices{grid-template-columns:repeat(3,1fr);gap:0 28px}.office address{font-size:17px;line-height:1.55}.office .oc{font-size:17px;border:0;padding:0;margin-top:4px}.office .flagline b{font-size:24px}
+.office:hover{transform:none}
+.pcta .wrap{display:flex;justify-content:space-between;align-items:center;gap:26px 48px;flex-wrap:wrap}.pcta .wrap>div:first-child{flex:1 1 420px}
+/* mešavina */
+.mixer{border-top:2px solid var(--ink);margin-top:34px;padding-top:26px;max-width:760px}
+.mixer h2{font-size:32px;text-transform:none;font-weight:600}.mixer>p{margin-top:10px}
+.mixer ul{list-style:none;margin:18px 0 0;border-top:1px solid var(--rule)}
+.mixer li{display:grid;grid-template-columns:150px minmax(0,260px) auto;gap:14px;align-items:center;justify-content:start;border-bottom:1px solid var(--rule);padding:10px 0}
+.mixer li>select,.mend select{width:100%;height:48px;border:1.5px solid #A9AFB5;border-radius:3px;background:#fff;font:500 17px var(--body);color:var(--ink);padding:0 10px}
+.mixer li button,.madd{height:48px;border:0;background:none;font:500 16px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink);padding:0 4px}
+.madd{margin-top:6px}
+.mend{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:end;margin-top:20px}.mend label{display:block;font-weight:500;font-size:16px;margin-bottom:6px}
+.mmsg{font-weight:600}.mmsg:empty{display:none}.mmsg.bad{color:var(--red-dark)}
+body:has(.tray.up) footer{padding-bottom:90px}
+/* kontakt */
+.enq{grid-template-areas:"a f" "c f";grid-template-rows:auto 1fr;row-gap:0}
+.enq .e1{grid-area:a}.enq .e3{grid-area:c}.enq .qf{grid-area:f}
+@media (max-width:1080px){.glist{grid-template-columns:repeat(3,1fr)}.pgi,.pgi.stand{height:300px}}
+@media (max-width:860px){
+ .enq{grid-template-areas:"a" "f" "c";grid-template-rows:auto;row-gap:34px}.enq .ch{margin-top:0}
+ .hh-c{min-height:300px;height:300px;margin-top:0}
+ .phero.std .wrap>div:first-child{padding-bottom:26px}.phero.std .stand{min-height:300px}.phero.std .stand img{height:calc(300px*.01*var(--n,100))}
+ .pgrid,.gwide,.offices{grid-template-columns:1fr}.pgi,.pgi.stand{height:260px}
+ .glist{grid-template-columns:1fr 1fr;gap:0 20px}.glist b{font-size:34px}
+ .mend{grid-template-columns:1fr}.mixer li{grid-template-columns:92px minmax(0,1fr) auto;gap:8px}
+}
+.card .c-img.ct{background:#E4E7EA!important}
+.fig.light span:first-letter{text-transform:uppercase}
+.gases button:not(:has(b)){align-items:center}
+.pgh{font-size:30px;font-weight:600;text-transform:none;line-height:1.12}.pg:hover .pgh{color:var(--red-dark);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sec>.wrap>.pgrid:first-child{margin-top:0}
+.group-parent .gp-facts b{font:600 19px/1.4 var(--body)}
+.mend .btn{justify-content:center}

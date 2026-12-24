@@ -14,7 +14,13 @@
   function setOpen(open){
     document.body.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', String(open));
+    document.querySelectorAll('main, footer, .util, .tray').forEach(function(x){ x.inert = open; });
+    if (open === was) return;
+    was = open;
+    if (open) setTimeout(function(){ var c = nav.querySelector('.navclose'); if (c) c.focus(); }, 60);
+    else if (isDrawer()) toggle.focus();
   }
+  var was = false;
   function isDrawer(){ return window.matchMedia('(max-width:1080px)').matches; }
 
   toggle.addEventListener('click', function(e){
@@ -31,6 +37,8 @@
     var link = item.querySelector(':scope > a');
     var panel = item.querySelector(':scope > .mega, :scope > .submenu');
     if (!link || !panel) return;
+    link.setAttribute('aria-expanded', 'false');
+    new MutationObserver(function(){ link.setAttribute('aria-expanded', String(item.classList.contains('is-open'))); }).observe(item, {attributes: true, attributeFilter: ['class']});
     link.addEventListener('click', function(e){
       if (!isDrawer()) return;
       e.preventDefault();

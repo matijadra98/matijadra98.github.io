@@ -36,6 +36,6 @@
   host.addEventListener('click',function(e){ var g=e.target.closest('.cy'); if(g) pick(+g.dataset.i); });
   host.addEventListener('keydown',function(e){ var g=e.target.closest('.cy'); if(g&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); pick(+g.dataset.i); } });
   var small=host.scrollWidth>host.clientWidth+4;
-  pick(small?8:3);
+  pick(small?10:3);
   if(small){ var on=host.querySelector('.cy.on').getBoundingClientRect(), h=host.getBoundingClientRect(); host.scrollLeft+=on.left-h.left-h.width*.62; }
 })();

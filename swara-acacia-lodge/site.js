@@ -37,9 +37,11 @@
     e.preventDefault();
     var bad = [].filter.call(form.querySelectorAll('[required]'), function (f) { return !check(f); })[0];
     if (bad) { bad.focus(); return; }
-    var lines = ['Hello Swara, I would like to plan an event.'];
+    var lines = [form.dataset.hello || 'Hello Swara, I would like to plan an event.'];
     form.querySelectorAll('[data-name]').forEach(function (f) {
-      if (f.value.trim()) lines.push(f.dataset.name + ': ' + f.value.trim());
+      var v = f.value.trim();
+      if (v && f.type === 'date') v = new Date(v + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      if (v) lines.push(f.dataset.name + ': ' + v);
     });
     window.open('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
